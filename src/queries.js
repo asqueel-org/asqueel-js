@@ -2,7 +2,7 @@ import {sqlInsert, adaptImportRecord} from './import-runtime.js';
 import {CompilerMethods, validateCompilerMethods} from './compiler-methods.js';
 import {projectApplication} from './application.js';
 import {own, record} from './sql-expressions.js';
-import {compileSelect} from './select-compiler.js';
+import {compileSelect, READ_OPTIONS, SelectCompiler} from './select-compiler.js';
 import {compileWrite} from './write-compiler.js';
 import {writeRecord} from './write-runtime.js';
 import {driverParameters} from './sql-parameters.js';
@@ -90,23 +90,33 @@ export class SqliteQueries {
             ['onDelete', 'onUpdate'].some(k => n.a[k] != null) || Object.keys(n.a).some(k => k.startsWith('x_app_'))))) throw new Error('Relation hooks not implemented at the SQL level');
         return table;
     }
-    compile(request) {
-        record(request);
-        const environment = record(request.environment ?? this.scope?.environment ??
+    // The environment of one compilation and the compiler methods that read it.
+    compilerScope(requested) {
+        const environment = record(requested ?? this.scope?.environment ??
             (typeof this.runtime.environment === 'function' ? this.runtime.environment() : this.runtime.environment) ?? this.defaultEnvironment);
         if (!this.compilerEnvironments.has(environment)) this.compilerEnvironments.set(environment, new Map());
-        request = {...request, environment: structuredClone(environment)};
+        const copy = structuredClone(environment);
+        const methods = new CompilerMethods(this.tables, this.runtime.methods ?? {},
+            structuredClone(copy), this.compilerEnvironments.get(environment));
+        return {environment: copy, methods};
+    }
+    compile(request) {
+        record(request);
+        const {environment, methods} = this.compilerScope(request.environment);
+        request = {...request, environment};
         const read = ['select', 'count'].includes(request.operation);
         if (!read && !['insert', 'update', 'delete'].includes(request.operation)) throw new Error('Unsupported query operation');
-        const allowed = read ? ['operation', 'table', 'columns', 'where', 'sqlparams', 'order_by', 'limit', 'offset',
-            'distinct', 'group_by', 'having', 'bagFields', 'addPkeyColumn', 'for_update', 'exclude_draft', 'exclude_logical_deleted', 'ignore_partition', 'environment']
+        const allowed = read ? ['operation', 'table', ...READ_OPTIONS, 'environment']
             : ['operation', 'table', 'values', 'pkey', 'old_record', 'ignore_partition', 'environment'];
         for (const name of Object.keys(request)) if (!allowed.includes(name)) throw new Error(`Unsupported query option: ${name}`);
         const table = this.resolveTable(request.table, !read);
-        const methods = new CompilerMethods(this.tables, this.runtime.methods ?? {},
-            structuredClone(request.environment), this.compilerEnvironments.get(environment));
         if (!read) return compileWrite(table, request.operation, request.values, {...request, methods});
         return compileSelect(this.tables, table, request, methods);
+    }
+    /** Compile a query on a query or a set operation. */
+    composeSelect(query, options, count = false) {
+        const {environment, methods} = this.compilerScope();
+        return new SelectCompiler(this.tables, environment, methods).composeSelect(query, options, {count});
     }
     async execute(request) {
         const compiled = this.compile(request);
@@ -197,25 +207,7 @@ export class SqliteQueries {
     }
     table(name) {
         this.resolveTable(name, false);
-        const query = (options = {}) => {
-            if (typeof options === 'string') options = {columns: options};
-            const request = structuredClone({...options, operation: 'select', table: name});
-            return {
-                compiled: this.compile(request),
-                fetch: () => this.execute(request),
-                fetchRecord: async (ignoreMissing = false) => {
-                    const rows = await this.execute(request.order_by ? {...request, limit: 1} : request);
-                    if (!rows.length) { if (ignoreMissing) return null; throw new RecordNotFoundError(); }
-                    if (rows.length > 1) throw new RecordMultipleRowsError();
-                    return rows[0];
-                },
-                count: async () => {
-                    const rows = await this.execute({...request, operation: 'count'});
-                    return rows.length === 1 && own(rows[0], 'gnr_row_count') ? Number(rows[0].gnr_row_count) : rows.length;
-                },
-                exists: async () => (await this.execute({...request, limit: 1})).length > 0,
-            };
-        };
+        const query = (options = {}) => new SqliteQuery(this, name, options);
         return {
             sql_insert: (source, options) => this._sqlInsert(name, source, options),
             adaptRecord: values => adaptImportRecord(this, this.resolveTable(name, false), values),
@@ -225,4 +217,54 @@ export class SqliteQueries {
             query,
         };
     }
+}
+
+/**
+ * The rows of one table query, of a query on a query or of a set operation.
+ * JavaScript has no operator overloading: union, unionAll, intersect and except
+ * are the Python operators +, |, & and -.
+ */
+class SqliteQuery {
+    constructor(db, table, options = {}, source = null) {
+        if (typeof options === 'string') options = {columns: options};
+        this.db = db; this.table = table; this.options = structuredClone(options); this.source = source;
+        this.compiledQuery = source ? null : db.compile(this.request());
+    }
+    request(extra = {}) { return structuredClone({...this.options, ...extra, operation: 'select', table: this.table}); }
+    /** The compiled query, built on first access for a composed query. */
+    get compiled() {
+        this.compiledQuery ??= this.compile();
+        return this.compiledQuery;
+    }
+    compile(extra = {}, count = false) {
+        if (!this.source) return this.db.compile(this.request({...extra, ...(count ? {operation: 'count'} : {})}));
+        return this.db.composeSelect(this, {...this.options, ...extra}, count);
+    }
+    rows(extra = {}, count = false) {
+        if (!this.source) return this.db.execute(this.request({...extra, ...(count ? {operation: 'count'} : {})}));
+        return this.db._executeCompiled(this.compile(extra, count));
+    }
+    /** Select from the exposed rows of this query. */
+    query(options = {}) { return new SqliteQuery(this.db, this.table, options, this); }
+    combine(other, operation) {
+        if (!(other instanceof SqliteQuery)) throw new TypeError('A set operation requires a query');
+        if (this.db !== other.db) throw new Error('Set operations require queries on the same session');
+        return new SqliteQuery(this.db, this.table, {}, {operation, left: this, right: other});
+    }
+    union(other) { return this.combine(other, 'UNION'); }
+    unionAll(other) { return this.combine(other, 'UNION ALL'); }
+    intersect(other) { return this.combine(other, 'INTERSECT'); }
+    except(other) { return this.combine(other, 'EXCEPT'); }
+    fetch() { return this.rows(); }
+    async fetchRecord(ignoreMissing = false) {
+        const rows = await this.rows(this.options.order_by ? {limit: 1} : {});
+        if (!rows.length) { if (ignoreMissing) return null; throw new RecordNotFoundError(); }
+        if (rows.length > 1) throw new RecordMultipleRowsError();
+        return rows[0];
+    }
+    async count() {
+        const rows = await this.rows({}, true);
+        return rows.length === 1 && own(rows[0], 'gnr_row_count') ? Number(rows[0].gnr_row_count) : rows.length;
+    }
+    async exists() { return (await this.rows({limit: 1})).length > 0; }
 }
