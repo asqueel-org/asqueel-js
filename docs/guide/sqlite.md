@@ -41,7 +41,7 @@ The JavaScript migrator is additive and works on the `main` schema:
 Use `unique` on the column or a UNIQUE constraint instead of a UNIQUE index, and `I`
 for integer primary keys. Physical constraint names are ignored in the diff, as in the
 Python default. The live planner checks conversions among T/A/C, I/L, R and N on SQLite
-3.38+ with JSON. It preserves NULL and checks the original value can be recovered
+3.37+. It preserves NULL and checks the original value can be recovered
 exactly. A value is lost when the inverse conversion does not give it back.
 Values are never rounded. For example, text `'42'` may become integer `42`, while `'0042'` blocks
 the whole migration. Apply rebuilds each affected table once using temporary

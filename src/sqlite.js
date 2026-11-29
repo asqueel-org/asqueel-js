@@ -1,6 +1,6 @@
 // SQLite migration slice: additive DDL, real catalog introspection and atomic
 // postcondition checks. All I/O goes through async query()/execute().
-import {conversionQuery} from './sqlite-conversion.js';
+import {AFFINITIES, BACKUP_DEFAULT, conversionPlan} from './sqlite-conversion.js';
 import {clean, put, names, entity, indexItem, relationItem, constraintItem} from './structures.js';
 
 const TYPES = {A: 'character varying', B: 'boolean', C: 'character', D: 'date',
@@ -244,16 +244,15 @@ function compareSQLite(structure, current, conversions) {
                 } else if (!equal(c.attributes, old.columns[n].attributes)) {
                     const {dtype, size, ...rest} = c.attributes;
                     const {dtype: oldType, size: oldSize, ...previous} = old.columns[n].attributes;
-                    const affinities = {I:'INTEGER', L:'INTEGER', R:'REAL', N:'NUMERIC', T:'TEXT', A:'TEXT', C:'TEXT'};
-                    if (conversions && equal(rest, previous) && affinities[dtype] && affinities[oldType]
+                    if (conversions && equal(rest, previous) && AFFINITIES[dtype] && AFFINITIES[oldType]
                         && !names(t.attributes.pkeys).includes(n)) {
                         if (!conversions.has(name)) conversions.set(name, []);
-                        conversions.get(name).push({name:n, type:declaredType(c.attributes), affinity:affinities[dtype]});
+                        conversions.get(name).push({name:n, type:declaredType(c.attributes), affinity:AFFINITIES[dtype]});
                     } else blocked.push(`${name}.${n}: change requires a supported live type conversion; other changes not supported`);
                 }
             }
             for (const [n, column] of Object.entries(old.columns)) {
-                const saved = n.endsWith('_bck') && column.attributes.sqldefault === 'NULL /* asqueel:conversion-backup */';
+                const saved = n.endsWith('_bck') && column.attributes.sqldefault === BACKUP_DEFAULT;
                 if (!saved && !Object.hasOwn(t.columns, n)) blocked.push(`${name}.${n}: column removal not supported`);
             }
             for (const group of ['constraints', 'relations']) {
@@ -283,30 +282,10 @@ export async function planSQLite(adapter, desired, {force = false, backup = fals
     const plan = compareSQLite(desired, current, changes);
     const rebuild = [];
     for (const [name, columns] of changes) {
-        const query = conversionQuery.replaceAll('__CATALOG__', 'main.sqlite_schema');
-        const args = ['main', name, JSON.stringify(columns)];
-        const names = JSON.stringify(Object.keys(desired.root.schemas.main.tables[name].columns));
-        const losses = Object.create(null);
-        if (force || backup) {
-            const probes = await adapter.query(query, [...args, null, names, Number(backup)]);
-            if (probes.some(p => p.kind === 'blocked')) {
-                plan.blocked.push(...probes.filter(p => p.kind === 'blocked').map(p => `${name}: ${p.sql}`));
-                continue;
-            }
-            for (const probe of probes) {
-                const count = Object.values((await adapter.query(probe.sql))[0])[0];
-                if (count) losses[probe.column_name] = Number(count);
-            }
-        }
-        const rows = await adapter.query(query, [...args, JSON.stringify(losses), names, Number(backup)]);
-        for (const {kind, sql} of rows) {
-            const context = `${name} (${columns.map(c => c.name).join(', ')})`;
-            if (kind === 'blocked') { plan.blocked.push(`${context}: ${sql}`); break; }
-            if (kind === 'probe' && Object.values((await adapter.query(sql))[0])[0]) {
-                plan.blocked.push(`${context}: conversion would lose values`); break;
-            }
-            if (kind === 'sql') rebuild.push(sql);
-        }
+        const desiredNames = Object.keys(desired.root.schemas.main.tables[name].columns);
+        const [statements, , problem] = await conversionPlan(adapter, 'main', name, columns, desiredNames, {force, backup});
+        if (problem) plan.blocked.push(`${name} (${columns.map(c => c.name).join(', ')}): ${problem}`);
+        else rebuild.push(...statements);
     }
     return {...plan, statements:[...rebuild, ...plan.statements], current};
 }
