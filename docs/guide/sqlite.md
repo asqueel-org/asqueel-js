@@ -42,10 +42,14 @@ Use `unique` on the column or a UNIQUE constraint instead of a UNIQUE index, and
 for integer primary keys. Physical constraint names are ignored in the diff, as in the
 Python default. The live planner checks conversions among T/A/C, I/L, R and N on SQLite
 3.38+ with JSON. It preserves NULL and checks the original value can be recovered
-exactly. For example, text `'42'` may become integer `42`, while `'0042'` blocks
+exactly. A value is lost when the inverse conversion does not give it back.
+Values are never rounded. For example, text `'42'` may become integer `42`, while `'0042'` blocks
 the whole migration. Apply rebuilds each affected table once using temporary
 storage proportional to its size and checks the stored copy before commit. For anything beyond these rules use
 asqueel-migration from Python.
+
+Pass `{force: true}` to `planSQLite` and `migrateSQLite` to accept the loss.
+Each lost value becomes NULL and no backup column is made.
 
 Pass `{backup: true}` to `planSQLite` and `migrateSQLite` to keep all original
 values in `<column>_bck` when a conversion would lose any. In the new column

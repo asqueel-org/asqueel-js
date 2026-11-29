@@ -275,7 +275,9 @@ function compareSQLite(structure, current, conversions) {
     return {statements, blocked, warnings};
 }
 
-export async function planSQLite(adapter, desired, {backup = false} = {}) {
+// Without force or backup, a lost value blocks the plan. With force, each lost value
+// becomes NULL. With backup, each column with lost values also keeps its originals in <column>_bck.
+export async function planSQLite(adapter, desired, {force = false, backup = false} = {}) {
     const current = await readSQLite(adapter, desired.root.entity_name);
     const changes = new Map();
     const plan = compareSQLite(desired, current, changes);
@@ -285,8 +287,8 @@ export async function planSQLite(adapter, desired, {backup = false} = {}) {
         const args = ['main', name, JSON.stringify(columns)];
         const names = JSON.stringify(Object.keys(desired.root.schemas.main.tables[name].columns));
         const losses = Object.create(null);
-        if (backup) {
-            const probes = await adapter.query(query, [...args, null, names]);
+        if (force || backup) {
+            const probes = await adapter.query(query, [...args, null, names, Number(backup)]);
             if (probes.some(p => p.kind === 'blocked')) {
                 plan.blocked.push(...probes.filter(p => p.kind === 'blocked').map(p => `${name}: ${p.sql}`));
                 continue;
@@ -296,7 +298,7 @@ export async function planSQLite(adapter, desired, {backup = false} = {}) {
                 if (count) losses[probe.column_name] = Number(count);
             }
         }
-        const rows = await adapter.query(query, [...args, JSON.stringify(losses), names]);
+        const rows = await adapter.query(query, [...args, JSON.stringify(losses), names, Number(backup)]);
         for (const {kind, sql} of rows) {
             const context = `${name} (${columns.map(c => c.name).join(', ')})`;
             if (kind === 'blocked') { plan.blocked.push(`${context}: ${sql}`); break; }

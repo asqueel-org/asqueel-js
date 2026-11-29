@@ -165,3 +165,21 @@ test('backup keeps every original and supplies NULL only for unconvertible value
         assert.deepEqual((await migrateSQLite(db, desired)).executed, []);
     } finally { await db.close(); }
 });
+
+test('force sets lost values to NULL without a backup column', async () => {
+    const db = database();
+    try {
+        const desired = structuredClone(oracle.v1.desired);
+        const columns = desired.root.schemas.main.tables.crm_customer.columns;
+        columns.label = {...columns.name, entity_name:'label', column_name:'label', attributes:{dtype:'T'}};
+        await migrateSQLite(db, desired);
+        await db.execute("INSERT INTO crm_customer(id,name,label) VALUES ('a','Ada','0042'),('b','Bea','42'),('c','Cal',NULL)");
+        columns.label.attributes.dtype = 'I';
+        await assert.rejects(migrateSQLite(db, desired), /lose values/);
+        await migrateSQLite(db, desired, {force:true});
+        assert.deepEqual(await db.query('SELECT label, typeof(label) AS type FROM crm_customer ORDER BY id'),
+            [{label:null, type:'null'}, {label:42, type:'integer'}, {label:null, type:'null'}]);
+        assert.equal((await db.query("SELECT name FROM pragma_table_xinfo('crm_customer') WHERE name='label_bck'")).length, 0);
+        assert.deepEqual((await migrateSQLite(db, desired)).executed, []);
+    } finally { await db.close(); }
+});
