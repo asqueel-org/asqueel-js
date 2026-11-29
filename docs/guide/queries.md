@@ -34,6 +34,10 @@ const rows = await query.fetch();
   migrations: `notes.person.name` becomes `main.query_people.display_name`.
 - Draft and logical deletion filter reads. Partitions read `current_*` and `allowed_*`
   from the environment. `:env_*` parameters read the environment.
+- Legacy environment conditions (`env_<table>_condition_<name>`), `sql_comment`
+  and `sql_details` raise `UnsupportedFeatureError` before SQL execution, even
+  when their value is empty. They are not implemented and are never silently
+  ignored. The check also applies during compilation, including `table.query()`.
 
 As in Python, a missing parameter becomes NULL and `limit: 0` adds no LIMIT. Python
 replaces `$field` references also inside SQL string literals; the JavaScript

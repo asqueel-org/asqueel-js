@@ -6,7 +6,17 @@ import {compileSelect} from './select-compiler.js';
 import {compileWrite} from './write-compiler.js';
 import {writeRecord} from './write-runtime.js';
 import {driverParameters} from './sql-parameters.js';
-import {RecordNotFoundError, RecordMultipleRowsError, TransactionStateError} from './query-errors.js';
+import {RecordNotFoundError, RecordMultipleRowsError, TransactionStateError, UnsupportedFeatureError} from './query-errors.js';
+
+function checkedEnvironment(environment) {
+    record(environment);
+    // Match Python's reserved legacy keys, even when their value is empty or false.
+    for (const key of Object.keys(environment)) {
+        if (['sql_comment', 'sql_details'].includes(key) || /^env_[\p{L}\p{N}_]+_condition_[\p{L}\p{N}_]+$/u.test(key))
+            throw new UnsupportedFeatureError(`environment key '${key}' is not available in this release`);
+    }
+    return environment;
+}
 
 const queues = new WeakMap();
 function adapterState(adapter) {
@@ -66,8 +76,8 @@ export class SqliteQueries {
     get currentTrigger() { return this.scope?.trigger ?? null; }
     get currentUser() { return this.environment().user ?? null; }
     environment() {
-        return structuredClone(this.scope?.environment ?? record(typeof this.runtime.environment === 'function'
-            ? this.runtime.environment() : this.runtime.environment ?? {}));
+        return structuredClone(checkedEnvironment(this.scope?.environment ?? (typeof this.runtime.environment === 'function'
+            ? this.runtime.environment() : this.runtime.environment ?? {})));
     }
     resolveTable(name, write) {
         let table = this.tables.get(name);
@@ -92,7 +102,7 @@ export class SqliteQueries {
     }
     compile(request) {
         record(request);
-        const environment = record(request.environment ?? this.scope?.environment ??
+        const environment = checkedEnvironment(request.environment ?? this.scope?.environment ??
             (typeof this.runtime.environment === 'function' ? this.runtime.environment() : this.runtime.environment) ?? this.defaultEnvironment);
         if (!this.compilerEnvironments.has(environment)) this.compilerEnvironments.set(environment, new Map());
         request = {...request, environment: structuredClone(environment)};

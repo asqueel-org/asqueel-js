@@ -1,5 +1,5 @@
 // Shared contract checks, executed on Node, Bun and the browser WASM adapter.
-import {RecordNotFoundError, RecordMultipleRowsError, TransactionStateError} from '../src/index.js';
+import {RecordNotFoundError, RecordMultipleRowsError, TransactionStateError, UnsupportedFeatureError} from '../src/index.js';
 import {equal} from '../src/sqlite.js';
 
 const check = (value, message) => { if (!value) throw new Error(message); };
@@ -53,6 +53,13 @@ export async function queryRuntimeChecks(queries) {
     await Promise.all([people.update({name: 'A'}, {pkey: 900}), people.update({name: 'B'}, {pkey: 901})]);
     check(equal(await people.query({columns: '$name', where: '$id>=900', order_by: '$id'}).fetch(),
         [{name: 'A'}, {name: 'B'}]), 'serialized updates');
+    // An unsupported implicit filter must never silently expose the second row.
+    for (const terminal of ['fetch', 'fetchRecord', 'count', 'exists']) {
+        await rejected(() => people.query({columns: '$name', order_by: '$id',
+            environment: {env_notes_person_condition_audit: '$id=900'}})[terminal](), UnsupportedFeatureError);
+    }
+    check(equal(await people.query({columns: '$name', where: '$id=:env_id',
+        environment: {id: 900}}).fetch(), [{name: 'A'}]), 'ordinary environment parameter');
     check(await people.delete(900) === undefined, 'delete return value');
     await people.delete({id: 901});
     check(await people.query({where: '$id>=900'}).count() === 0, 'delete/cleanup');

@@ -33,15 +33,25 @@ live catalog as `structure-1.0`.
 The JavaScript migrator is additive and works on the `main` schema:
 
 - **supported:** new tables (also with composite keys, UNIQUE and deferrable foreign
-  keys), new nullable columns, new non-unique indexes, also partial and ordered;
-- **refused with an explicit error:** removals, changes of type, default or
+  keys), new nullable columns, required columns with literal defaults, lossless text/numeric type conversions on ordinary columns, and new non-unique indexes, including partial and ordered indexes;
+- **refused with an explicit error:** removals, lossy or unsupported type changes, changes of default or
   constraints, CHECK constraints added later, generated columns, views, triggers,
   collations, expression indexes and explicit UNIQUE indexes.
 
 Use `unique` on the column or a UNIQUE constraint instead of a UNIQUE index, and `I`
 for integer primary keys. Physical constraint names are ignored in the diff, as in the
-Python default. Table rebuilds are not implemented. For anything beyond these rules use
+Python default. The live planner checks conversions among T/A/C, I/L, R and N on SQLite
+3.38+ with JSON. It preserves NULL and checks the original value can be recovered
+exactly. For example, text `'42'` may become integer `42`, while `'0042'` blocks
+the whole migration. Apply rebuilds each affected table once using temporary
+storage proportional to its size and checks the stored copy before commit. For anything beyond these rules use
 asqueel-migration from Python.
+
+Pass `{backup: true}` to `planSQLite` and `migrateSQLite` to keep all original
+values in `<column>_bck` when a conversion would lose any. In the new column
+only those incompatible values become NULL. Cleanly converted columns need no
+backup. A NOT NULL destination or an occupied backup name blocks the migration.
+Subsequent plans recognize backup columns made by any of the three migrators.
 
 ## The adapter contract
 

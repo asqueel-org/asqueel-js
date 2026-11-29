@@ -1,5 +1,6 @@
 // SQLite migration slice: additive DDL, real catalog introspection and atomic
 // postcondition checks. All I/O goes through async query()/execute().
+import {conversionQuery} from './sqlite-conversion.js';
 import {clean, put, names, entity, indexItem, relationItem, constraintItem} from './structures.js';
 
 const TYPES = {A: 'character varying', B: 'boolean', C: 'character', D: 'date',
@@ -211,8 +212,18 @@ function createIndexSQL(table, a) {
     return `CREATE INDEX "main".${quote(a.index_name)} ON ${quote(table)} (${columns.join(', ')})${a.where ? ` WHERE ${a.where}` : ''};`;
 }
 
+// SQLite can expose a literal default on pre-existing rows without rewriting them.
+function nonNullAddDefault(value) {
+    if (typeof value !== 'string') return false;
+    return /^(?:'(?:[^']|'')*'|[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|true|false)$/i.test(value.trim());
+}
+
 /** Returns a reviewable plan. Existing tables/columns are never dropped. */
 export function diffSQLite(structure, current) {
+    return compareSQLite(structure, current, null);
+}
+
+function compareSQLite(structure, current, conversions) {
     const {desired, warnings} = prepareDesired(structure), statements = [], blocked = [];
     const wanted = desired.root.schemas.main?.tables || {}, actual = current.root.schemas.main?.tables || {};
     const reserved = new Map();
@@ -227,12 +238,24 @@ export function diffSQLite(structure, current) {
             for (const [n, c] of Object.entries(t.columns)) {
                 if (!Object.hasOwn(old.columns, n)) {
                     if (Object.keys(old.columns).some(k => k.toLowerCase() === n.toLowerCase())) blocked.push(`${name}.${n}: name collision`);
-                    else if (c.attributes.unique || c.attributes.notnull || names(t.attributes.pkeys).includes(n)) {
-                        blocked.push(`${name}.${n}: adding a UNIQUE, NOT NULL or primary key column requires a dedicated migration`);
+                    else if (c.attributes.unique || (c.attributes.notnull && !nonNullAddDefault(c.attributes.sqldefault)) || names(t.attributes.pkeys).includes(n)) {
+                        blocked.push(`${name}.${n}: adding a UNIQUE, primary key or required column without a non-NULL literal default requires a dedicated migration`);
                     } else statements.push(`ALTER TABLE ${full(name)} ADD COLUMN ${sqliteColumnSQL(n, c.attributes)};`);
-                } else if (!equal(c.attributes, old.columns[n].attributes)) blocked.push(`${name}.${n}: change of type, default or constraints not supported`);
+                } else if (!equal(c.attributes, old.columns[n].attributes)) {
+                    const {dtype, size, ...rest} = c.attributes;
+                    const {dtype: oldType, size: oldSize, ...previous} = old.columns[n].attributes;
+                    const affinities = {I:'INTEGER', L:'INTEGER', R:'REAL', N:'NUMERIC', T:'TEXT', A:'TEXT', C:'TEXT'};
+                    if (conversions && equal(rest, previous) && affinities[dtype] && affinities[oldType]
+                        && !names(t.attributes.pkeys).includes(n)) {
+                        if (!conversions.has(name)) conversions.set(name, []);
+                        conversions.get(name).push({name:n, type:declaredType(c.attributes), affinity:affinities[dtype]});
+                    } else blocked.push(`${name}.${n}: change requires a supported live type conversion; other changes not supported`);
+                }
             }
-            for (const n of Object.keys(old.columns)) if (!Object.hasOwn(t.columns, n)) blocked.push(`${name}.${n}: column removal not supported`);
+            for (const [n, column] of Object.entries(old.columns)) {
+                const saved = n.endsWith('_bck') && column.attributes.sqldefault === 'NULL /* asqueel:conversion-backup */';
+                if (!saved && !Object.hasOwn(t.columns, n)) blocked.push(`${name}.${n}: column removal not supported`);
+            }
             for (const group of ['constraints', 'relations']) {
                 const semantic = values => Object.fromEntries(Object.entries(values).map(([k, v]) => [k, attrsWithoutName(v.attributes)]));
                 if (!equal(semantic(t[group]), semantic(old[group]))) blocked.push(`${name}: changing ${group} requires a table rebuild`);
@@ -252,16 +275,62 @@ export function diffSQLite(structure, current) {
     return {statements, blocked, warnings};
 }
 
-export async function planSQLite(adapter, desired) {
+export async function planSQLite(adapter, desired, {backup = false} = {}) {
     const current = await readSQLite(adapter, desired.root.entity_name);
-    return {...diffSQLite(desired, current), current};
+    const changes = new Map();
+    const plan = compareSQLite(desired, current, changes);
+    const rebuild = [];
+    for (const [name, columns] of changes) {
+        const query = conversionQuery.replaceAll('__CATALOG__', 'main.sqlite_schema');
+        const args = ['main', name, JSON.stringify(columns)];
+        const names = JSON.stringify(Object.keys(desired.root.schemas.main.tables[name].columns));
+        const losses = Object.create(null);
+        if (backup) {
+            const probes = await adapter.query(query, [...args, null, names]);
+            if (probes.some(p => p.kind === 'blocked')) {
+                plan.blocked.push(...probes.filter(p => p.kind === 'blocked').map(p => `${name}: ${p.sql}`));
+                continue;
+            }
+            for (const probe of probes) {
+                const count = Object.values((await adapter.query(probe.sql))[0])[0];
+                if (count) losses[probe.column_name] = Number(count);
+            }
+        }
+        const rows = await adapter.query(query, [...args, JSON.stringify(losses), names]);
+        for (const {kind, sql} of rows) {
+            const context = `${name} (${columns.map(c => c.name).join(', ')})`;
+            if (kind === 'blocked') { plan.blocked.push(`${context}: ${sql}`); break; }
+            if (kind === 'probe' && Object.values((await adapter.query(sql))[0])[0]) {
+                plan.blocked.push(`${context}: conversion would lose values`); break;
+            }
+            if (kind === 'sql') rebuild.push(sql);
+        }
+    }
+    return {...plan, statements:[...rebuild, ...plan.statements], current};
 }
 
-export async function migrateSQLite(adapter, desired) {
+function rebuilding(plan) {
+    return plan.statements.some(s => s.startsWith('CREATE TEMP TABLE "__asq_verify" ('));
+}
+
+export async function migrateSQLite(adapter, desired, options = {}) {
+    const preview = await planSQLite(adapter, desired, options);
+    const rebuild = rebuilding(preview);
+    const fk = rebuild && (await adapter.query('PRAGMA foreign_keys'))[0].foreign_keys;
+    if (fk) await adapter.execute('PRAGMA foreign_keys=OFF');
+    try {
+        return await applySQLite(adapter, desired, rebuild, options);
+    } finally {
+        if (fk) await adapter.execute('PRAGMA foreign_keys=ON');
+    }
+}
+
+async function applySQLite(adapter, desired, rebuild, options) {
     await adapter.execute('BEGIN IMMEDIATE');
     try {
-        const plan = await planSQLite(adapter, desired);
+        const plan = await planSQLite(adapter, desired, options);
         if (plan.blocked.length) fail(plan.blocked.join('\n'));
+        if (rebuilding(plan) && !rebuild) fail('Schema changed before conversion; retry');
         for (const sql of plan.statements) await adapter.execute(sql);
         const after = await planSQLite(adapter, desired);
         if (after.statements.length || after.blocked.length) fail(`Final check failed: ${JSON.stringify(after.blocked)}`);
