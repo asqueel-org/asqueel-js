@@ -115,6 +115,9 @@ function prepare(builder, { checkConnection = false } = {}) {
       !n.attributes.condition?.trim()
     )
       fail("virtualRelation: table requires a nonempty condition");
+    // Grammar of asqueel 0.10: package discovery from a folder has no JavaScript port.
+    if (n.tag === "packages" && n.attributes.path != null)
+      fail("packages: path is not implemented in JavaScript");
     if (child(n, "options")) readOptions(optionView(n));
     n.children.forEach(check);
   }

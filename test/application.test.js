@@ -63,6 +63,9 @@ test('enabled options retain Python preconditions and deferred features', () => 
     assert.throws(() => model(({table}) => table.options().release({handlers: {'1': 'upgrade'}})).toMigration(), /deferred in Python/);
     assert.throws(() => model(({table}) => table.options().retention({field: 'date', days: -1})).toMigration(), /invalid value for attribute 'days'/);
     assert.throws(() => model(({pkg}) => pkg.options().sysFields()).toMigration(), /not available/);
+    assert.throws(() => model(({db}) => db.options().cachedFetch()).toMigration(), /cachedFetch is not implemented in JavaScript/);
+    assert.throws(() => defineModel(root => root.db({name: 'test'}).packages({path: 'packages'})).toMigration(),
+        /path is not implemented in JavaScript/);
 });
 
 test('remapped CHECK/partial expressions are not rewritten or silently accepted', () => {

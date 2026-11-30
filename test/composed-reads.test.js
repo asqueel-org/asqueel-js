@@ -4,6 +4,7 @@
 // Rows without ORDER BY are compared as multisets.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {defineModel} from '../src/index.js';
 import {nativeSQLite} from './native-sqlite.js';
 
@@ -157,4 +158,33 @@ composedTest('shared aggregates match scalar subqueries', async (db, rows) => {
         + ' ORDER BY (SELECT sum(total) FROM invoice i WHERE i.who = c.id) DESC, c.id');
     assert.deepEqual(values(await query.fetch()), values(expected));
     assert.equal(query.compiled.sql.includes('LEFT JOIN LATERAL'), false);
+});
+
+// The cases of tests/test_composed_reads_backends.py, with SQL, parameters, rows and
+// counts of the pinned Python reference (scripts/composed_reads_oracle.py).
+const inputs = JSON.parse(readFileSync(new URL('./composed-read-inputs.json', import.meta.url)));
+const oracle = JSON.parse(readFileSync(new URL('./fixtures/composed-reads.json', import.meta.url)));
+const OPTIONS = ['columns', 'where', 'sqlparams', 'order_by', 'limit', 'group_by'];
+
+function build(db, recipe) {
+    if (recipe.operation) return build(db, recipe.left)[recipe.operation](build(db, recipe.right));
+    const options = Object.fromEntries(OPTIONS.filter(key => Object.hasOwn(recipe, key)).map(key => [key, recipe[key]]));
+    return recipe.source ? build(db, recipe.source).query(options) : db.table(recipe.table).query(options);
+}
+
+for (const [index, input] of inputs.entries()) composedTest(`Python corpus: ${input.name}`, async db => {
+    const reference = oracle.cases[index];
+    assert.equal(reference.name, input.name);
+    const query = build(db, input.query);
+    if (input.error) {
+        assert.throws(() => query.compiled, error => error.message === reference.error);
+        return;
+    }
+    const {expected} = reference;
+    assert.equal(query.compiled.sql, expected.sql);
+    assert.deepEqual(query.compiled.params, expected.params);
+    const rows = await query.fetch();
+    if (input.ordered) assert.deepEqual(rows, expected.rows);
+    else assert.deepEqual(rows.map(row => JSON.stringify(row)).sort(), expected.rows.map(row => JSON.stringify(row)).sort());
+    if (input.count) assert.equal(await query.count(), expected.count);
 });

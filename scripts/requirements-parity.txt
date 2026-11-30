@@ -1,6 +1,6 @@
 # Python reference tools only; never required by the JavaScript runtime.
 # Exact releases: scripts/python_reference.py checks them against test/fixtures/provenance.json.
-asqueel-migration[validation]==0.3.5
+asqueel-migration[validation]==0.4.0
 genro-builders==0.30.0
 genro-bag==0.28.0
 genro-tytx==0.16.4

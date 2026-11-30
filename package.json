@@ -21,6 +21,7 @@
     "verify:python": "${PYTHON:-python3} scripts/verify_python.py",
     "export:sqlite": "${PYTHON:-python3} scripts/sqlite_oracle.py",
     "export:composition": "${PYTHON:-python3} scripts/composition_oracle.py",
+    "export:composed-reads": "${PYTHON:-python3} scripts/composed_reads_oracle.py",
     "test:browser": "playwright test",
     "serve": "node scripts/serve.js",
     "check": "npm test && npm run build",
