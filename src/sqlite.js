@@ -223,8 +223,97 @@ export function diffSQLite(structure, current) {
     return compareSQLite(structure, current, null);
 }
 
-function compareSQLite(structure, current, conversions) {
+// Maps to SqliteWriter.CAPABILITIES of asqueel-migration: the DDL operations SQLite supports.
+const CAPABILITIES = new Set(['lossless_column_conversion', 'index_where', 'foreign_keys', 'inline_foreign_keys',
+    'unique_constraints', 'fk_deferrable']);
+
+// Translation of the removal handlers of asqueel-migration CommandBuilderMixin (789660b).
+// Removal handlers run only with allowRemovals. Tables, indexes and foreign keys are removed.
+// Order of the removal statements: foreign keys (removals.relations), before everything else;
+// indexes, with the table commands; tables (removals.table_commands), last.
+
+/** Keep machine-readable omissions alongside the legacy warning text. */
+function recordSkipped(plan, capability, context, {action = 'skipped'} = {}) {
+    const warning = `unsupported '${capability}': ${action} ${context}`;
+    plan.skipped.push({capability, context, warning});
+    plan.warnings.push(warning);
+}
+
+/** Record a warning and return true if the dialect lacks capability. */
+function unsupported(plan, capability, context) {
+    if (CAPABILITIES.has(capability)) return false;
+    recordSkipped(plan, capability, context);
+    return true;
+}
+
+/** Queue a removed table; planTableRemovals orders the DROP TABLE commands. */
+function removedTable(plan, item) {
+    plan.removals.tables.set(`${item.schema_name}.${item.table_name}`, item);
+}
+
+/**
+ * Order the DROP TABLE commands of the removed tables.
+ *
+ * A table is dropped after every removed table that references it.
+ * When the dialect cannot drop a foreign key, a removed table that a
+ * kept table references is skipped as drop_constraint.
+ */
+function planTableRemovals(plan, current) {
+    const pending = new Map(plan.removals.tables);
+    if (!pending.size) return;
+    const target = relation => `${relation.attributes.related_schema}.${relation.attributes.related_table}`;
+    if (!CAPABILITIES.has('drop_constraint')) {
+        for (const [schemaName, schema] of Object.entries(current.root.schemas))
+            for (const [tableName, table] of Object.entries(schema.tables || {})) {
+                if (pending.has(`${schemaName}.${tableName}`)) continue;
+                for (const relation of Object.values(table.relations || {})) {
+                    if (!pending.has(target(relation))) continue;
+                    pending.delete(target(relation));
+                    recordSkipped(plan, 'drop_constraint',
+                        `table removal ${target(relation)}: a foreign key of ${schemaName}.${tableName} references it`);
+                }
+            }
+    }
+    const commands = plan.removals.table_commands;
+    while (pending.size) {
+        const referenced = new Set([...pending].flatMap(([key, item]) => Object.values(item.relations || {})
+            .map(target).filter(name => name !== key)));
+        let ready = [...pending.keys()].filter(key => !referenced.has(key));
+        if (!ready.length) {
+            // Removed tables that reference each other: drop their foreign keys first.
+            if (CAPABILITIES.has('drop_constraint'))
+                for (const item of pending.values())
+                    for (const relation of Object.values(item.relations || {})) removedRelation(plan, relation);
+            ready = [...pending.keys()];
+        }
+        for (const key of ready) {
+            const item = pending.get(key);
+            pending.delete(key);
+            commands.push(`DROP TABLE ${tableSqlName(item)};`);
+        }
+    }
+}
+
+/** Return the DROP INDEX command for a removed index, or null. */
+function removedIndex(item) {
+    // An index that belongs to a constraint is removed with the constraint.
+    if (item.attributes.constraint_type) return null;
+    const name = item.attributes.index_name || item.entity_name;
+    return `DROP INDEX IF EXISTS ${quote(item.schema_name)}.${quote(name)};`;
+}
+
+/** Skip a removed foreign key as drop_constraint: SQLite cannot drop it. */
+function removedRelation(plan, item) {
+    const context = `foreign key removal on ${item.schema_name}.${item.table_name} (${item.entity_name})`;
+    if (unsupported(plan, 'drop_constraint', context)) return;
+    fail(`${context}: drop_constraint is not implemented`);
+}
+
+const tableSqlName = item => `${quote(item.schema_name)}.${quote(item.table_name)}`;
+
+function compareSQLite(structure, current, conversions, {allowRemovals = false} = {}) {
     const {desired, warnings} = prepareDesired(structure), statements = [], blocked = [];
+    const plan = {statements, blocked, warnings, skipped: [], removals: {relations: [], tables: new Map(), table_commands: []}};
     const wanted = desired.root.schemas.main?.tables || {}, actual = current.root.schemas.main?.tables || {};
     const reserved = new Map();
     for (const [tn, t] of Object.entries(actual)) for (const idx of Object.values(t.indexes)) reserved.set(idx.attributes.index_name.toLowerCase(), tn);
@@ -257,7 +346,13 @@ function compareSQLite(structure, current, conversions) {
             }
             for (const group of ['constraints', 'relations']) {
                 const semantic = values => Object.fromEntries(Object.entries(values).map(([k, v]) => [k, attrsWithoutName(v.attributes)]));
-                if (!equal(semantic(t[group]), semantic(old[group]))) blocked.push(`${name}: changing ${group} requires a table rebuild`);
+                let previous = old[group];
+                if (allowRemovals && group === 'relations') {
+                    for (const [id, relation] of Object.entries(old.relations))
+                        if (!Object.hasOwn(t.relations, id)) removedRelation(plan, relation);
+                    previous = Object.fromEntries(Object.entries(old.relations).filter(([id]) => Object.hasOwn(t.relations, id)));
+                }
+                if (!equal(semantic(t[group]), semantic(previous))) blocked.push(`${name}: changing ${group} requires a table rebuild`);
             }
         }
         for (const [id, idx] of Object.entries(t.indexes)) {
@@ -268,18 +363,31 @@ function compareSQLite(structure, current, conversions) {
                 else { reserved.set(indexName, name); statements.push(createIndexSQL(name, idx.attributes)); }
             } else if (!equal(attrsWithoutName(idx.attributes), attrsWithoutName(previous.attributes))) blocked.push(`${name}: change of index ${id} not supported`);
         }
-        for (const id of Object.keys(old?.indexes || {})) if (!Object.hasOwn(t.indexes, id)) blocked.push(`${name}: removal of index ${id} not supported`);
+        for (const [id, index] of Object.entries(old?.indexes || {})) {
+            if (Object.hasOwn(t.indexes, id)) continue;
+            if (!allowRemovals) { blocked.push(`${name}: removal of index ${id} not supported`); continue; }
+            const command = removedIndex(index);
+            if (command) statements.push(command);
+        }
     }
-    for (const name of Object.keys(actual)) if (!Object.hasOwn(wanted, name)) blocked.push(`${name}: table present in the database but absent from the model`);
-    return {statements, blocked, warnings};
+    for (const [name, table] of Object.entries(actual)) {
+        if (Object.hasOwn(wanted, name)) continue;
+        if (allowRemovals) removedTable(plan, table);
+        else blocked.push(`${name}: table present in the database but absent from the model`);
+    }
+    planTableRemovals(plan, current);
+    // Foreign keys are dropped first; removed tables are dropped after every other change.
+    statements.unshift(...plan.removals.relations);
+    statements.push(...plan.removals.table_commands);
+    return {statements, blocked, warnings, skipped: plan.skipped.map(change => change.warning), skippedChanges: plan.skipped};
 }
 
 // Without force or backup, a lost value blocks the plan. With force, each lost value
 // becomes NULL. With backup, each column with lost values also keeps its originals in <column>_bck.
-export async function planSQLite(adapter, desired, {force = false, backup = false} = {}) {
+export async function planSQLite(adapter, desired, {force = false, backup = false, allowRemovals = false} = {}) {
     const current = await readSQLite(adapter, desired.root.entity_name);
     const changes = new Map();
-    const plan = compareSQLite(desired, current, changes);
+    const plan = compareSQLite(desired, current, changes, {allowRemovals});
     const rebuild = [];
     for (const [name, columns] of changes) {
         const desiredNames = Object.keys(desired.root.schemas.main.tables[name].columns);
@@ -311,10 +419,13 @@ async function applySQLite(adapter, desired, rebuild, options) {
     try {
         const plan = await planSQLite(adapter, desired, options);
         if (plan.blocked.length) fail(plan.blocked.join('\n'));
+        // Unsupported operations prevent execution, as apply_migration does.
+        if (plan.skipped.length) fail(plan.skipped.join('; '));
         if (rebuilding(plan) && !rebuild) fail('Schema changed before conversion; retry');
         for (const sql of plan.statements) await adapter.execute(sql);
-        const after = await planSQLite(adapter, desired);
-        if (after.statements.length || after.blocked.length) fail(`Final check failed: ${JSON.stringify(after.blocked)}`);
+        const after = await planSQLite(adapter, desired, {allowRemovals: options.allowRemovals});
+        if (after.statements.length || after.blocked.length || after.skipped.length)
+            fail(`Final check failed: ${JSON.stringify([...after.blocked, ...after.skipped])}`);
         if ((await adapter.query('PRAGMA main.foreign_key_check')).length) fail('Foreign key violations after the migration');
         await adapter.execute('COMMIT');
         return {executed: plan.statements, warnings: plan.warnings, current: after.current, residual: []};

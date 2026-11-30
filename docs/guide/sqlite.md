@@ -34,7 +34,7 @@ The JavaScript migrator is additive and works on the `main` schema:
 
 - **supported:** new tables (also with composite keys, UNIQUE and deferrable foreign
   keys), new nullable columns, required columns with literal defaults, lossless text/numeric type conversions on ordinary columns, and new non-unique indexes, including partial and ordered indexes;
-- **refused with an explicit error:** removals, lossy or unsupported type changes, changes of default or
+- **refused with an explicit error:** column removals, removals without `allowRemovals`, lossy or unsupported type changes, changes of default or
   constraints, CHECK constraints added later, generated columns, views, triggers,
   collations, expression indexes and explicit UNIQUE indexes.
 
@@ -56,6 +56,19 @@ values in `<column>_bck` when a conversion would lose any. In the new column
 only those incompatible values become NULL. Cleanly converted columns need no
 backup. A NOT NULL destination or an occupied backup name blocks the migration.
 Subsequent plans recognize backup columns made by any of the three migrators.
+
+Pass `{allowRemovals: true}` to `planSQLite` and `migrateSQLite` to remove
+indexes and tables that the model no longer has:
+
+- a removed index gets `DROP INDEX IF EXISTS`;
+- a removed table gets `DROP TABLE`, after the removed tables that reference it;
+- SQLite cannot drop a foreign key. A removed foreign key, and a removed table
+  that a kept table references, are skipped as `drop_constraint`.
+
+The plan lists each skipped change in `skipped` (the warning text) and
+`skippedChanges` (`{capability, context, warning}`), as asqueel-migration does.
+The skipped changes do not block the other statements of the plan, but
+`migrateSQLite` refuses a plan with skipped changes.
 
 ## The adapter contract
 
