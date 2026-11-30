@@ -5,7 +5,7 @@ The test suite compares Asqueel JS with a pinned Python reference.
 
 | Package | Reference |
 |---|---|
-| asqueel | 0.9.5, commit `74c8f55` (develop, before the 0.10.0 release) |
+| asqueel | 0.10.0, commit `408f8af` (release tag `v0.10.0`) |
 | asqueel-migration | 0.4.0 |
 | genro-builders | 0.30.0 |
 | genro-bag | 0.28.0 |
