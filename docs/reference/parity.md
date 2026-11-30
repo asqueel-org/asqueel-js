@@ -5,8 +5,8 @@ The test suite compares Asqueel JS with a pinned Python reference.
 
 | Package | Reference |
 |---|---|
-| asqueel | 0.9.0, commit `baf4582` (release tag `v0.9.0`) |
-| asqueel-migration | 0.3.5 |
+| asqueel | 0.10.0, commit `408f8af` (release tag `v0.10.0`) |
+| asqueel-migration | 0.4.0 |
 | genro-builders | 0.30.0 |
 | genro-bag | 0.28.0 |
 | genro-tytx | 0.16.4 |
@@ -36,6 +36,7 @@ model corpus only. Fixtures are never edited by hand.
 | Independent examples | 5 | composed source and migration JSON of recipes written separately in Python and JS |
 | SQLite migrations | 2 | migration, catalog read back, empty residual diff |
 | Queries and CRUD | 352 | composed source, migration JSON, exact SQL, parameters, SQLite rows |
+| Composed reads (`test/composed-read-inputs.json`) | 17 | the cases of `tests/test_composed_reads_backends.py` on SQLite: exact SQL, parameters, rows, counts, rejections |
 | Write cycle (`sysFields`, hooks) | 26 | records, ordered events, nested writes, DML, stored rows after commit or rollback |
 | Hierarchies and counters | 39 | as above, with moves, roots, scopes and relative indexes |
 | `onUpdate` cascades | 27 | as above, with multi-level and cyclic graphs |

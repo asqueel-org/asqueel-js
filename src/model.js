@@ -10,7 +10,7 @@ import {
   makeNode,
   expandModelOptions,
 } from "./model-options.js";
-import { renderMigration, SQL_ACTIONS as sqlActions } from "./migration.js";
+import { adapterClass, renderMigration, SQL_ACTIONS as sqlActions } from "./migration.js";
 import { connectionSettings } from "./connection.js";
 const copy = structuredClone,
   own = (o, k) => Object.hasOwn(o, k);
@@ -115,6 +115,9 @@ function prepare(builder, { checkConnection = false } = {}) {
       !n.attributes.condition?.trim()
     )
       fail("virtualRelation: table requires a nonempty condition");
+    // Grammar of asqueel 0.10: package discovery from a folder has no JavaScript port.
+    if (n.tag === "packages" && n.attributes.path != null)
+      fail("packages: path is not implemented in JavaScript");
     if (child(n, "options")) readOptions(optionView(n));
     n.children.forEach(check);
   }
@@ -792,7 +795,9 @@ export class DbModel {
       onDelete: action(a.onDelete),
       onDelete_sql: action(a.onDelete_sql),
       onUpdate: action(a.onUpdate),
-      onUpdate_sql: action(a.onUpdate_sql || "cascade"),
+      onUpdate_sql: action(
+        a.onUpdate_sql || adapterClass(this.implementation).onUpdateSqlDefault,
+      ),
       onDuplicate: a.onDuplicate ?? null,
       deferred: a.deferred ?? null,
       private_relation: !a.relation_name && a.one_one !== "*",

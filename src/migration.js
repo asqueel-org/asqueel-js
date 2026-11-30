@@ -17,6 +17,23 @@ export const SQL_ACTIONS = {c: 'CASCADE', cascade: 'CASCADE', r: 'RESTRICT', res
     sd: 'SET DEFAULT', setdefault: 'SET DEFAULT', 'set default': 'SET DEFAULT'};
 const RELATION_ACTIONS = {onDelete_sql: 'on_delete', onUpdate_sql: 'on_update'};
 
+// Maps to the SqlDbAdapter class of each asqueel.adapters module: only the attributes
+// that the model and the renderer read. on_update_sql_default: the onUpdate_sql of a
+// relation that does not declare one, as legacy; DuckDB foreign keys have no ON UPDATE action.
+const ADAPTER_CLASSES = {
+    sqlite: {onUpdateSqlDefault: 'cascade'}, postgres: {onUpdateSqlDefault: 'cascade'},
+    postgres3: {onUpdateSqlDefault: 'cascade'}, mysql: {onUpdateSqlDefault: 'cascade'},
+    mssql: {onUpdateSqlDefault: 'cascade'}, duckdb: {onUpdateSqlDefault: null},
+};
+
+/** The ``SqlDbAdapter`` class of ``implementation``: ``name`` or ``name:module``, as legacy. */
+export function adapterClass(implementation) {
+    // A ``name:module`` implementation names a Python module; JavaScript reads the name.
+    const name = (implementation || 'sqlite').split(':')[0];
+    if (!Object.hasOwn(ADAPTER_CLASSES, name)) fail(`Unknown implementation: ${name}`);
+    return ADAPTER_CLASSES[name];
+}
+
 export const defaultIndexName = (table, columns) => `${table}_${names(columns).join('_')}_key`;
 export const packageSqlschema = (attributes, implementation) =>
     attributes.sqlschema || ((implementation || 'sqlite').split(':')[0] === 'sqlite' ? 'main' : 'public');
@@ -225,6 +242,7 @@ export function renderMigration(db, {foreignKeys = true} = {}) {
             tables.set(table.key, table);
         }
     const targetIndexes = [];
+    const onUpdateDefault = adapterClass(implementation).onUpdateSqlDefault;
     for (const table of tables.values())
         for (const [columns, attributes] of table.relations) {
             const parts = String(attributes.related_column).split('.').map(p => p.trim());
@@ -236,8 +254,8 @@ export function renderMigration(db, {foreignKeys = true} = {}) {
             const values = {related_schema: remote.schema, related_table: remote.name,
                 related_columns: remoteColumns, constraint_type: 'FOREIGN KEY'};
             for (const [key, out] of Object.entries(RELATION_ACTIONS)) {
-                // GenroPy onUpdate_sql defaults to cascade.
-                const value = attributes[key] || (key === 'onUpdate_sql' ? 'cascade' : null);
+                // The adapter gives onUpdate_sql when the relation omits it.
+                const value = attributes[key] || (key === 'onUpdate_sql' ? onUpdateDefault : null);
                 if (value && SQL_ACTIONS[value.toLowerCase()]) values[out] = SQL_ACTIONS[value.toLowerCase()];
             }
             if (attributes.deferrable || attributes.deferred) values.deferrable = true;

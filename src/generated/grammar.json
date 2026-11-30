@@ -2908,7 +2908,7 @@
       "_meta": null
     },
     "relation": {
-      "doc": "A relation on a column. Navigable by default, physical on demand.\n\n        At most one per local structural key: the grammar accepts the insertion\n        so the whole document can be built, and ``SqlBuilder.validate_model``\n        reports every conflicting relation together.\n\n        Args:\n            related_column: the target, ``package.table.column`` or ``package.table``\n                (target columns default to the target pkey).\n            foreign_key: emit a physical FK. Only these relations project\n                a foreign key into the migration JSON; every relation on a\n                physical column indexes it.\n            onDelete: semantic; Python action on delete of the target row:\n                ``raise``, ``cascade``, ``setnull``, ``ignore``,\n                optionally followed by ``:message``.\n            onUpdate: semantic; Python action on update, same values.\n            onDelete_sql: SQL action of the foreign key on delete:\n                ``cascade``, ``restrict``, ``no action``, ``setnull``,\n                ``setdefault`` (any case; ``set null``/``set default`` too),\n                or the legacy abbreviations ``C``, ``R``, ``N``, ``SN``, ``SD``.\n            onUpdate_sql: SQL action of the foreign key on update, same\n                values; ``cascade`` when absent.\n            deferred: DEFERRABLE INITIALLY DEFERRED. True by default when\n                ``onDelete`` or ``onDelete_sql`` is ``setnull``.\n            deferrable: make the foreign key DEFERRABLE. Without\n                ``initially_deferred`` it is initially immediate.\n            initially_deferred: start a deferrable foreign key deferred.\n            indexed: the index of the relation columns, with or without a\n                foreign key. On by default, as legacy; ``False`` states that\n                the columns are deliberately left unindexed.\n            relation_name: semantic; name of the inverse relation on the target\n                (``@<relation_name>``).\n            one_name: semantic; human label of the one side.\n            many_name: semantic; human label of the many side.\n            one_one: semantic; the relation is 1:1. ``'*'`` without\n                ``relation_name`` names the inverse after the many table and\n                makes it public.\n            insensitive: semantic; join case-insensitively.\n            join_on: semantic; the ON condition in place of the key\n                equality. Wins over ``cnd``.\n            cnd: semantic; the ON condition in place of the key equality.\n                The relation projects no foreign key.\n            between: semantic; ``'value;low;high'``, a range condition in\n                place of the key equality.\n        ",
+      "doc": "A relation on a column. Navigable by default, physical on demand.\n\n        At most one per local structural key: the grammar accepts the insertion\n        so the whole document can be built, and ``SqlBuilder.validate_model``\n        reports every conflicting relation together.\n\n        Args:\n            related_column: the target, ``package.table.column`` or ``package.table``\n                (target columns default to the target pkey).\n            foreign_key: emit a physical FK. Only these relations project\n                a foreign key into the migration JSON; every relation on a\n                physical column indexes it.\n            onDelete: semantic; Python action on delete of the target row:\n                ``raise``, ``cascade``, ``setnull``, ``ignore``,\n                optionally followed by ``:message``.\n            onUpdate: semantic; Python action on update, same values.\n            onDelete_sql: SQL action of the foreign key on delete:\n                ``cascade``, ``restrict``, ``no action``, ``setnull``,\n                ``setdefault`` (any case; ``set null``/``set default`` too),\n                or the legacy abbreviations ``C``, ``R``, ``N``, ``SN``, ``SD``.\n            onUpdate_sql: SQL action of the foreign key on update, same\n                values; when absent, the default of the backend adapter:\n                ``cascade``, no action on DuckDB.\n            deferred: DEFERRABLE INITIALLY DEFERRED. True by default when\n                ``onDelete`` or ``onDelete_sql`` is ``setnull``.\n            deferrable: make the foreign key DEFERRABLE. Without\n                ``initially_deferred`` it is initially immediate.\n            initially_deferred: start a deferrable foreign key deferred.\n            indexed: the index of the relation columns, with or without a\n                foreign key. On by default, as legacy; ``False`` states that\n                the columns are deliberately left unindexed.\n            relation_name: semantic; name of the inverse relation on the target\n                (``@<relation_name>``).\n            one_name: semantic; human label of the one side.\n            many_name: semantic; human label of the many side.\n            one_one: semantic; the relation is 1:1. ``'*'`` without\n                ``relation_name`` names the inverse after the many table and\n                makes it public.\n            insensitive: semantic; join case-insensitively.\n            join_on: semantic; the ON condition in place of the key\n                equality. Wins over ``cnd``.\n            cnd: semantic; the ON condition in place of the key equality.\n                The relation projects no foreign key.\n            between: semantic; ``'value;low;high'``, a range condition in\n                place of the key equality.\n        ",
       "sub_tags": "",
       "parent_tags": "column, compositeColumn, aliasColumn, formulaColumn, subQueryColumn, pyColumn, bagItemColumn",
       "inherits_from": null,
@@ -3579,13 +3579,36 @@
       }
     },
     "packages": {
-      "doc": "Logical packages; distinct from physical schemas.",
+      "doc": "Logical packages; distinct from physical schemas.\n\n        Args:\n            path: folder whose subfolders are packages in the legacy layout;\n                each subfolder declares the package named after it, with that\n                subfolder as its ``path``.\n        ",
       "sub_tags": "package",
       "parent_tags": "db",
       "inherits_from": null,
       "ns": null,
       "attributes": {
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "path",
+            "kind": "positional_or_keyword",
+            "role": "attribute",
+            "annotation": {
+              "kind": "union",
+              "items": [
+                {
+                  "kind": "type",
+                  "module": "builtins",
+                  "name": "str"
+                },
+                {
+                  "kind": "type",
+                  "module": "builtins",
+                  "name": "NoneType"
+                }
+              ]
+            },
+            "has_default": true,
+            "default": null
+          }
+        ],
         "accepts_var_keyword": false,
         "accepts_var_positional": false
       },
@@ -4412,6 +4435,21 @@
         "accepts_var_positional": false
       },
       "node_label": "sysFields",
+      "collection_key": null,
+      "_meta": null
+    },
+    "cachedFetch": {
+      "doc": "Enable cached fetch: expansion adds schema ``_asql_`` with table ``_asql_cached_fetch``.",
+      "sub_tags": "",
+      "parent_tags": "options",
+      "inherits_from": null,
+      "ns": null,
+      "attributes": {
+        "parameters": [],
+        "accepts_var_keyword": false,
+        "accepts_var_positional": false
+      },
+      "node_label": "cachedFetch",
       "collection_key": null,
       "_meta": null
     },

@@ -1,0 +1,305 @@
+[
+  {
+    "name": "set_operator_union",
+    "query": {
+      "operation": "union",
+      "left": {
+        "table": "app.invoice",
+        "columns": "$who AS c"
+      },
+      "right": {
+        "table": "app.line",
+        "columns": "@invoice_id.who AS b"
+      }
+    },
+    "count": true
+  },
+  {
+    "name": "set_operator_unionAll",
+    "query": {
+      "operation": "unionAll",
+      "left": {
+        "table": "app.invoice",
+        "columns": "$who AS c"
+      },
+      "right": {
+        "table": "app.line",
+        "columns": "@invoice_id.who AS b"
+      }
+    },
+    "count": true
+  },
+  {
+    "name": "set_operator_intersect",
+    "query": {
+      "operation": "intersect",
+      "left": {
+        "table": "app.invoice",
+        "columns": "$who AS c"
+      },
+      "right": {
+        "table": "app.line",
+        "columns": "@invoice_id.who AS b"
+      }
+    },
+    "count": true
+  },
+  {
+    "name": "set_operator_except",
+    "query": {
+      "operation": "except",
+      "left": {
+        "table": "app.invoice",
+        "columns": "$who AS c"
+      },
+      "right": {
+        "table": "app.line",
+        "columns": "@invoice_id.who AS b"
+      }
+    },
+    "count": true
+  },
+  {
+    "name": "nested_set_operations",
+    "query": {
+      "operation": "intersect",
+      "left": {
+        "operation": "union",
+        "left": {
+          "operation": "unionAll",
+          "left": {
+            "table": "app.invoice",
+            "columns": "$who AS c"
+          },
+          "right": {
+            "table": "app.line",
+            "columns": "@invoice_id.who AS b"
+          }
+        },
+        "right": {
+          "table": "app.invoice",
+          "columns": "$who AS c",
+          "where": "$total<:t",
+          "sqlparams": {
+            "t": 60
+          }
+        }
+      },
+      "right": {
+        "table": "app.invoice",
+        "columns": "$who AS c"
+      }
+    }
+  },
+  {
+    "name": "query_on_grouped_query",
+    "ordered": true,
+    "query": {
+      "source": {
+        "table": "app.invoice",
+        "columns": "$who, SUM($total) AS total",
+        "group_by": "$who"
+      },
+      "columns": "@who.name AS name, $total",
+      "where": "$total >= :minimum",
+      "sqlparams": {
+        "minimum": 50
+      },
+      "order_by": "$total DESC, $who",
+      "limit": 2
+    }
+  },
+  {
+    "name": "relation_after_set_operation",
+    "ordered": true,
+    "query": {
+      "source": {
+        "operation": "union",
+        "left": {
+          "table": "app.invoice",
+          "columns": "$who AS c"
+        },
+        "right": {
+          "table": "app.line",
+          "columns": "@invoice_id.who AS b"
+        }
+      },
+      "columns": "$c, @c.name AS name, @c.@region_id.name AS region",
+      "order_by": "$c"
+    }
+  },
+  {
+    "name": "ambiguous_position_readable",
+    "query": {
+      "source": {
+        "operation": "unionAll",
+        "left": {
+          "table": "app.invoice",
+          "columns": "$who AS c"
+        },
+        "right": {
+          "table": "app.invoice",
+          "columns": "$vendor AS v"
+        }
+      },
+      "columns": "$c"
+    }
+  },
+  {
+    "name": "ambiguous_position_refuses_navigation",
+    "error": true,
+    "query": {
+      "source": {
+        "operation": "unionAll",
+        "left": {
+          "table": "app.invoice",
+          "columns": "$who AS c"
+        },
+        "right": {
+          "table": "app.invoice",
+          "columns": "$vendor AS v"
+        }
+      },
+      "columns": "@c.name AS name"
+    }
+  },
+  {
+    "name": "ambiguous_three_branches_refuse_navigation",
+    "error": true,
+    "query": {
+      "source": {
+        "operation": "union",
+        "left": {
+          "operation": "union",
+          "left": {
+            "table": "app.invoice",
+            "columns": "$who AS c"
+          },
+          "right": {
+            "table": "app.line",
+            "columns": "@invoice_id.who AS b"
+          }
+        },
+        "right": {
+          "table": "app.invoice",
+          "columns": "$vendor AS v"
+        }
+      },
+      "columns": "@c.name AS name"
+    }
+  },
+  {
+    "name": "branches_keep_order_limit_parameters",
+    "count": true,
+    "query": {
+      "source": {
+        "operation": "unionAll",
+        "left": {
+          "table": "app.invoice",
+          "columns": "$who AS c",
+          "where": "$total>:t",
+          "sqlparams": {
+            "t": 40
+          },
+          "order_by": "$total DESC",
+          "limit": 2
+        },
+        "right": {
+          "table": "app.line",
+          "columns": "@invoice_id.who AS b",
+          "where": "$qty>:t",
+          "sqlparams": {
+            "t": 3
+          },
+          "order_by": "$qty DESC",
+          "limit": 1
+        }
+      },
+      "columns": "$c",
+      "where": "$c IS NOT NULL"
+    }
+  },
+  {
+    "name": "written_name_alone",
+    "ordered": true,
+    "query": {
+      "table": "app.invoice",
+      "columns": "$who AS Contact",
+      "where": "$id=:i",
+      "sqlparams": {
+        "i": 10
+      }
+    }
+  },
+  {
+    "name": "written_name_on_query",
+    "ordered": true,
+    "query": {
+      "source": {
+        "table": "app.invoice",
+        "columns": "$who AS Contact",
+        "where": "$id=:i",
+        "sqlparams": {
+          "i": 10
+        }
+      },
+      "columns": "$Contact"
+    }
+  },
+  {
+    "name": "quoted_name_on_query",
+    "ordered": true,
+    "query": {
+      "source": {
+        "table": "app.invoice",
+        "columns": "$who AS \"Contact\"",
+        "where": "$id=10"
+      },
+      "columns": "$Contact"
+    }
+  },
+  {
+    "name": "parts_lose_their_order",
+    "ordered": true,
+    "query": {
+      "source": {
+        "operation": "unionAll",
+        "left": {
+          "table": "app.invoice",
+          "columns": "$who AS c",
+          "order_by": "$total DESC"
+        },
+        "right": {
+          "table": "app.invoice",
+          "columns": "$who AS c",
+          "order_by": "$total DESC",
+          "limit": 2
+        }
+      },
+      "columns": "$c",
+      "order_by": "$c"
+    }
+  },
+  {
+    "name": "query_alone_keeps_its_order",
+    "ordered": true,
+    "query": {
+      "table": "app.invoice",
+      "columns": "$who AS c",
+      "order_by": "$total DESC"
+    }
+  },
+  {
+    "name": "shared_aggregates",
+    "ordered": true,
+    "query": {
+      "table": "app.customer",
+      "columns": "$id, $n_invoices AS n, $invoiced AS total",
+      "where": "$n_invoices >= :k",
+      "sqlparams": {
+        "k": 1
+      },
+      "order_by": "$invoiced DESC, $id"
+    }
+  }
+]

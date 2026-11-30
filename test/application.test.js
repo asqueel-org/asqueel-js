@@ -63,6 +63,9 @@ test('enabled options retain Python preconditions and deferred features', () => 
     assert.throws(() => model(({table}) => table.options().release({handlers: {'1': 'upgrade'}})).toMigration(), /deferred in Python/);
     assert.throws(() => model(({table}) => table.options().retention({field: 'date', days: -1})).toMigration(), /invalid value for attribute 'days'/);
     assert.throws(() => model(({pkg}) => pkg.options().sysFields()).toMigration(), /not available/);
+    assert.throws(() => model(({db}) => db.options().cachedFetch()).toMigration(), /cachedFetch is not implemented in JavaScript/);
+    assert.throws(() => defineModel(root => root.db({name: 'test'}).packages({path: 'packages'})).toMigration(),
+        /path is not implemented in JavaScript/);
 });
 
 test('remapped CHECK/partial expressions are not rewritten or silently accepted', () => {
@@ -74,4 +77,20 @@ test('remapped CHECK/partial expressions are not rewritten or silently accepted'
         table.columns().column({name: 'code', dtype: 'T', sqlname: 'other'});
         table.indexes().index({name: 'idx', columns: 'code', where: 'code IS NOT NULL'});
     }).toMigration(), /partial index with remapped/);
+});
+
+test('the adapter gives the onUpdate_sql of a relation that omits it', () => {
+    for (const [implementation, expected] of [['sqlite', 'CASCADE'], ['duckdb', undefined]]) {
+        const built = defineModel(root => {
+            const tables = root.db({name: 'test', implementation}).packages().package({name: 'app'}).tables();
+            tables.table({name: 'a', pkey: 'id'}).columns().column({name: 'id', dtype: 'I'});
+            const columns = tables.table({name: 'b', pkey: 'id'}).columns();
+            columns.column({name: 'id', dtype: 'I'});
+            columns.column({name: 'a_id', dtype: 'I'}).relation({related_column: 'app.a.id', foreign_key: true});
+        });
+        const schema = Object.values(built.toMigration().root.schemas)[0];
+        assert.equal(Object.values(schema.tables.app_b.relations)[0].attributes.on_update, expected);
+        const joiner = [...built.resolve().relations.values()].find(r => r.many_relation === 'app.b.a_id');
+        assert.equal(joiner.onUpdate_sql ?? null, expected === undefined ? null : 'cascade');
+    }
 });

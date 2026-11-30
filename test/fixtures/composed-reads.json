@@ -1,0 +1,357 @@
+{
+  "cases": [
+    {
+      "name": "set_operator_union",
+      "expected": {
+        "sql": "SELECT * FROM (SELECT \"t0\".\"who\" AS c\n FROM \"main\".\"invoice\" AS \"t0\") AS \"branch\" UNION SELECT * FROM (SELECT \"t1\".\"who\" AS b\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"invoice\" AS \"t1\" ON ((\"t0\".\"invoice_id\")=\"t1\".\"id\")) AS \"branch\"",
+        "params": {},
+        "rows": [
+          {
+            "c": null
+          },
+          {
+            "c": 1
+          },
+          {
+            "c": 2
+          },
+          {
+            "c": 3
+          }
+        ],
+        "count": 4
+      }
+    },
+    {
+      "name": "set_operator_unionAll",
+      "expected": {
+        "sql": "SELECT * FROM (SELECT \"t0\".\"who\" AS c\n FROM \"main\".\"invoice\" AS \"t0\") AS \"branch\" UNION ALL SELECT * FROM (SELECT \"t1\".\"who\" AS b\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"invoice\" AS \"t1\" ON ((\"t0\".\"invoice_id\")=\"t1\".\"id\")) AS \"branch\"",
+        "params": {},
+        "rows": [
+          {
+            "c": 1
+          },
+          {
+            "c": 1
+          },
+          {
+            "c": 2
+          },
+          {
+            "c": null
+          },
+          {
+            "c": 3
+          },
+          {
+            "c": 1
+          },
+          {
+            "c": 1
+          },
+          {
+            "c": 2
+          },
+          {
+            "c": null
+          },
+          {
+            "c": null
+          },
+          {
+            "c": 3
+          }
+        ],
+        "count": 11
+      }
+    },
+    {
+      "name": "set_operator_intersect",
+      "expected": {
+        "sql": "SELECT * FROM (SELECT \"t0\".\"who\" AS c\n FROM \"main\".\"invoice\" AS \"t0\") AS \"branch\" INTERSECT SELECT * FROM (SELECT \"t1\".\"who\" AS b\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"invoice\" AS \"t1\" ON ((\"t0\".\"invoice_id\")=\"t1\".\"id\")) AS \"branch\"",
+        "params": {},
+        "rows": [
+          {
+            "c": null
+          },
+          {
+            "c": 1
+          },
+          {
+            "c": 2
+          },
+          {
+            "c": 3
+          }
+        ],
+        "count": 4
+      }
+    },
+    {
+      "name": "set_operator_except",
+      "expected": {
+        "sql": "SELECT * FROM (SELECT \"t0\".\"who\" AS c\n FROM \"main\".\"invoice\" AS \"t0\") AS \"branch\" EXCEPT SELECT * FROM (SELECT \"t1\".\"who\" AS b\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"invoice\" AS \"t1\" ON ((\"t0\".\"invoice_id\")=\"t1\".\"id\")) AS \"branch\"",
+        "params": {},
+        "rows": [],
+        "count": 0
+      }
+    },
+    {
+      "name": "nested_set_operations",
+      "expected": {
+        "sql": "SELECT * FROM (SELECT * FROM (SELECT * FROM (SELECT \"t0\".\"who\" AS c\n FROM \"main\".\"invoice\" AS \"t0\") AS \"branch\" UNION ALL SELECT * FROM (SELECT \"t1\".\"who\" AS b\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"invoice\" AS \"t1\" ON ((\"t0\".\"invoice_id\")=\"t1\".\"id\")) AS \"branch\") AS \"branch\" UNION SELECT * FROM (SELECT \"t0\".\"who\" AS c\n FROM \"main\".\"invoice\" AS \"t0\"\nWHERE (\"t0\".\"total\"<:read3_t)) AS \"branch\") AS \"branch\" INTERSECT SELECT * FROM (SELECT \"t0\".\"who\" AS c\n FROM \"main\".\"invoice\" AS \"t0\") AS \"branch\"",
+        "params": {
+          "read3_t": 60
+        },
+        "rows": [
+          {
+            "c": null
+          },
+          {
+            "c": 1
+          },
+          {
+            "c": 2
+          },
+          {
+            "c": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "query_on_grouped_query",
+      "expected": {
+        "sql": "SELECT \"t1\".\"name\" AS name,\n\"t0\".\"total\" AS \"total\"\n FROM (SELECT \"t0\".\"who\" AS \"who\",\nSUM(\"t0\".\"total\") AS total\n FROM \"main\".\"invoice\" AS \"t0\"\nGROUP BY \"t0\".\"who\") AS \"t0\"\n       LEFT JOIN \"main\".\"customer\" AS \"t1\" ON (\"t0\".\"who\" = \"t1\".\"id\")\nWHERE \"t0\".\"total\" >= :read2_minimum\nORDER BY \"t0\".\"total\" DESC, \"t0\".\"who\"\nLIMIT 2",
+        "params": {
+          "read2_minimum": 50
+        },
+        "rows": [
+          {
+            "name": "Ada",
+            "total": 150
+          },
+          {
+            "name": "Bea",
+            "total": 70
+          }
+        ]
+      }
+    },
+    {
+      "name": "relation_after_set_operation",
+      "expected": {
+        "sql": "SELECT \"t0\".\"c\" AS \"c\",\n\"t1\".\"name\" AS name,\n\"t2\".\"name\" AS region\n FROM (SELECT * FROM (SELECT \"t0\".\"who\" AS c\n FROM \"main\".\"invoice\" AS \"t0\") AS \"branch\" UNION SELECT * FROM (SELECT \"t1\".\"who\" AS b\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"invoice\" AS \"t1\" ON ((\"t0\".\"invoice_id\")=\"t1\".\"id\")) AS \"branch\") AS \"t0\"\n       LEFT JOIN \"main\".\"customer\" AS \"t1\" ON (\"t0\".\"c\" = \"t1\".\"id\")\n       LEFT JOIN \"main\".\"region\" AS \"t2\" ON ((\"t1\".\"region_id\")=\"t2\".\"id\")\nORDER BY \"t0\".\"c\"",
+        "params": {},
+        "rows": [
+          {
+            "c": null,
+            "name": null,
+            "region": null
+          },
+          {
+            "c": 1,
+            "name": "Ada",
+            "region": "West"
+          },
+          {
+            "c": 2,
+            "name": "Bea",
+            "region": "East"
+          },
+          {
+            "c": 3,
+            "name": "Cal",
+            "region": "West"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ambiguous_position_readable",
+      "expected": {
+        "sql": "SELECT \"t0\".\"c\" AS \"c\"\n FROM (SELECT * FROM (SELECT \"t0\".\"who\" AS c\n FROM \"main\".\"invoice\" AS \"t0\") AS \"branch\" UNION ALL SELECT * FROM (SELECT \"t0\".\"vendor\" AS v\n FROM \"main\".\"invoice\" AS \"t0\") AS \"branch\") AS \"t0\"",
+        "params": {},
+        "rows": [
+          {
+            "c": 1
+          },
+          {
+            "c": 1
+          },
+          {
+            "c": 2
+          },
+          {
+            "c": null
+          },
+          {
+            "c": 3
+          },
+          {
+            "c": 1
+          },
+          {
+            "c": 2
+          },
+          {
+            "c": 1
+          },
+          {
+            "c": 2
+          },
+          {
+            "c": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ambiguous_position_refuses_navigation",
+      "error": "No unambiguous projected relation for @c: each branch must expose the same target key, join predicate and its source columns"
+    },
+    {
+      "name": "ambiguous_three_branches_refuse_navigation",
+      "error": "No unambiguous projected relation for @c: each branch must expose the same target key, join predicate and its source columns"
+    },
+    {
+      "name": "branches_keep_order_limit_parameters",
+      "expected": {
+        "sql": "SELECT \"t0\".\"c\" AS \"c\"\n FROM (SELECT * FROM (SELECT \"t0\".\"who\" AS c\n FROM \"main\".\"invoice\" AS \"t0\"\nWHERE (\"t0\".\"total\">:read1_t)\nORDER BY \"t0\".\"total\" DESC\nLIMIT 2) AS \"branch\" UNION ALL SELECT * FROM (SELECT \"t1\".\"who\" AS b\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"invoice\" AS \"t1\" ON ((\"t0\".\"invoice_id\")=\"t1\".\"id\")\nWHERE (\"t0\".\"qty\">:read2_t)\nORDER BY \"t0\".\"qty\" DESC\nLIMIT 1) AS \"branch\") AS \"t0\"\nWHERE \"t0\".\"c\" IS NOT NULL",
+        "params": {
+          "read1_t": 40,
+          "read2_t": 3
+        },
+        "rows": [
+          {
+            "c": 1
+          },
+          {
+            "c": 2
+          }
+        ],
+        "count": 2
+      }
+    },
+    {
+      "name": "written_name_alone",
+      "expected": {
+        "sql": "SELECT \"t0\".\"who\" AS \"Contact\"\n FROM \"main\".\"invoice\" AS \"t0\"\nWHERE (\"t0\".\"id\"=:i)",
+        "params": {
+          "i": 10
+        },
+        "rows": [
+          {
+            "Contact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "written_name_on_query",
+      "expected": {
+        "sql": "SELECT \"t0\".\"Contact\" AS \"Contact\"\n FROM (SELECT \"t0\".\"who\" AS \"Contact\"\n FROM \"main\".\"invoice\" AS \"t0\"\nWHERE (\"t0\".\"id\"=:read1_i)) AS \"t0\"",
+        "params": {
+          "read1_i": 10
+        },
+        "rows": [
+          {
+            "Contact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "quoted_name_on_query",
+      "expected": {
+        "sql": "SELECT \"t0\".\"Contact\" AS \"Contact\"\n FROM (SELECT \"t0\".\"who\" AS \"Contact\"\n FROM \"main\".\"invoice\" AS \"t0\"\nWHERE (\"t0\".\"id\"=10)) AS \"t0\"",
+        "params": {},
+        "rows": [
+          {
+            "Contact": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "parts_lose_their_order",
+      "expected": {
+        "sql": "SELECT \"t0\".\"c\" AS \"c\"\n FROM (SELECT * FROM (SELECT \"t0\".\"who\" AS c\n FROM \"main\".\"invoice\" AS \"t0\") AS \"branch\" UNION ALL SELECT * FROM (SELECT \"t0\".\"who\" AS c\n FROM \"main\".\"invoice\" AS \"t0\"\nORDER BY \"t0\".\"total\" DESC\nLIMIT 2) AS \"branch\") AS \"t0\"\nORDER BY \"t0\".\"c\"",
+        "params": {},
+        "rows": [
+          {
+            "c": null
+          },
+          {
+            "c": 1
+          },
+          {
+            "c": 1
+          },
+          {
+            "c": 1
+          },
+          {
+            "c": 2
+          },
+          {
+            "c": 2
+          },
+          {
+            "c": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "query_alone_keeps_its_order",
+      "expected": {
+        "sql": "SELECT \"t0\".\"who\" AS c\n FROM \"main\".\"invoice\" AS \"t0\"\nORDER BY \"t0\".\"total\" DESC",
+        "params": {},
+        "rows": [
+          {
+            "c": 1
+          },
+          {
+            "c": 2
+          },
+          {
+            "c": 1
+          },
+          {
+            "c": null
+          },
+          {
+            "c": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "shared_aggregates",
+      "expected": {
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(  ( SELECT count(*) AS \"count___\"\n FROM \"main\".\"invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"who\"=\"t0\".\"id\") )  ) AS n,\n(  ( SELECT sum(\"t0_t0\".\"total\") AS \"sum__total_\"\n FROM \"main\".\"invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"who\"=\"t0\".\"id\") )  ) AS total\n FROM \"main\".\"customer\" AS \"t0\"\nWHERE ((  ( SELECT count(*) AS \"count___\"\n FROM \"main\".\"invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"who\"=\"t0\".\"id\") )  ) >= :k)\nORDER BY (  ( SELECT sum(\"t0_t0\".\"total\") AS \"sum__total_\"\n FROM \"main\".\"invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"who\"=\"t0\".\"id\") )  ) DESC, \"t0\".\"id\"",
+        "params": {
+          "k": 1
+        },
+        "rows": [
+          {
+            "id": 1,
+            "n": 2,
+            "total": 150
+          },
+          {
+            "id": 2,
+            "n": 1,
+            "total": 70
+          },
+          {
+            "id": 3,
+            "n": 1,
+            "total": 20
+          }
+        ]
+      }
+    }
+  ]
+}

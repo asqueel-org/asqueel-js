@@ -22,6 +22,7 @@ from hooks_oracle import oracle as hooks_oracle
 from behaviors_oracle import oracle as behaviors_oracle
 from cascades_oracle import oracle as cascades_oracle
 from import_oracle import oracle as import_oracle
+from composed_reads_oracle import oracle as composed_reads_oracle
 
 def rows(text):
     """TYTX rows of a recipe source; attribute order is not compared."""
@@ -58,6 +59,9 @@ queries = {'base': query_oracle(), 'features': query_oracle(feature_model(), 'qu
            'callbacks': query_oracle(callback_model(), 'callback-inputs.json', 'callback-errors.json', callback_methods),
            'macros': query_oracle(macro_model(), 'macro-inputs.json', 'macro-errors.json'),
            'periods': query_oracle(period_model(), 'period-inputs.json', 'period-errors.json')}
+composed = composed_reads_oracle()
+assert composed == json.loads((ROOT / 'test/fixtures/composed-reads.json').read_text()), 'Composed read fixtures differ from live Python'
+print(f'Python: {len(composed["cases"])} composed read cases match the fixture')
 imports = import_oracle()
 assert imports == json.loads((ROOT / 'test/fixtures/imports.json').read_text()), 'Import fixtures differ from live Python'
 hooks = hooks_oracle()

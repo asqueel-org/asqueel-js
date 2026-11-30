@@ -41,6 +41,8 @@ export function readOptions(node, {allowDeferred = false} = {}) {
                 }
             }
             if (!allowDeferred && ['sysrecords', 'release'].includes(tag)) error(path, `${tag} is deferred in Python`);
+            // Grammar of asqueel 0.10: the expansion of cachedFetch has no JavaScript port.
+            if (tag === 'cachedFetch') error(path, `${tag} is not implemented in JavaScript`);
         }
         for (const key of ['master', 'linked_to', 'preference', 'field', 'parent', 'version_field',
             'relation', 'source', 'caption_field', 'masterfield']) {

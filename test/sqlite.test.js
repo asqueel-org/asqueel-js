@@ -47,7 +47,7 @@ test('unsupported and destructive changes block the entire migration', async () 
         await migrateSQLite(db, oracle.v1.desired);
         const before = await readSQLite(db);
         const invalid = structuredClone(oracle.v2.desired);
-        invalid.root.schemas.main.tables.sales_invoice.columns.amount.attributes.dtype = 'T';
+        invalid.root.schemas.main.tables.sales_invoice.columns.amount.attributes.dtype = 'DH';
         delete invalid.root.schemas.main.tables.sales_invoice.columns.amount.attributes.size;
         await assert.rejects(migrateSQLite(db, invalid), /not supported/);
         assert.deepEqual(await readSQLite(db), before);
@@ -110,4 +110,76 @@ test('catalog features not represented by the PoC fail explicitly', async () => 
         await db.execute('CREATE TABLE special (id integer, amount numeric CHECK(amount>0))');
         await assert.rejects(readSQLite(db), /unsupported/);
     } finally { db.close(); }
+});
+
+test('adding a required column supplies its literal default to existing rows', async () => {
+    const db = database();
+    try {
+        const desired = structuredClone(oracle.v1.desired);
+        await migrateSQLite(db, desired);
+        await db.execute("INSERT INTO crm_customer (id,name) VALUES ('a','Ada')");
+        const cols = desired.root.schemas.main.tables.crm_customer.columns;
+        cols.status = {...cols.name, entity_name: 'status', column_name: 'status',
+            attributes: {dtype: 'T', notnull: true}};
+        for (const value of [undefined, 'NULL', 'CURRENT_TIMESTAMP', '(1+1)']) {
+            if (value !== undefined) cols.status.attributes.sqldefault = value;
+            await assert.rejects(migrateSQLite(db, desired), /non-NULL literal default/);
+        }
+        cols.status.attributes.sqldefault = "'l''amico'";
+        await migrateSQLite(db, desired);
+        assert.deepEqual(await db.query('SELECT name,status FROM crm_customer'), [{name:'Ada',status:"l'amico"}]);
+        assert.deepEqual((await migrateSQLite(db, desired)).executed, []);
+    } finally { await db.close(); }
+});
+
+test('a populated column converts exactly or the whole migration is rejected', async () => {
+    const db = database();
+    const desired = structuredClone(oracle.v1.desired);
+    try {
+        await migrateSQLite(db, desired);
+        await db.execute("INSERT INTO crm_customer(id,name) VALUES ('a','0042'), ('b','-3')");
+        desired.root.schemas.main.tables.crm_customer.columns.name.attributes = {dtype:'I', notnull:true};
+        await assert.rejects(migrateSQLite(db, desired), /lose values/);
+        const values = () => db.query('SELECT name,typeof(name) AS storage FROM crm_customer ORDER BY id');
+        assert.deepEqual(await values(), [{name:'0042', storage:'text'}, {name:'-3', storage:'text'}]);
+        await db.execute("UPDATE crm_customer SET name='42' WHERE id='a'");
+        await migrateSQLite(db, desired);
+        assert.deepEqual(await values(), [{name:42, storage:'integer'}, {name:-3, storage:'integer'}]);
+        assert.deepEqual((await migrateSQLite(db, desired)).executed, []);
+        assert.equal((await db.query('PRAGMA foreign_keys'))[0].foreign_keys, 1);
+    } finally { await db.close(); }
+});
+
+test('backup keeps every original and supplies NULL only for unconvertible values', async () => {
+    const db = database();
+    try {
+        const desired = structuredClone(oracle.v1.desired);
+        const columns = desired.root.schemas.main.tables.crm_customer.columns;
+        columns.label = {...columns.name, entity_name:'label', column_name:'label', attributes:{dtype:'T'}};
+        await migrateSQLite(db, desired);
+        await db.execute("INSERT INTO crm_customer(id,name,label) VALUES ('a','Ada','001'),('b','Bea','2')");
+        columns.label.attributes.dtype = 'I';
+        await migrateSQLite(db, desired, {backup:true});
+        assert.deepEqual(await db.query('SELECT label,label_bck FROM crm_customer ORDER BY id'),
+            [{label:null,label_bck:'001'}, {label:2,label_bck:'2'}]);
+        assert.deepEqual((await migrateSQLite(db, desired)).executed, []);
+    } finally { await db.close(); }
+});
+
+test('force sets lost values to NULL without a backup column', async () => {
+    const db = database();
+    try {
+        const desired = structuredClone(oracle.v1.desired);
+        const columns = desired.root.schemas.main.tables.crm_customer.columns;
+        columns.label = {...columns.name, entity_name:'label', column_name:'label', attributes:{dtype:'T'}};
+        await migrateSQLite(db, desired);
+        await db.execute("INSERT INTO crm_customer(id,name,label) VALUES ('a','Ada','0042'),('b','Bea','42'),('c','Cal',NULL)");
+        columns.label.attributes.dtype = 'I';
+        await assert.rejects(migrateSQLite(db, desired), /lose values/);
+        await migrateSQLite(db, desired, {force:true});
+        assert.deepEqual(await db.query('SELECT label, typeof(label) AS type FROM crm_customer ORDER BY id'),
+            [{label:null, type:'null'}, {label:42, type:'integer'}, {label:null, type:'null'}]);
+        assert.equal((await db.query("SELECT name FROM pragma_table_xinfo('crm_customer') WHERE name='label_bck'")).length, 0);
+        assert.deepEqual((await migrateSQLite(db, desired)).executed, []);
+    } finally { await db.close(); }
 });

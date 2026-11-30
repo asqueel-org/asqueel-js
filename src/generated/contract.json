@@ -50,6 +50,9 @@
     "broadcast": [
       "table"
     ],
+    "cachedFetch": [
+      "db"
+    ],
     "counter": [
       "table"
     ],

@@ -46,7 +46,8 @@ export async function browserChecks() {
         check(rejected, 'Foreign key not enforced');
         passed.push('Foreign key constraints enforced by the engine');
         const blocked = structuredClone(v2);
-        blocked.root.schemas.main.tables.sales_invoice.columns.amount.attributes.dtype = 'T';
+        // N to T is a supported live conversion; N to D is not.
+        blocked.root.schemas.main.tables.sales_invoice.columns.amount.attributes.dtype = 'D';
         delete blocked.root.schemas.main.tables.sales_invoice.columns.amount.attributes.size;
         check((await planSQLite(db, blocked)).blocked.length > 0, 'Incompatible change not blocked');
         passed.push('Incompatible changes detected before execution');
