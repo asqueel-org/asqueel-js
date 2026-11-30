@@ -6,6 +6,17 @@ All notable changes to asqueel-js are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- DuckDB migration on Node.js and Bun: `SqlMigrator` and `DuckdbDatabase` from
+  `@asqueel/asqueel-js/migration`. It translates the DuckDB migrator of
+  asqueel-migration 0.4.0, with the same methods and options:
+  `prepareMigrationCommands`, `getChanges`, `applyChanges`, `force`, `backup`
+  and `removeDisabled`. The statements, the skipped changes and the data are the
+  same as in Python.
+- `@duckdb/node-api` 2.0.1 is an optional dependency. Install it to migrate DuckDB
+  files. The browser does not support DuckDB migration.
+
 ## [0.3.0] — 2026-11-30
 
 Parity with Python Asqueel 0.10.0 at commit `408f8af` (tag `v0.10.0`) and

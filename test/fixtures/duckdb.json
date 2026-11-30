@@ -1,0 +1,3466 @@
+[
+  {
+    "version": 1,
+    "options": {},
+    "apply": true,
+    "desired": {
+      "root": {
+        "entity": "db",
+        "entity_name": "analysis",
+        "schemas": {
+          "public": {
+            "entity": "schema",
+            "entity_name": "public",
+            "tables": {
+              "crm_region": {
+                "entity": "table",
+                "entity_name": "crm_region",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "serial",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "A",
+                      "size": "0:40"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "name"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_region"
+              },
+              "crm_customer": {
+                "entity": "table",
+                "entity_name": "crm_customer",
+                "attributes": {
+                  "pkeys": "id",
+                  "comment": "Customers"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "A",
+                      "size": "0:40"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "name"
+                  },
+                  "region_id": {
+                    "entity": "column",
+                    "entity_name": "region_id",
+                    "attributes": {
+                      "dtype": "L"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "region_id"
+                  },
+                  "note": {
+                    "entity": "column",
+                    "entity_name": "note",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "Free text"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "note"
+                  }
+                },
+                "relations": {
+                  "fk_f904bce3": {
+                    "entity": "relation",
+                    "entity_name": "fk_f904bce3",
+                    "attributes": {
+                      "related_schema": "public",
+                      "related_table": "crm_region",
+                      "related_columns": [
+                        "id"
+                      ],
+                      "constraint_type": "FOREIGN KEY",
+                      "columns": [
+                        "region_id"
+                      ],
+                      "constraint_name": "fk_f904bce3"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "constraints": {},
+                "indexes": {
+                  "idx_693b1823": {
+                    "entity": "index",
+                    "entity_name": "idx_693b1823",
+                    "attributes": {
+                      "columns": {
+                        "region_id": null
+                      },
+                      "index_name": "idx_693b1823"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  },
+                  "idx_2af12b8c": {
+                    "entity": "index",
+                    "entity_name": "idx_2af12b8c",
+                    "attributes": {
+                      "columns": {
+                        "name": null
+                      },
+                      "index_name": "idx_2af12b8c"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "schema_name": "public",
+                "table_name": "crm_customer"
+              },
+              "crm_scratch": {
+                "entity": "table",
+                "entity_name": "crm_scratch",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "id"
+                  },
+                  "payload": {
+                    "entity": "column",
+                    "entity_name": "payload",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "payload"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_scratch"
+              },
+              "stats_measure": {
+                "entity": "table",
+                "entity_name": "stats_measure",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "id"
+                  },
+                  "label": {
+                    "entity": "column",
+                    "entity_name": "label",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label"
+                  },
+                  "value": {
+                    "entity": "column",
+                    "entity_name": "value",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "value"
+                  },
+                  "amount": {
+                    "entity": "column",
+                    "entity_name": "amount",
+                    "attributes": {
+                      "dtype": "N",
+                      "size": "12,2"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "amount"
+                  },
+                  "taken": {
+                    "entity": "column",
+                    "entity_name": "taken",
+                    "attributes": {
+                      "dtype": "D"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "taken"
+                  },
+                  "seq": {
+                    "entity": "column",
+                    "entity_name": "seq",
+                    "attributes": {
+                      "dtype": "serial"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "seq"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "stats_measure"
+              }
+            },
+            "schema_name": "public"
+          }
+        },
+        "extensions": {},
+        "event_triggers": {}
+      }
+    },
+    "sql": "SELECT 1;\nCREATE SCHEMA \"public\";\nCREATE SEQUENCE \"public\".\"crm_region_id_seq\";\nCREATE TABLE \"public\".\"crm_region\"(\n \"id\" BIGINT DEFAULT nextval('\"public\".\"crm_region_id_seq\"') NOT NULL,\n \"name\" VARCHAR,\n PRIMARY KEY (\"id\")\n);\nCREATE TABLE \"public\".\"crm_customer\"(\n \"id\" INTEGER NOT NULL,\n \"name\" VARCHAR,\n \"region_id\" BIGINT,\n \"note\" VARCHAR,\n PRIMARY KEY (\"id\"),\n CONSTRAINT \"fk_f904bce3\" FOREIGN KEY (\"region_id\") REFERENCES \"public\".\"crm_region\" (\"id\")\n);\nCREATE INDEX \"idx_693b1823\" ON \"public\".\"crm_customer\" (\"region_id\");\nCREATE INDEX \"idx_2af12b8c\" ON \"public\".\"crm_customer\" (\"name\");\nCOMMENT ON TABLE \"public\".\"crm_customer\" IS 'Customers';\nCOMMENT ON COLUMN \"public\".\"crm_customer\".\"note\" IS 'Free text';\nCREATE TABLE \"public\".\"crm_scratch\"(\n \"id\" INTEGER NOT NULL,\n \"payload\" VARCHAR,\n PRIMARY KEY (\"id\")\n);\nCREATE SEQUENCE \"public\".\"stats_measure_seq_seq\";\nCREATE TABLE \"public\".\"stats_measure\"(\n \"id\" INTEGER NOT NULL,\n \"label\" VARCHAR,\n \"value\" VARCHAR,\n \"amount\" DECIMAL(12,2),\n \"taken\" DATE,\n \"seq\" BIGINT DEFAULT nextval('\"public\".\"stats_measure_seq_seq\"'),\n PRIMARY KEY (\"id\")\n);",
+    "warnings": [],
+    "skipped": [],
+    "error": null,
+    "backups": {},
+    "residual": "",
+    "actual": {
+      "root": {
+        "entity": "db",
+        "entity_name": "analysis",
+        "schemas": {
+          "public": {
+            "entity": "schema",
+            "entity_name": "public",
+            "tables": {
+              "crm_customer": {
+                "entity": "table",
+                "entity_name": "crm_customer",
+                "attributes": {
+                  "pkeys": "id",
+                  "comment": "Customers"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "name"
+                  },
+                  "region_id": {
+                    "entity": "column",
+                    "entity_name": "region_id",
+                    "attributes": {
+                      "dtype": "L"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "region_id"
+                  },
+                  "note": {
+                    "entity": "column",
+                    "entity_name": "note",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "Free text"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "note"
+                  }
+                },
+                "relations": {
+                  "fk_f904bce3": {
+                    "entity": "relation",
+                    "entity_name": "fk_f904bce3",
+                    "attributes": {
+                      "constraint_type": "FOREIGN KEY",
+                      "columns": [
+                        "region_id"
+                      ],
+                      "related_schema": "public",
+                      "related_table": "crm_region",
+                      "related_columns": [
+                        "id"
+                      ],
+                      "constraint_name": "crm_customer_region_id_id_fkey"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "constraints": {},
+                "indexes": {
+                  "idx_2af12b8c": {
+                    "entity": "index",
+                    "entity_name": "idx_2af12b8c",
+                    "attributes": {
+                      "columns": {
+                        "name": null
+                      },
+                      "index_name": "idx_2af12b8c"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  },
+                  "idx_693b1823": {
+                    "entity": "index",
+                    "entity_name": "idx_693b1823",
+                    "attributes": {
+                      "columns": {
+                        "region_id": null
+                      },
+                      "index_name": "idx_693b1823"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "schema_name": "public",
+                "table_name": "crm_customer"
+              },
+              "crm_region": {
+                "entity": "table",
+                "entity_name": "crm_region",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "serial",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "name"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_region"
+              },
+              "crm_scratch": {
+                "entity": "table",
+                "entity_name": "crm_scratch",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "id"
+                  },
+                  "payload": {
+                    "entity": "column",
+                    "entity_name": "payload",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "payload"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_scratch"
+              },
+              "stats_measure": {
+                "entity": "table",
+                "entity_name": "stats_measure",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "id"
+                  },
+                  "label": {
+                    "entity": "column",
+                    "entity_name": "label",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label"
+                  },
+                  "value": {
+                    "entity": "column",
+                    "entity_name": "value",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "value"
+                  },
+                  "amount": {
+                    "entity": "column",
+                    "entity_name": "amount",
+                    "attributes": {
+                      "dtype": "N",
+                      "size": "12,2"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "amount"
+                  },
+                  "taken": {
+                    "entity": "column",
+                    "entity_name": "taken",
+                    "attributes": {
+                      "dtype": "D"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "taken"
+                  },
+                  "seq": {
+                    "entity": "column",
+                    "entity_name": "seq",
+                    "attributes": {
+                      "dtype": "serial"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "seq"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "stats_measure"
+              }
+            },
+            "schema_name": "public"
+          }
+        },
+        "extensions": {},
+        "event_triggers": {}
+      }
+    },
+    "rows": {
+      "crm_region": [
+        {
+          "id": 1,
+          "name": "North"
+        },
+        {
+          "id": 2,
+          "name": "South"
+        }
+      ],
+      "crm_customer": [
+        {
+          "id": 1,
+          "name": "Alpha",
+          "region_id": 1,
+          "note": "first"
+        },
+        {
+          "id": 2,
+          "name": "Beta",
+          "region_id": 2,
+          "note": null
+        }
+      ],
+      "crm_scratch": [
+        {
+          "id": 1,
+          "payload": "tmp"
+        }
+      ],
+      "stats_measure": [
+        {
+          "id": 1,
+          "label": "10",
+          "value": "12",
+          "amount": "3.25",
+          "taken": "2026-01-31",
+          "seq": 1
+        },
+        {
+          "id": 2,
+          "label": "x",
+          "value": "abc",
+          "amount": "7.50",
+          "taken": null,
+          "seq": 2
+        },
+        {
+          "id": 3,
+          "label": null,
+          "value": null,
+          "amount": null,
+          "taken": "2026-02-01",
+          "seq": 3
+        }
+      ]
+    }
+  },
+  {
+    "version": 2,
+    "options": {},
+    "apply": true,
+    "desired": {
+      "root": {
+        "entity": "db",
+        "entity_name": "analysis",
+        "schemas": {
+          "public": {
+            "entity": "schema",
+            "entity_name": "public",
+            "tables": {
+              "crm_region": {
+                "entity": "table",
+                "entity_name": "crm_region",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "serial",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "A",
+                      "size": "0:40"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "name"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_region"
+              },
+              "crm_customer": {
+                "entity": "table",
+                "entity_name": "crm_customer",
+                "attributes": {
+                  "pkeys": "id",
+                  "comment": "Customers"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "A",
+                      "size": "0:40"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "name"
+                  },
+                  "region_id": {
+                    "entity": "column",
+                    "entity_name": "region_id",
+                    "attributes": {
+                      "dtype": "L"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "region_id"
+                  },
+                  "note": {
+                    "entity": "column",
+                    "entity_name": "note",
+                    "attributes": {
+                      "dtype": "D",
+                      "comment": "Free text"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "note"
+                  },
+                  "email": {
+                    "entity": "column",
+                    "entity_name": "email",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "email"
+                  }
+                },
+                "relations": {
+                  "fk_f904bce3": {
+                    "entity": "relation",
+                    "entity_name": "fk_f904bce3",
+                    "attributes": {
+                      "related_schema": "public",
+                      "related_table": "crm_region",
+                      "related_columns": [
+                        "id"
+                      ],
+                      "constraint_type": "FOREIGN KEY",
+                      "columns": [
+                        "region_id"
+                      ],
+                      "constraint_name": "fk_f904bce3"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "constraints": {},
+                "indexes": {
+                  "idx_693b1823": {
+                    "entity": "index",
+                    "entity_name": "idx_693b1823",
+                    "attributes": {
+                      "columns": {
+                        "region_id": null
+                      },
+                      "index_name": "idx_693b1823"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  },
+                  "idx_2af12b8c": {
+                    "entity": "index",
+                    "entity_name": "idx_2af12b8c",
+                    "attributes": {
+                      "columns": {
+                        "name": null
+                      },
+                      "index_name": "idx_2af12b8c"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "schema_name": "public",
+                "table_name": "crm_customer"
+              },
+              "crm_scratch": {
+                "entity": "table",
+                "entity_name": "crm_scratch",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "id"
+                  },
+                  "payload": {
+                    "entity": "column",
+                    "entity_name": "payload",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "payload"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_scratch"
+              },
+              "stats_measure": {
+                "entity": "table",
+                "entity_name": "stats_measure",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "id"
+                  },
+                  "label": {
+                    "entity": "column",
+                    "entity_name": "label",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label"
+                  },
+                  "value": {
+                    "entity": "column",
+                    "entity_name": "value",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "value"
+                  },
+                  "amount": {
+                    "entity": "column",
+                    "entity_name": "amount",
+                    "attributes": {
+                      "dtype": "N",
+                      "size": "14,2"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "amount"
+                  },
+                  "taken": {
+                    "entity": "column",
+                    "entity_name": "taken",
+                    "attributes": {
+                      "dtype": "D"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "taken"
+                  },
+                  "seq": {
+                    "entity": "column",
+                    "entity_name": "seq",
+                    "attributes": {
+                      "dtype": "serial"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "seq"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "stats_measure"
+              }
+            },
+            "schema_name": "public"
+          }
+        },
+        "extensions": {},
+        "event_triggers": {}
+      }
+    },
+    "sql": "ALTER TABLE \"public\".\"crm_customer\"\nADD COLUMN \"email\" VARCHAR;\nALTER TABLE \"public\".\"stats_measure\"\nALTER COLUMN \"amount\" TYPE DECIMAL(14,2);",
+    "warnings": [
+      "unsupported 'alter_column_type': skipped public.crm_customer.note: DuckDB cannot change the column type: the table has an index; create the table again",
+      "unsupported 'lossless_column_conversion': skipped public.stats_measure (value): conversion would lose values"
+    ],
+    "skipped": [
+      {
+        "capability": "alter_column_type",
+        "context": "public.crm_customer.note: DuckDB cannot change the column type: the table has an index; create the table again",
+        "warning": "unsupported 'alter_column_type': skipped public.crm_customer.note: DuckDB cannot change the column type: the table has an index; create the table again"
+      },
+      {
+        "capability": "lossless_column_conversion",
+        "context": "public.stats_measure (value): conversion would lose values",
+        "warning": "unsupported 'lossless_column_conversion': skipped public.stats_measure (value): conversion would lose values"
+      }
+    ],
+    "error": {
+      "type": "SqlMigrationError",
+      "message": "unsupported 'lossless_column_conversion': skipped public.stats_measure (value): conversion would lose values"
+    },
+    "backups": {},
+    "residual": "ALTER TABLE \"public\".\"crm_customer\"\nADD COLUMN \"email\" VARCHAR;\nALTER TABLE \"public\".\"stats_measure\"\nALTER COLUMN \"amount\" TYPE DECIMAL(14,2);",
+    "actual": {
+      "root": {
+        "entity": "db",
+        "entity_name": "analysis",
+        "schemas": {
+          "public": {
+            "entity": "schema",
+            "entity_name": "public",
+            "tables": {
+              "crm_customer": {
+                "entity": "table",
+                "entity_name": "crm_customer",
+                "attributes": {
+                  "pkeys": "id",
+                  "comment": "Customers"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "name"
+                  },
+                  "region_id": {
+                    "entity": "column",
+                    "entity_name": "region_id",
+                    "attributes": {
+                      "dtype": "L"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "region_id"
+                  },
+                  "note": {
+                    "entity": "column",
+                    "entity_name": "note",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "Free text"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "note"
+                  }
+                },
+                "relations": {
+                  "fk_f904bce3": {
+                    "entity": "relation",
+                    "entity_name": "fk_f904bce3",
+                    "attributes": {
+                      "constraint_type": "FOREIGN KEY",
+                      "columns": [
+                        "region_id"
+                      ],
+                      "related_schema": "public",
+                      "related_table": "crm_region",
+                      "related_columns": [
+                        "id"
+                      ],
+                      "constraint_name": "crm_customer_region_id_id_fkey"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "constraints": {},
+                "indexes": {
+                  "idx_2af12b8c": {
+                    "entity": "index",
+                    "entity_name": "idx_2af12b8c",
+                    "attributes": {
+                      "columns": {
+                        "name": null
+                      },
+                      "index_name": "idx_2af12b8c"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  },
+                  "idx_693b1823": {
+                    "entity": "index",
+                    "entity_name": "idx_693b1823",
+                    "attributes": {
+                      "columns": {
+                        "region_id": null
+                      },
+                      "index_name": "idx_693b1823"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "schema_name": "public",
+                "table_name": "crm_customer"
+              },
+              "crm_region": {
+                "entity": "table",
+                "entity_name": "crm_region",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "serial",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "name"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_region"
+              },
+              "crm_scratch": {
+                "entity": "table",
+                "entity_name": "crm_scratch",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "id"
+                  },
+                  "payload": {
+                    "entity": "column",
+                    "entity_name": "payload",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "payload"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_scratch"
+              },
+              "stats_measure": {
+                "entity": "table",
+                "entity_name": "stats_measure",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "id"
+                  },
+                  "label": {
+                    "entity": "column",
+                    "entity_name": "label",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label"
+                  },
+                  "value": {
+                    "entity": "column",
+                    "entity_name": "value",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "value"
+                  },
+                  "amount": {
+                    "entity": "column",
+                    "entity_name": "amount",
+                    "attributes": {
+                      "dtype": "N",
+                      "size": "12,2"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "amount"
+                  },
+                  "taken": {
+                    "entity": "column",
+                    "entity_name": "taken",
+                    "attributes": {
+                      "dtype": "D"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "taken"
+                  },
+                  "seq": {
+                    "entity": "column",
+                    "entity_name": "seq",
+                    "attributes": {
+                      "dtype": "serial"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "seq"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "stats_measure"
+              }
+            },
+            "schema_name": "public"
+          }
+        },
+        "extensions": {},
+        "event_triggers": {}
+      }
+    },
+    "rows": {
+      "crm_region": [
+        {
+          "id": 1,
+          "name": "North"
+        },
+        {
+          "id": 2,
+          "name": "South"
+        }
+      ],
+      "crm_customer": [
+        {
+          "id": 1,
+          "name": "Alpha",
+          "region_id": 1,
+          "note": "first"
+        },
+        {
+          "id": 2,
+          "name": "Beta",
+          "region_id": 2,
+          "note": null
+        }
+      ],
+      "crm_scratch": [
+        {
+          "id": 1,
+          "payload": "tmp"
+        }
+      ],
+      "stats_measure": [
+        {
+          "id": 1,
+          "label": "10",
+          "value": "12",
+          "amount": "3.25",
+          "taken": "2026-01-31",
+          "seq": 1
+        },
+        {
+          "id": 2,
+          "label": "x",
+          "value": "abc",
+          "amount": "7.50",
+          "taken": null,
+          "seq": 2
+        },
+        {
+          "id": 3,
+          "label": null,
+          "value": null,
+          "amount": null,
+          "taken": "2026-02-01",
+          "seq": 3
+        }
+      ]
+    }
+  },
+  {
+    "version": 3,
+    "options": {
+      "force": true
+    },
+    "apply": true,
+    "desired": {
+      "root": {
+        "entity": "db",
+        "entity_name": "analysis",
+        "schemas": {
+          "public": {
+            "entity": "schema",
+            "entity_name": "public",
+            "tables": {
+              "crm_region": {
+                "entity": "table",
+                "entity_name": "crm_region",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "serial",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "A",
+                      "size": "0:40"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "name"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_region"
+              },
+              "crm_customer": {
+                "entity": "table",
+                "entity_name": "crm_customer",
+                "attributes": {
+                  "pkeys": "id",
+                  "comment": "Customers"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "A",
+                      "size": "0:40"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "name"
+                  },
+                  "region_id": {
+                    "entity": "column",
+                    "entity_name": "region_id",
+                    "attributes": {
+                      "dtype": "L"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "region_id"
+                  },
+                  "note": {
+                    "entity": "column",
+                    "entity_name": "note",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "Free text"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "note"
+                  },
+                  "email": {
+                    "entity": "column",
+                    "entity_name": "email",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "email"
+                  }
+                },
+                "relations": {
+                  "fk_f904bce3": {
+                    "entity": "relation",
+                    "entity_name": "fk_f904bce3",
+                    "attributes": {
+                      "related_schema": "public",
+                      "related_table": "crm_region",
+                      "related_columns": [
+                        "id"
+                      ],
+                      "constraint_type": "FOREIGN KEY",
+                      "columns": [
+                        "region_id"
+                      ],
+                      "constraint_name": "fk_f904bce3"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "constraints": {},
+                "indexes": {
+                  "idx_693b1823": {
+                    "entity": "index",
+                    "entity_name": "idx_693b1823",
+                    "attributes": {
+                      "columns": {
+                        "region_id": null
+                      },
+                      "index_name": "idx_693b1823"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  },
+                  "idx_2af12b8c": {
+                    "entity": "index",
+                    "entity_name": "idx_2af12b8c",
+                    "attributes": {
+                      "columns": {
+                        "name": null
+                      },
+                      "index_name": "idx_2af12b8c"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "schema_name": "public",
+                "table_name": "crm_customer"
+              },
+              "crm_scratch": {
+                "entity": "table",
+                "entity_name": "crm_scratch",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "id"
+                  },
+                  "payload": {
+                    "entity": "column",
+                    "entity_name": "payload",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "payload"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_scratch"
+              },
+              "stats_measure": {
+                "entity": "table",
+                "entity_name": "stats_measure",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "id"
+                  },
+                  "label": {
+                    "entity": "column",
+                    "entity_name": "label",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label"
+                  },
+                  "value": {
+                    "entity": "column",
+                    "entity_name": "value",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "value"
+                  },
+                  "amount": {
+                    "entity": "column",
+                    "entity_name": "amount",
+                    "attributes": {
+                      "dtype": "N",
+                      "size": "14,2"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "amount"
+                  },
+                  "taken": {
+                    "entity": "column",
+                    "entity_name": "taken",
+                    "attributes": {
+                      "dtype": "D"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "taken"
+                  },
+                  "seq": {
+                    "entity": "column",
+                    "entity_name": "seq",
+                    "attributes": {
+                      "dtype": "serial"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "seq"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "stats_measure"
+              }
+            },
+            "schema_name": "public"
+          }
+        },
+        "extensions": {},
+        "event_triggers": {}
+      }
+    },
+    "sql": "ALTER TABLE \"public\".\"crm_customer\"\nADD COLUMN \"email\" VARCHAR;\nALTER TABLE \"public\".\"stats_measure\"\nALTER COLUMN \"value\" TYPE INTEGER USING CASE WHEN (TRY_CAST(\"value\" AS INTEGER))::VARCHAR IS NOT DISTINCT FROM \"value\" THEN TRY_CAST(\"value\" AS INTEGER) END;\nALTER TABLE \"public\".\"stats_measure\"\nALTER COLUMN \"amount\" TYPE DECIMAL(14,2);\nSELECT CASE WHEN (SELECT count(*) FROM \"public\".\"stats_measure\" WHERE \"value\" IS NULL) <> 2 THEN error('lost value count changed for public.stats_measure (value)') END;",
+    "warnings": [],
+    "skipped": [],
+    "error": null,
+    "backups": {},
+    "residual": "",
+    "actual": {
+      "root": {
+        "entity": "db",
+        "entity_name": "analysis",
+        "schemas": {
+          "public": {
+            "entity": "schema",
+            "entity_name": "public",
+            "tables": {
+              "crm_customer": {
+                "entity": "table",
+                "entity_name": "crm_customer",
+                "attributes": {
+                  "pkeys": "id",
+                  "comment": "Customers"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "name"
+                  },
+                  "region_id": {
+                    "entity": "column",
+                    "entity_name": "region_id",
+                    "attributes": {
+                      "dtype": "L"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "region_id"
+                  },
+                  "note": {
+                    "entity": "column",
+                    "entity_name": "note",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "Free text"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "note"
+                  },
+                  "email": {
+                    "entity": "column",
+                    "entity_name": "email",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "email"
+                  }
+                },
+                "relations": {
+                  "fk_f904bce3": {
+                    "entity": "relation",
+                    "entity_name": "fk_f904bce3",
+                    "attributes": {
+                      "constraint_type": "FOREIGN KEY",
+                      "columns": [
+                        "region_id"
+                      ],
+                      "related_schema": "public",
+                      "related_table": "crm_region",
+                      "related_columns": [
+                        "id"
+                      ],
+                      "constraint_name": "crm_customer_region_id_id_fkey"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "constraints": {},
+                "indexes": {
+                  "idx_2af12b8c": {
+                    "entity": "index",
+                    "entity_name": "idx_2af12b8c",
+                    "attributes": {
+                      "columns": {
+                        "name": null
+                      },
+                      "index_name": "idx_2af12b8c"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  },
+                  "idx_693b1823": {
+                    "entity": "index",
+                    "entity_name": "idx_693b1823",
+                    "attributes": {
+                      "columns": {
+                        "region_id": null
+                      },
+                      "index_name": "idx_693b1823"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "schema_name": "public",
+                "table_name": "crm_customer"
+              },
+              "crm_region": {
+                "entity": "table",
+                "entity_name": "crm_region",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "serial",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "name"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_region"
+              },
+              "crm_scratch": {
+                "entity": "table",
+                "entity_name": "crm_scratch",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "id"
+                  },
+                  "payload": {
+                    "entity": "column",
+                    "entity_name": "payload",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "payload"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_scratch"
+              },
+              "stats_measure": {
+                "entity": "table",
+                "entity_name": "stats_measure",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "id"
+                  },
+                  "label": {
+                    "entity": "column",
+                    "entity_name": "label",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label"
+                  },
+                  "value": {
+                    "entity": "column",
+                    "entity_name": "value",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "value"
+                  },
+                  "amount": {
+                    "entity": "column",
+                    "entity_name": "amount",
+                    "attributes": {
+                      "dtype": "N",
+                      "size": "14,2"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "amount"
+                  },
+                  "taken": {
+                    "entity": "column",
+                    "entity_name": "taken",
+                    "attributes": {
+                      "dtype": "D"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "taken"
+                  },
+                  "seq": {
+                    "entity": "column",
+                    "entity_name": "seq",
+                    "attributes": {
+                      "dtype": "serial"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "seq"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "stats_measure"
+              }
+            },
+            "schema_name": "public"
+          }
+        },
+        "extensions": {},
+        "event_triggers": {}
+      }
+    },
+    "rows": {
+      "crm_region": [
+        {
+          "id": 1,
+          "name": "North"
+        },
+        {
+          "id": 2,
+          "name": "South"
+        }
+      ],
+      "crm_customer": [
+        {
+          "id": 1,
+          "name": "Alpha",
+          "region_id": 1,
+          "note": "first",
+          "email": null
+        },
+        {
+          "id": 2,
+          "name": "Beta",
+          "region_id": 2,
+          "note": null,
+          "email": null
+        }
+      ],
+      "crm_scratch": [
+        {
+          "id": 1,
+          "payload": "tmp"
+        }
+      ],
+      "stats_measure": [
+        {
+          "id": 1,
+          "label": "10",
+          "value": 12,
+          "amount": "3.25",
+          "taken": "2026-01-31",
+          "seq": 1
+        },
+        {
+          "id": 2,
+          "label": "x",
+          "value": null,
+          "amount": "7.50",
+          "taken": null,
+          "seq": 2
+        },
+        {
+          "id": 3,
+          "label": null,
+          "value": null,
+          "amount": null,
+          "taken": "2026-02-01",
+          "seq": 3
+        }
+      ]
+    }
+  },
+  {
+    "version": 4,
+    "options": {
+      "backup": true
+    },
+    "apply": true,
+    "desired": {
+      "root": {
+        "entity": "db",
+        "entity_name": "analysis",
+        "schemas": {
+          "public": {
+            "entity": "schema",
+            "entity_name": "public",
+            "tables": {
+              "crm_region": {
+                "entity": "table",
+                "entity_name": "crm_region",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "serial",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "A",
+                      "size": "0:40"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "name"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_region"
+              },
+              "crm_customer": {
+                "entity": "table",
+                "entity_name": "crm_customer",
+                "attributes": {
+                  "pkeys": "id",
+                  "comment": "Customers"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "A",
+                      "size": "0:40"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "name"
+                  },
+                  "region_id": {
+                    "entity": "column",
+                    "entity_name": "region_id",
+                    "attributes": {
+                      "dtype": "L"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "region_id"
+                  },
+                  "note": {
+                    "entity": "column",
+                    "entity_name": "note",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "Free text"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "note"
+                  },
+                  "email": {
+                    "entity": "column",
+                    "entity_name": "email",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "email"
+                  }
+                },
+                "relations": {
+                  "fk_f904bce3": {
+                    "entity": "relation",
+                    "entity_name": "fk_f904bce3",
+                    "attributes": {
+                      "related_schema": "public",
+                      "related_table": "crm_region",
+                      "related_columns": [
+                        "id"
+                      ],
+                      "constraint_type": "FOREIGN KEY",
+                      "columns": [
+                        "region_id"
+                      ],
+                      "constraint_name": "fk_f904bce3"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "constraints": {},
+                "indexes": {
+                  "idx_693b1823": {
+                    "entity": "index",
+                    "entity_name": "idx_693b1823",
+                    "attributes": {
+                      "columns": {
+                        "region_id": null
+                      },
+                      "index_name": "idx_693b1823"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  },
+                  "idx_2af12b8c": {
+                    "entity": "index",
+                    "entity_name": "idx_2af12b8c",
+                    "attributes": {
+                      "columns": {
+                        "name": null
+                      },
+                      "index_name": "idx_2af12b8c"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "schema_name": "public",
+                "table_name": "crm_customer"
+              },
+              "crm_scratch": {
+                "entity": "table",
+                "entity_name": "crm_scratch",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "id"
+                  },
+                  "payload": {
+                    "entity": "column",
+                    "entity_name": "payload",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "payload"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_scratch"
+              },
+              "stats_measure": {
+                "entity": "table",
+                "entity_name": "stats_measure",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "id"
+                  },
+                  "label": {
+                    "entity": "column",
+                    "entity_name": "label",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label"
+                  },
+                  "value": {
+                    "entity": "column",
+                    "entity_name": "value",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "value"
+                  },
+                  "amount": {
+                    "entity": "column",
+                    "entity_name": "amount",
+                    "attributes": {
+                      "dtype": "N",
+                      "size": "14,2"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "amount"
+                  },
+                  "taken": {
+                    "entity": "column",
+                    "entity_name": "taken",
+                    "attributes": {
+                      "dtype": "D"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "taken"
+                  },
+                  "seq": {
+                    "entity": "column",
+                    "entity_name": "seq",
+                    "attributes": {
+                      "dtype": "serial"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "seq"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "stats_measure"
+              }
+            },
+            "schema_name": "public"
+          }
+        },
+        "extensions": {},
+        "event_triggers": {}
+      }
+    },
+    "sql": "ALTER TABLE \"public\".\"stats_measure\" ADD COLUMN \"label_bck\" VARCHAR;\nUPDATE \"public\".\"stats_measure\" SET \"label_bck\" = \"label\";\nCOMMENT ON COLUMN \"public\".\"stats_measure\".\"label_bck\" IS 'asqueel:conversion-backup';\nALTER TABLE \"public\".\"stats_measure\"\nALTER COLUMN \"label\" TYPE INTEGER USING CASE WHEN (TRY_CAST(\"label\" AS INTEGER))::VARCHAR IS NOT DISTINCT FROM \"label\" THEN TRY_CAST(\"label\" AS INTEGER) END;\nSELECT CASE WHEN (SELECT count(*) FROM \"public\".\"stats_measure\" WHERE \"label_bck\" IS NOT NULL AND \"label\" IS NULL) <> 1 THEN error('lost value count changed for public.stats_measure (label)') END;",
+    "warnings": [],
+    "skipped": [],
+    "error": null,
+    "backups": {
+      "public.stats_measure.label": {
+        "conversion": "T -> I",
+        "lost_values": 1,
+        "backup_column": "label_bck",
+        "message": "1 value(s) preserved in label_bck"
+      }
+    },
+    "residual": "",
+    "actual": {
+      "root": {
+        "entity": "db",
+        "entity_name": "analysis",
+        "schemas": {
+          "public": {
+            "entity": "schema",
+            "entity_name": "public",
+            "tables": {
+              "crm_customer": {
+                "entity": "table",
+                "entity_name": "crm_customer",
+                "attributes": {
+                  "pkeys": "id",
+                  "comment": "Customers"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "name"
+                  },
+                  "region_id": {
+                    "entity": "column",
+                    "entity_name": "region_id",
+                    "attributes": {
+                      "dtype": "L"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "region_id"
+                  },
+                  "note": {
+                    "entity": "column",
+                    "entity_name": "note",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "Free text"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "note"
+                  },
+                  "email": {
+                    "entity": "column",
+                    "entity_name": "email",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "email"
+                  }
+                },
+                "relations": {
+                  "fk_f904bce3": {
+                    "entity": "relation",
+                    "entity_name": "fk_f904bce3",
+                    "attributes": {
+                      "constraint_type": "FOREIGN KEY",
+                      "columns": [
+                        "region_id"
+                      ],
+                      "related_schema": "public",
+                      "related_table": "crm_region",
+                      "related_columns": [
+                        "id"
+                      ],
+                      "constraint_name": "crm_customer_region_id_id_fkey"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "constraints": {},
+                "indexes": {
+                  "idx_2af12b8c": {
+                    "entity": "index",
+                    "entity_name": "idx_2af12b8c",
+                    "attributes": {
+                      "columns": {
+                        "name": null
+                      },
+                      "index_name": "idx_2af12b8c"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  },
+                  "idx_693b1823": {
+                    "entity": "index",
+                    "entity_name": "idx_693b1823",
+                    "attributes": {
+                      "columns": {
+                        "region_id": null
+                      },
+                      "index_name": "idx_693b1823"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "schema_name": "public",
+                "table_name": "crm_customer"
+              },
+              "crm_region": {
+                "entity": "table",
+                "entity_name": "crm_region",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "serial",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "name"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_region"
+              },
+              "crm_scratch": {
+                "entity": "table",
+                "entity_name": "crm_scratch",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "id"
+                  },
+                  "payload": {
+                    "entity": "column",
+                    "entity_name": "payload",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_scratch",
+                    "column_name": "payload"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_scratch"
+              },
+              "stats_measure": {
+                "entity": "table",
+                "entity_name": "stats_measure",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "id"
+                  },
+                  "label": {
+                    "entity": "column",
+                    "entity_name": "label",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label"
+                  },
+                  "value": {
+                    "entity": "column",
+                    "entity_name": "value",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "value"
+                  },
+                  "amount": {
+                    "entity": "column",
+                    "entity_name": "amount",
+                    "attributes": {
+                      "dtype": "N",
+                      "size": "14,2"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "amount"
+                  },
+                  "taken": {
+                    "entity": "column",
+                    "entity_name": "taken",
+                    "attributes": {
+                      "dtype": "D"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "taken"
+                  },
+                  "seq": {
+                    "entity": "column",
+                    "entity_name": "seq",
+                    "attributes": {
+                      "dtype": "serial"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "seq"
+                  },
+                  "label_bck": {
+                    "entity": "column",
+                    "entity_name": "label_bck",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "asqueel:conversion-backup"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label_bck"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "stats_measure"
+              }
+            },
+            "schema_name": "public"
+          }
+        },
+        "extensions": {},
+        "event_triggers": {}
+      }
+    },
+    "rows": {
+      "crm_region": [
+        {
+          "id": 1,
+          "name": "North"
+        },
+        {
+          "id": 2,
+          "name": "South"
+        }
+      ],
+      "crm_customer": [
+        {
+          "id": 1,
+          "name": "Alpha",
+          "region_id": 1,
+          "note": "first",
+          "email": null
+        },
+        {
+          "id": 2,
+          "name": "Beta",
+          "region_id": 2,
+          "note": null,
+          "email": null
+        }
+      ],
+      "crm_scratch": [
+        {
+          "id": 1,
+          "payload": "tmp"
+        }
+      ],
+      "stats_measure": [
+        {
+          "id": 1,
+          "label": 10,
+          "value": 12,
+          "amount": "3.25",
+          "taken": "2026-01-31",
+          "seq": 1,
+          "label_bck": "10"
+        },
+        {
+          "id": 2,
+          "label": null,
+          "value": null,
+          "amount": "7.50",
+          "taken": null,
+          "seq": 2,
+          "label_bck": "x"
+        },
+        {
+          "id": 3,
+          "label": null,
+          "value": null,
+          "amount": null,
+          "taken": "2026-02-01",
+          "seq": 3,
+          "label_bck": null
+        }
+      ]
+    }
+  },
+  {
+    "version": 5,
+    "options": {
+      "removeDisabled": false
+    },
+    "apply": true,
+    "desired": {
+      "root": {
+        "entity": "db",
+        "entity_name": "analysis",
+        "schemas": {
+          "public": {
+            "entity": "schema",
+            "entity_name": "public",
+            "tables": {
+              "crm_region": {
+                "entity": "table",
+                "entity_name": "crm_region",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "serial",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "A",
+                      "size": "0:40"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "name"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_region"
+              },
+              "crm_customer": {
+                "entity": "table",
+                "entity_name": "crm_customer",
+                "attributes": {
+                  "pkeys": "id",
+                  "comment": "Customers"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "A",
+                      "size": "0:40"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "name"
+                  },
+                  "region_id": {
+                    "entity": "column",
+                    "entity_name": "region_id",
+                    "attributes": {
+                      "dtype": "L"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "region_id"
+                  },
+                  "note": {
+                    "entity": "column",
+                    "entity_name": "note",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "Free text"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "note"
+                  },
+                  "email": {
+                    "entity": "column",
+                    "entity_name": "email",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "email"
+                  }
+                },
+                "relations": {
+                  "fk_f904bce3": {
+                    "entity": "relation",
+                    "entity_name": "fk_f904bce3",
+                    "attributes": {
+                      "related_schema": "public",
+                      "related_table": "crm_region",
+                      "related_columns": [
+                        "id"
+                      ],
+                      "constraint_type": "FOREIGN KEY",
+                      "columns": [
+                        "region_id"
+                      ],
+                      "constraint_name": "fk_f904bce3"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "constraints": {},
+                "indexes": {
+                  "idx_693b1823": {
+                    "entity": "index",
+                    "entity_name": "idx_693b1823",
+                    "attributes": {
+                      "columns": {
+                        "region_id": null
+                      },
+                      "index_name": "idx_693b1823"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "schema_name": "public",
+                "table_name": "crm_customer"
+              },
+              "stats_measure": {
+                "entity": "table",
+                "entity_name": "stats_measure",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "id"
+                  },
+                  "label": {
+                    "entity": "column",
+                    "entity_name": "label",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label"
+                  },
+                  "value": {
+                    "entity": "column",
+                    "entity_name": "value",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "value"
+                  },
+                  "amount": {
+                    "entity": "column",
+                    "entity_name": "amount",
+                    "attributes": {
+                      "dtype": "N",
+                      "size": "14,2"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "amount"
+                  },
+                  "taken": {
+                    "entity": "column",
+                    "entity_name": "taken",
+                    "attributes": {
+                      "dtype": "D"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "taken"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "stats_measure"
+              }
+            },
+            "schema_name": "public"
+          }
+        },
+        "extensions": {},
+        "event_triggers": {}
+      }
+    },
+    "sql": "DROP INDEX IF EXISTS \"public\".\"idx_2af12b8c\";\nALTER TABLE \"public\".\"stats_measure\"\nDROP COLUMN \"seq\";\nDROP SEQUENCE \"public\".\"stats_measure_seq_seq\";\nDROP TABLE \"public\".\"crm_scratch\";",
+    "warnings": [],
+    "skipped": [],
+    "error": null,
+    "backups": {},
+    "residual": "",
+    "actual": {
+      "root": {
+        "entity": "db",
+        "entity_name": "analysis",
+        "schemas": {
+          "public": {
+            "entity": "schema",
+            "entity_name": "public",
+            "tables": {
+              "crm_customer": {
+                "entity": "table",
+                "entity_name": "crm_customer",
+                "attributes": {
+                  "pkeys": "id",
+                  "comment": "Customers"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "name"
+                  },
+                  "region_id": {
+                    "entity": "column",
+                    "entity_name": "region_id",
+                    "attributes": {
+                      "dtype": "L"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "region_id"
+                  },
+                  "note": {
+                    "entity": "column",
+                    "entity_name": "note",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "Free text"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "note"
+                  },
+                  "email": {
+                    "entity": "column",
+                    "entity_name": "email",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "email"
+                  }
+                },
+                "relations": {
+                  "fk_f904bce3": {
+                    "entity": "relation",
+                    "entity_name": "fk_f904bce3",
+                    "attributes": {
+                      "constraint_type": "FOREIGN KEY",
+                      "columns": [
+                        "region_id"
+                      ],
+                      "related_schema": "public",
+                      "related_table": "crm_region",
+                      "related_columns": [
+                        "id"
+                      ],
+                      "constraint_name": "crm_customer_region_id_id_fkey"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "constraints": {},
+                "indexes": {
+                  "idx_693b1823": {
+                    "entity": "index",
+                    "entity_name": "idx_693b1823",
+                    "attributes": {
+                      "columns": {
+                        "region_id": null
+                      },
+                      "index_name": "idx_693b1823"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "schema_name": "public",
+                "table_name": "crm_customer"
+              },
+              "crm_region": {
+                "entity": "table",
+                "entity_name": "crm_region",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "serial",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "name"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_region"
+              },
+              "stats_measure": {
+                "entity": "table",
+                "entity_name": "stats_measure",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "id"
+                  },
+                  "label": {
+                    "entity": "column",
+                    "entity_name": "label",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label"
+                  },
+                  "value": {
+                    "entity": "column",
+                    "entity_name": "value",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "value"
+                  },
+                  "amount": {
+                    "entity": "column",
+                    "entity_name": "amount",
+                    "attributes": {
+                      "dtype": "N",
+                      "size": "14,2"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "amount"
+                  },
+                  "taken": {
+                    "entity": "column",
+                    "entity_name": "taken",
+                    "attributes": {
+                      "dtype": "D"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "taken"
+                  },
+                  "label_bck": {
+                    "entity": "column",
+                    "entity_name": "label_bck",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "asqueel:conversion-backup"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label_bck"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "stats_measure"
+              }
+            },
+            "schema_name": "public"
+          }
+        },
+        "extensions": {},
+        "event_triggers": {}
+      }
+    },
+    "rows": {
+      "crm_region": [
+        {
+          "id": 1,
+          "name": "North"
+        },
+        {
+          "id": 2,
+          "name": "South"
+        }
+      ],
+      "crm_customer": [
+        {
+          "id": 1,
+          "name": "Alpha",
+          "region_id": 1,
+          "note": "first",
+          "email": null
+        },
+        {
+          "id": 2,
+          "name": "Beta",
+          "region_id": 2,
+          "note": null,
+          "email": null
+        }
+      ],
+      "stats_measure": [
+        {
+          "id": 1,
+          "label": 10,
+          "value": 12,
+          "amount": "3.25",
+          "taken": "2026-01-31",
+          "label_bck": "10"
+        },
+        {
+          "id": 2,
+          "label": null,
+          "value": null,
+          "amount": "7.50",
+          "taken": null,
+          "label_bck": "x"
+        },
+        {
+          "id": 3,
+          "label": null,
+          "value": null,
+          "amount": null,
+          "taken": "2026-02-01",
+          "label_bck": null
+        }
+      ]
+    }
+  },
+  {
+    "version": 6,
+    "options": {
+      "removeDisabled": false
+    },
+    "apply": false,
+    "desired": {
+      "root": {
+        "entity": "db",
+        "entity_name": "analysis",
+        "schemas": {
+          "public": {
+            "entity": "schema",
+            "entity_name": "public",
+            "tables": {
+              "crm_customer": {
+                "entity": "table",
+                "entity_name": "crm_customer",
+                "attributes": {
+                  "pkeys": "id",
+                  "comment": "Customers"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "A",
+                      "size": "0:40"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "name"
+                  },
+                  "region_id": {
+                    "entity": "column",
+                    "entity_name": "region_id",
+                    "attributes": {
+                      "dtype": "L"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "region_id"
+                  },
+                  "note": {
+                    "entity": "column",
+                    "entity_name": "note",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "Free text"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "note"
+                  },
+                  "email": {
+                    "entity": "column",
+                    "entity_name": "email",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "email"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_customer"
+              },
+              "stats_measure": {
+                "entity": "table",
+                "entity_name": "stats_measure",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "id"
+                  },
+                  "label": {
+                    "entity": "column",
+                    "entity_name": "label",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label"
+                  },
+                  "value": {
+                    "entity": "column",
+                    "entity_name": "value",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "value"
+                  },
+                  "amount": {
+                    "entity": "column",
+                    "entity_name": "amount",
+                    "attributes": {
+                      "dtype": "N",
+                      "size": "14,2"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "amount"
+                  },
+                  "taken": {
+                    "entity": "column",
+                    "entity_name": "taken",
+                    "attributes": {
+                      "dtype": "D"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "taken"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "stats_measure"
+              }
+            },
+            "schema_name": "public"
+          }
+        },
+        "extensions": {},
+        "event_triggers": {}
+      }
+    },
+    "sql": "DROP INDEX IF EXISTS \"public\".\"idx_693b1823\";",
+    "warnings": [
+      "unsupported 'drop_constraint': skipped foreign key removal on public.crm_customer (fk_f904bce3)",
+      "unsupported 'drop_constraint': skipped table removal public.crm_region: a foreign key of public.crm_customer references it"
+    ],
+    "skipped": [
+      {
+        "capability": "drop_constraint",
+        "context": "foreign key removal on public.crm_customer (fk_f904bce3)",
+        "warning": "unsupported 'drop_constraint': skipped foreign key removal on public.crm_customer (fk_f904bce3)"
+      },
+      {
+        "capability": "drop_constraint",
+        "context": "table removal public.crm_region: a foreign key of public.crm_customer references it",
+        "warning": "unsupported 'drop_constraint': skipped table removal public.crm_region: a foreign key of public.crm_customer references it"
+      }
+    ],
+    "error": null,
+    "actual": {
+      "root": {
+        "entity": "db",
+        "entity_name": "analysis",
+        "schemas": {
+          "public": {
+            "entity": "schema",
+            "entity_name": "public",
+            "tables": {
+              "crm_customer": {
+                "entity": "table",
+                "entity_name": "crm_customer",
+                "attributes": {
+                  "pkeys": "id",
+                  "comment": "Customers"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "name"
+                  },
+                  "region_id": {
+                    "entity": "column",
+                    "entity_name": "region_id",
+                    "attributes": {
+                      "dtype": "L"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "region_id"
+                  },
+                  "note": {
+                    "entity": "column",
+                    "entity_name": "note",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "Free text"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "note"
+                  },
+                  "email": {
+                    "entity": "column",
+                    "entity_name": "email",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer",
+                    "column_name": "email"
+                  }
+                },
+                "relations": {
+                  "fk_f904bce3": {
+                    "entity": "relation",
+                    "entity_name": "fk_f904bce3",
+                    "attributes": {
+                      "constraint_type": "FOREIGN KEY",
+                      "columns": [
+                        "region_id"
+                      ],
+                      "related_schema": "public",
+                      "related_table": "crm_region",
+                      "related_columns": [
+                        "id"
+                      ],
+                      "constraint_name": "crm_customer_region_id_id_fkey"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "constraints": {},
+                "indexes": {
+                  "idx_693b1823": {
+                    "entity": "index",
+                    "entity_name": "idx_693b1823",
+                    "attributes": {
+                      "columns": {
+                        "region_id": null
+                      },
+                      "index_name": "idx_693b1823"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_customer"
+                  }
+                },
+                "schema_name": "public",
+                "table_name": "crm_customer"
+              },
+              "crm_region": {
+                "entity": "table",
+                "entity_name": "crm_region",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "serial",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "id"
+                  },
+                  "name": {
+                    "entity": "column",
+                    "entity_name": "name",
+                    "attributes": {
+                      "dtype": "T"
+                    },
+                    "schema_name": "public",
+                    "table_name": "crm_region",
+                    "column_name": "name"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "crm_region"
+              },
+              "stats_measure": {
+                "entity": "table",
+                "entity_name": "stats_measure",
+                "attributes": {
+                  "pkeys": "id"
+                },
+                "columns": {
+                  "id": {
+                    "entity": "column",
+                    "entity_name": "id",
+                    "attributes": {
+                      "dtype": "I",
+                      "notnull": "_auto_"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "id"
+                  },
+                  "label": {
+                    "entity": "column",
+                    "entity_name": "label",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label"
+                  },
+                  "value": {
+                    "entity": "column",
+                    "entity_name": "value",
+                    "attributes": {
+                      "dtype": "I"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "value"
+                  },
+                  "amount": {
+                    "entity": "column",
+                    "entity_name": "amount",
+                    "attributes": {
+                      "dtype": "N",
+                      "size": "14,2"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "amount"
+                  },
+                  "taken": {
+                    "entity": "column",
+                    "entity_name": "taken",
+                    "attributes": {
+                      "dtype": "D"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "taken"
+                  },
+                  "label_bck": {
+                    "entity": "column",
+                    "entity_name": "label_bck",
+                    "attributes": {
+                      "dtype": "T",
+                      "comment": "asqueel:conversion-backup"
+                    },
+                    "schema_name": "public",
+                    "table_name": "stats_measure",
+                    "column_name": "label_bck"
+                  }
+                },
+                "relations": {},
+                "constraints": {},
+                "indexes": {},
+                "schema_name": "public",
+                "table_name": "stats_measure"
+              }
+            },
+            "schema_name": "public"
+          }
+        },
+        "extensions": {},
+        "event_triggers": {}
+      }
+    },
+    "rows": {
+      "crm_region": [
+        {
+          "id": 1,
+          "name": "North"
+        },
+        {
+          "id": 2,
+          "name": "South"
+        }
+      ],
+      "crm_customer": [
+        {
+          "id": 1,
+          "name": "Alpha",
+          "region_id": 1,
+          "note": "first",
+          "email": null
+        },
+        {
+          "id": 2,
+          "name": "Beta",
+          "region_id": 2,
+          "note": null,
+          "email": null
+        }
+      ],
+      "stats_measure": [
+        {
+          "id": 1,
+          "label": 10,
+          "value": 12,
+          "amount": "3.25",
+          "taken": "2026-01-31",
+          "label_bck": "10"
+        },
+        {
+          "id": 2,
+          "label": null,
+          "value": null,
+          "amount": "7.50",
+          "taken": null,
+          "label_bck": "x"
+        },
+        {
+          "id": 3,
+          "label": null,
+          "value": null,
+          "amount": null,
+          "taken": "2026-02-01",
+          "label_bck": null
+        }
+      ]
+    }
+  }
+]
