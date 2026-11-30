@@ -7,5 +7,12 @@ their Apache-2.0 licensing. Reference revisions are recorded in
 test/fixtures/provenance.json. This repository separates the PoC into an
 independent JavaScript project with runtime adapters and automated tests.
 
+src/migration/ translates asqueel-migration 0.4.0 (Apache-2.0).
+src/migration/dictdiffer.js translates the diff function of dictdiffer 0.10.0,
+distributed under the MIT License:
+  Copyright (C) 2013 Fatih Erikli.
+  Copyright (C) 2013, 2014, 2015, 2016 CERN.
+  Copyright (C) 2017-2019 ETH Zurich, Swiss Data Science Center, Jiri Kuncar.
+
 Dependencies retain their respective licenses; see package-lock.json and the
 license files distributed with each dependency.
