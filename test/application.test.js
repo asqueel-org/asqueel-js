@@ -75,3 +75,19 @@ test('remapped CHECK/partial expressions are not rewritten or silently accepted'
         table.indexes().index({name: 'idx', columns: 'code', where: 'code IS NOT NULL'});
     }).toMigration(), /partial index with remapped/);
 });
+
+test('the adapter gives the onUpdate_sql of a relation that omits it', () => {
+    for (const [implementation, expected] of [['sqlite', 'CASCADE'], ['duckdb', undefined]]) {
+        const built = defineModel(root => {
+            const tables = root.db({name: 'test', implementation}).packages().package({name: 'app'}).tables();
+            tables.table({name: 'a', pkey: 'id'}).columns().column({name: 'id', dtype: 'I'});
+            const columns = tables.table({name: 'b', pkey: 'id'}).columns();
+            columns.column({name: 'id', dtype: 'I'});
+            columns.column({name: 'a_id', dtype: 'I'}).relation({related_column: 'app.a.id', foreign_key: true});
+        });
+        const schema = Object.values(built.toMigration().root.schemas)[0];
+        assert.equal(Object.values(schema.tables.app_b.relations)[0].attributes.on_update, expected);
+        const joiner = [...built.resolve().relations.values()].find(r => r.many_relation === 'app.b.a_id');
+        assert.equal(joiner.onUpdate_sql ?? null, expected === undefined ? null : 'cascade');
+    }
+});
