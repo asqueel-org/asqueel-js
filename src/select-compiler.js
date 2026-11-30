@@ -366,8 +366,14 @@ export class Context {
             const [value, explicit] = projectionAlias(raw);
             const discovered = value.replace(new RegExp(`@(${IDENT}(?:\\.@?${IDENT})+)`, 'g'), path => '$' + path.replace(/\W/g, '_'));
             const name = explicit ?? fieldReference(discovered) ?? discovered.replace(/\W/g, '_');
-            const alias = explicit ? raw.slice(value.length).trim().replace(/^AS\s+/i, '') : q(/^\d/.test(name) ? '_' + name : name);
-            entries.set(q(explicit ? alias : name), `${this.expression(value, this.table, this.baseAlias, references)} AS ${alias}`);
+            const written = explicit ? raw.slice(value.length).trim().replace(/^AS\s+/i, '') : null;
+            let alias = explicit ? written : q(/^\d/.test(name) ? '_' + name : name);
+            if (explicit && /^[A-Za-z_][A-Za-z_0-9]*$/.test(written) && written !== written.toLowerCase()) {
+                // Quote a written alias with capitals, so every backend keeps its case.
+                // A lowercase alias is the same name quoted or not.
+                alias = q(written);
+            }
+            entries.set(q(explicit ? written : name), `${this.expression(value, this.table, this.baseAlias, references)} AS ${alias}`);
             fields.set(q(explicit ? alias : name), this.projectedField(value, explicit, alias, name));
         }
         if (!entries.size) throw new Error('SELECT requires columns');

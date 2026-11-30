@@ -129,11 +129,23 @@ composedTest('each branch keeps its order, limit and parameters', async (db, row
     assert.equal(await query.count(), expected.length);
 });
 
-composedTest('output names follow the backend', async db => {
+composedTest('written names keep their case on every backend', async db => {
     const named = db.table('app.invoice').query({columns: '$who AS Contact', where: '$id=:i', sqlparams: {i: 10}});
+    assert.deepEqual((await named.fetch()).map(row => row.Contact), [1]);
     assert.deepEqual(values(await named.query('$Contact').fetch()), [[1]]);
     const quoted = db.table('app.invoice').query({columns: '$who AS "Contact"', where: '$id=10'});
     assert.deepEqual(values(await quoted.query('$Contact').fetch()), [[1]]);
+});
+
+composedTest('parts lose their order unless a limit needs it', async (db, rows) => {
+    const ordered = db.table('app.invoice').query({columns: '$who AS c', order_by: '$total DESC'});
+    const top = db.table('app.invoice').query({columns: '$who AS c', order_by: '$total DESC', limit: 2});
+    const composed = ordered.unionAll(top).query({columns: '$c', order_by: '$c'});
+    assert.equal(composed.compiled.sql.split('ORDER BY').length - 1, 2);  // the limited part and the outer query
+    assert.ok(ordered.compiled.sql.includes('ORDER BY'));  // the query alone keeps its order
+    const expected = await rows('SELECT c FROM (SELECT * FROM (SELECT who AS c FROM invoice) AS a UNION ALL'
+        + ' SELECT * FROM (SELECT who AS c FROM invoice ORDER BY total DESC LIMIT 2) AS b) AS u ORDER BY c');
+    assert.deepEqual(values(await composed.fetch()), values(expected));
 });
 
 composedTest('shared aggregates match scalar subqueries', async (db, rows) => {

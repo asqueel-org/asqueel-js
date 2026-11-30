@@ -177,11 +177,17 @@ class Scopes {
         this.params = {};
         this.serial = 0;
     }
-    render(query, overrides = null) {
+    /** Render one scope. A part is a set operand or the inner query of a query on a query. */
+    render(query, overrides = null, {part = false} = {}) {
         const source = query.source, options = structuredClone(overrides ?? query.options);
+        if (part && !options.limit && !options.offset) {
+            // The order of a part does not reach the result: render it without
+            // ORDER BY, also without the table order. Limit and offset keep it.
+            options.order_by = '';
+        }
         if (options.for_update) throw new UnsupportedFeatureError('FOR UPDATE is not supported in composed reads');
         if (source?.operation) {
-            const left = this.render(source.left), right = this.render(source.right);
+            const left = this.render(source.left, null, {part: true}), right = this.render(source.right, null, {part: true});
             const fields = setFields(left.fields, right.fields), setOperand = sql => this.compiler.setOperand(sql);
             return {sql: `${setOperand(left.sql)} ${source.operation} ${setOperand(right.sql)}`, fields,
                 origins: unique([...left.origins, ...right.origins])};
@@ -195,7 +201,7 @@ class Scopes {
         else {
             if (options.addPkeyColumn || ['exclude_draft', 'exclude_logical_deleted', 'ignore_partition'].some(key => Object.hasOwn(options, key)))
                 throw new UnsupportedFeatureError('Set row policies and pkey options on the base-table query');
-            inner = this.render(source);
+            inner = this.render(source, null, {part: true});
             context = new compiler.derivedContextClass(...args);
             context.setProjection(inner);
         }
