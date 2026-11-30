@@ -1,7 +1,7 @@
 # Releasing Asqueel JS
 
-Public npm package: `@asqueel/asqueel-js`. Current candidate: `0.2.0`
-(Python Asqueel 0.7.0 · `84408eb`). The package is experimental and does not claim
+Public npm package: `@asqueel/asqueel-js`. Current candidate: `0.3.0`
+(Python Asqueel 0.10.0 · `408f8af`). The package is experimental and does not claim
 complete parity with Python. The Python reference stays pinned in
 `test/fixtures/provenance.json`, independently of the npm version.
 
@@ -48,15 +48,16 @@ project slug `asqueel-js`. The build reads `.readthedocs.yaml`, installs
 3. Wait for the **Build and publish npm package** workflow.
 
 ```sh
-git tag -a v0.2.0 <merged-commit> -m "Asqueel JS 0.2.0"
-git push origin v0.2.0
+git tag -a v0.3.0 <merged-commit> -m "Asqueel JS 0.3.0"
+git push origin v0.3.0
 ```
 
 The workflow checks name, version and tag and that the commit belongs to `main`, builds
 one tarball and installs it in isolation. Before the upload it waits for the complete
 Node.js/Bun/browser CI and the Python parity on the same commit. It then publishes that
 archive through OIDC, compares the integrity of the file on the registry, tests the
-downloaded package and creates the GitHub Release.
+downloaded package and creates the GitHub Release with the changelog section of the
+tag. A tag without its `CHANGELOG.md` section stops before the upload.
 
 Published versions are immutable. If the upload succeeds and the final check fails,
 check the version on npm first: never republish blindly. A manual run on a branch only
