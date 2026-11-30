@@ -34,7 +34,7 @@ The JavaScript migrator is additive and works on the `main` schema:
 
 - **supported:** new tables (also with composite keys, UNIQUE and deferrable foreign
   keys), new nullable columns, required columns with literal defaults, lossless text/numeric type conversions on ordinary columns, and new non-unique indexes, including partial and ordered indexes;
-- **refused with an explicit error:** column removals, removals without `allowRemovals`, lossy or unsupported type changes, changes of default or
+- **refused with an explicit error:** lossy or unsupported type changes, changes of default or
   constraints, CHECK constraints added later, generated columns, views, triggers,
   collations, expression indexes and explicit UNIQUE indexes.
 
@@ -57,9 +57,11 @@ only those incompatible values become NULL. Cleanly converted columns need no
 backup. A NOT NULL destination or an occupied backup name blocks the migration.
 Subsequent plans recognize backup columns made by any of the three migrators.
 
-Pass `{allowRemovals: true}` to `planSQLite` and `migrateSQLite` to remove
-indexes and tables that the model no longer has:
+Without `allowRemovals`, a table, column, index or foreign key that the model no
+longer has gives no statement: it stays in the database. Pass
+`{allowRemovals: true}` to `planSQLite` and `migrateSQLite` to remove it:
 
+- a removed column gets `DROP COLUMN`; a `<column>_bck` backup column is kept;
 - a removed index gets `DROP INDEX IF EXISTS`;
 - a removed table gets `DROP TABLE`, after the removed tables that reference it;
 - SQLite cannot drop a foreign key. A removed foreign key, and a removed table

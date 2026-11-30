@@ -22,7 +22,7 @@ const full = defineModel(root => {
         .relation({related_column: 'alfa.customer.id', foreign_key: true, onUpdate_sql: 'no action'});
 }).toMigration();
 
-function model({tables = ['region', 'customer', 'note'], customerIndex = true, customerFk = true} = {}) {
+function model({tables = ['region', 'customer', 'note'], customerIndex = true, customerFk = true, regionName = true} = {}) {
     const structure = structuredClone(full);
     const schema = structure.root.schemas.main;
     for (const name of ['region', 'customer', 'note'])
@@ -32,6 +32,7 @@ function model({tables = ['region', 'customer', 'note'], customerIndex = true, c
         for (const [id, index] of Object.entries(customer.indexes))
             if (Object.hasOwn(index.attributes.columns, 'name')) delete customer.indexes[id];
     if (customer && !customerFk) customer.relations = {};
+    if (schema.tables.alfa_region && !regionName) delete schema.tables.alfa_region.columns.name;
     return structure;
 }
 
@@ -48,8 +49,12 @@ test('removals need allowRemovals', async () => {
     const db = database();
     try {
         await populate(db);
-        const plan = await planSQLite(db, model({tables: ['region']}));
-        assert.ok(!plan.statements.some(sql => sql.includes('DROP')));
+        // Without allowRemovals a removal gives no statement, no skipped change and no blocked item.
+        for (const desired of [model({tables: ['region']}), model({customerIndex: false}),
+            model({customerFk: false}), model({regionName: false})]) {
+            const plan = await planSQLite(db, desired);
+            assert.deepEqual([plan.statements, plan.skipped, plan.blocked], [[], [], []]);
+        }
     } finally { await db.close(); }
 });
 
@@ -62,6 +67,19 @@ test('a removed index is dropped', async () => {
         assert.ok(plan.statements.some(sql => sql.startsWith('DROP INDEX')));
         await migrateSQLite(db, desired, {allowRemovals: true});
         assert.deepEqual((await planSQLite(db, desired, {allowRemovals: true})).statements, []);
+    } finally { await db.close(); }
+});
+
+test('a removed column is dropped and a backup column is kept', async () => {
+    const db = database();
+    try {
+        await populate(db);
+        await db.execute(`ALTER TABLE alfa_region ADD COLUMN name_bck TEXT DEFAULT (NULL /* asqueel:conversion-backup */)`);
+        const desired = model({regionName: false});
+        const plan = await planSQLite(db, desired, {allowRemovals: true});
+        assert.deepEqual(plan.statements, ['ALTER TABLE "main"."alfa_region"\nDROP COLUMN "name";']);
+        await migrateSQLite(db, desired, {allowRemovals: true});
+        assert.deepEqual((await db.query('PRAGMA table_info(alfa_region)')).map(c => c.name), ['id', 'name_bck']);
     } finally { await db.close(); }
 });
 

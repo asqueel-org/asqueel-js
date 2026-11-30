@@ -228,9 +228,12 @@ const CAPABILITIES = new Set(['lossless_column_conversion', 'index_where', 'fore
     'unique_constraints', 'fk_deferrable']);
 
 // Translation of the removal handlers of asqueel-migration CommandBuilderMixin (789660b).
-// Removal handlers run only with allowRemovals. Tables, indexes and foreign keys are removed.
+// Removal handlers run only with allowRemovals; without it a removal gives no statement.
+// Tables, columns, indexes and foreign keys are removed.
 // Order of the removal statements: foreign keys (removals.relations), before everything else;
-// indexes, with the table commands; tables (removals.table_commands), last.
+// columns and indexes, with the table commands; tables (removals.table_commands), last.
+
+const BACKUP_COMMENT = 'asqueel:conversion-backup';
 
 /** Keep machine-readable omissions alongside the legacy warning text. */
 function recordSkipped(plan, capability, context, {action = 'skipped'} = {}) {
@@ -294,6 +297,22 @@ function planTableRemovals(plan, current) {
     }
 }
 
+/** Return the DROP COLUMN command for a removed column, or null for a backup column. */
+function removedColumn(item, current) {
+    if (item.entity_name.endsWith('_bck') && (
+        item.attributes.sqldefault === BACKUP_DEFAULT
+        || item.attributes.comment === BACKUP_COMMENT
+        || backupWithoutMarker(item, current))) return null;
+    return `ALTER TABLE ${tableSqlName(item)}\nDROP COLUMN ${quote(item.entity_name)};`;
+}
+
+/** Return true for a <column>_bck column on a dialect that stores no backup marker. */
+function backupWithoutMarker(item, current) {
+    if (CAPABILITIES.has('comments') || CAPABILITIES.has('lossless_column_conversion')) return false;
+    const table = current.root.schemas[item.schema_name].tables[item.table_name];
+    return Object.hasOwn(table.columns, item.entity_name.slice(0, -'_bck'.length));
+}
+
 /** Return the DROP INDEX command for a removed index, or null. */
 function removedIndex(item) {
     // An index that belongs to a constraint is removed with the constraint.
@@ -341,15 +360,18 @@ function compareSQLite(structure, current, conversions, {allowRemovals = false} 
                 }
             }
             for (const [n, column] of Object.entries(old.columns)) {
-                const saved = n.endsWith('_bck') && column.attributes.sqldefault === BACKUP_DEFAULT;
-                if (!saved && !Object.hasOwn(t.columns, n)) blocked.push(`${name}.${n}: column removal not supported`);
+                if (Object.hasOwn(t.columns, n) || !allowRemovals) continue;
+                const command = removedColumn(column, current);
+                if (command) statements.push(command);
             }
             for (const group of ['constraints', 'relations']) {
                 const semantic = values => Object.fromEntries(Object.entries(values).map(([k, v]) => [k, attrsWithoutName(v.attributes)]));
                 let previous = old[group];
-                if (allowRemovals && group === 'relations') {
-                    for (const [id, relation] of Object.entries(old.relations))
-                        if (!Object.hasOwn(t.relations, id)) removedRelation(plan, relation);
+                if (group === 'relations') {
+                    // A removed foreign key: a removal, handled only with allowRemovals.
+                    if (allowRemovals)
+                        for (const [id, relation] of Object.entries(old.relations))
+                            if (!Object.hasOwn(t.relations, id)) removedRelation(plan, relation);
                     previous = Object.fromEntries(Object.entries(old.relations).filter(([id]) => Object.hasOwn(t.relations, id)));
                 }
                 if (!equal(semantic(t[group]), semantic(previous))) blocked.push(`${name}: changing ${group} requires a table rebuild`);
@@ -365,7 +387,7 @@ function compareSQLite(structure, current, conversions, {allowRemovals = false} 
         }
         for (const [id, index] of Object.entries(old?.indexes || {})) {
             if (Object.hasOwn(t.indexes, id)) continue;
-            if (!allowRemovals) { blocked.push(`${name}: removal of index ${id} not supported`); continue; }
+            if (!allowRemovals) continue;
             const command = removedIndex(index);
             if (command) statements.push(command);
         }
@@ -373,7 +395,6 @@ function compareSQLite(structure, current, conversions, {allowRemovals = false} 
     for (const [name, table] of Object.entries(actual)) {
         if (Object.hasOwn(wanted, name)) continue;
         if (allowRemovals) removedTable(plan, table);
-        else blocked.push(`${name}: table present in the database but absent from the model`);
     }
     planTableRemovals(plan, current);
     // Foreign keys are dropped first; removed tables are dropped after every other change.
