@@ -135,8 +135,8 @@ await db.table('app.parent').update({...oldParent, code: 'new'}, {old_record: ol
   parent's. An error in any descendant rolls everything back.
 - `raise` refuses the change when children exist; `ignore` leaves them, and the SQL
   constraints still apply.
-- `onUpdate_sql` is the SQLite action and defaults to cascade. When SQLite has already
-  propagated the value, the application finds no child and runs no hook. Use
+- `onUpdate_sql` is the SQLite action. When it is absent, the adapter gives the
+  default: cascade on SQLite. When SQLite has already propagated the value, the application finds no child and runs no hook. Use
   `onUpdate_sql: 'no action'` with `deferred: true` to cascade through the write cycle.
 
 Actions on composite relations are not ported and raise an error.
