@@ -7,6 +7,11 @@ import {prepareParameters} from './sql-parameters.js';
 import {QueryBindings} from './query-bindings.js';
 import {aggregateColumns, callArguments} from './query-aggregates.js';
 import {UnsupportedFeatureError} from './query-errors.js';
+import {compileComposition, derivedContext} from './query-composition.js';
+
+/** The read options that one SELECT scope accepts. */
+export const READ_OPTIONS = ['columns', 'where', 'sqlparams', 'order_by', 'limit', 'offset', 'distinct', 'group_by',
+    'having', 'bagFields', 'addPkeyColumn', 'for_update', 'exclude_draft', 'exclude_logical_deleted', 'ignore_partition'];
 
 // Portable subset of Python's legacy _to_text used by #ENV.
 function environmentText(value) {
@@ -18,7 +23,7 @@ function environmentText(value) {
 }
 
 /** SQLite SELECT clauses ported from the hierarchical Python 0.6.1 compiler. */
-class Context {
+export class Context {
     constructor(tables, table, parameters, environment, parent = null, aliasPrefix = 't', bindings = null, methods = null) {
         this.tables = tables; this.table = table; this.environment = environment;
         this.bindings = bindings ?? new QueryBindings(record(parameters ?? {}));
@@ -30,6 +35,15 @@ class Context {
         this.fragments = parent?.fragments ?? [];
         this.methods = parent?.methods ?? methods ?? new CompilerMethods(tables, {}, environment);
         this.definitions = parent?.definitions ?? new Map();
+        // A query composition sets the compiler: then unquoted output names follow the backend.
+        this.compiler = null;
+    }
+    // A model table is the source: its default order and its pkey apply.
+    get modelSource() { return true; }
+    fromSQL() { return `${tableSQL(this.table)} AS ${q(this.baseAlias)}`; }
+    // A WHERE parameter whose value is a field reference is embedded in the WHERE text.
+    embeddable(value) {
+        return value.startsWith('$') && (this.table.columns.has(value.slice(1)) || this.table.virtual.has(value.slice(1))) || value.startsWith('@');
     }
     protect(sql) {
         const index = this.fragments.push(sql) - 1;
@@ -347,16 +361,34 @@ class Context {
     }
     projections(columns, bagFields, references) {
         const expanded = split(this.expandColumns(columns, bagFields));
-        const entries = new Map();
+        const entries = new Map(), fields = new Map();
         for (const raw of expanded) {
             const [value, explicit] = projectionAlias(raw);
             const discovered = value.replace(new RegExp(`@(${IDENT}(?:\\.@?${IDENT})+)`, 'g'), path => '$' + path.replace(/\W/g, '_'));
             const name = explicit ?? fieldReference(discovered) ?? discovered.replace(/\W/g, '_');
-            const alias = explicit ? raw.slice(value.length).trim().replace(/^AS\s+/i, '') : q(/^\d/.test(name) ? '_' + name : name);
-            entries.set(q(explicit ? alias : name), `${this.expression(value, this.table, this.baseAlias, references)} AS ${alias}`);
+            const written = explicit ? raw.slice(value.length).trim().replace(/^AS\s+/i, '') : null;
+            let alias = explicit ? written : q(/^\d/.test(name) ? '_' + name : name);
+            if (explicit && /^[A-Za-z_][A-Za-z_0-9]*$/.test(written) && written !== written.toLowerCase()) {
+                // Quote a written alias with capitals, so every backend keeps its case.
+                // A lowercase alias is the same name quoted or not.
+                alias = q(written);
+            }
+            entries.set(q(explicit ? written : name), `${this.expression(value, this.table, this.baseAlias, references)} AS ${alias}`);
+            fields.set(q(explicit ? alias : name), this.projectedField(value, explicit, alias, name));
         }
         if (!entries.size) throw new Error('SELECT requires columns');
+        this.expandedCount = expanded.length;
+        this.projectedFields = [...fields.values()];
         return [...entries.values()].join(',\n');
+    }
+    // The output name and the model path of one projection, as a query composition reads them.
+    projectedField(value, explicit, alias, name) {
+        let output = /^\d/.test(name) ? '_' + name : name;
+        if (explicit) output = alias.startsWith('"') || !this.compiler ? explicit : this.compiler.outputName(explicit);
+        const field = new RegExp(`^\\$(${IDENT})$`).exec(value);
+        const relation = new RegExp(`^@(${IDENT}(?:\\.@?${IDENT})+)$`).exec(value);
+        const path = field ? (this.manyColumns.has(field[1]) ? null : field[1]) : relation ? '@' + relation[1] : null;
+        return {name: output, path};
     }
     policies(request, where) {
         const {exclude_draft = true, exclude_logical_deleted = true, ignore_partition = false, environment = {}} = request;
@@ -389,7 +421,7 @@ function selectPlan(context, request) {
     if (Array.isArray(columns)) columns = columns.join(',');
     columns = expandTemplates(columns);
     columns = split(columns).map(c => context.expandMany(c, table, true)).join(',');
-    let ordering = expandTemplates(request.order_by ?? (!aggregate && !context.parent ? table.a.order_by : null));
+    let ordering = expandTemplates(request.order_by ?? (context.modelSource && !aggregate && !context.parent ? table.a.order_by : null));
     if (count) { ordering = null; columns = group || (distinct ? columns : 'count(*) AS "gnr_row_count"'); }
     else if (addPkeyColumn && table.a.pkey && !aggregate) columns += `,$${table.a.pkey} AS "pkey"`;
     if (table.a.logicalDeletionField && request.exclude_logical_deleted === 'mark' && !aggregate && !count) columns += `,$${table.a.logicalDeletionField} AS "_isdeleted"`;
@@ -397,8 +429,7 @@ function selectPlan(context, request) {
     let where = context.period.expand(expandInRange(expandTemplates(request.where)));
     for (const text of [where, ordering, group, request.having]) context.expandMany(text, table);
     if (where) for (const [name, value] of Object.entries(context.bindings.embedValues)) {
-        if (/^[A-Za-z_]\w*$/.test(name) && typeof value === 'string' &&
-            (value.startsWith('$') && (table.columns.has(value.slice(1)) || table.virtual.has(value.slice(1))) || value.startsWith('@')))
+        if (/^[A-Za-z_]\w*$/.test(name) && typeof value === 'string' && context.embeddable(value))
             where = where.replace(new RegExp(`:${name}(\\W|$)`, 'g'), (_, suffix) => value + suffix);
     }
     where = context.policies(request, where);
@@ -409,7 +440,7 @@ function selectPlan(context, request) {
     const projected = context.projections(columns, bagFields, references);
     const clauses = [['WHERE', where], ['ORDER BY', ordering], ['GROUP BY', groupValue], ['HAVING', having]];
     const resolved = new Map(clauses.map(([name, text]) => [name, text ? context.expression(text, table, context.baseAlias, references) : null]));
-    let sql = `SELECT ${distinct ? 'DISTINCT ' : ''}${projected}\n FROM ${tableSQL(table)} AS ${q(context.baseAlias)}`;
+    let sql = `SELECT ${distinct ? 'DISTINCT ' : ''}${projected}\n FROM ${context.fromSQL()}`;
     for (const join of context.joins.values()) sql += `\n       LEFT JOIN ${tableSQL(join.table)} AS ${q(join.alias)} ON (${join.condition})`;
     for (const name of ['WHERE', 'GROUP BY', 'HAVING', 'ORDER BY']) if (resolved.get(name)) sql += `\n${name} ${resolved.get(name)}`;
     if (limit) sql += `\nLIMIT ${limit}`;
@@ -422,4 +453,27 @@ export function compileSelect(tables, table, request, methods = null) {
     const context = new Context(tables, table, request.sqlparams, request.environment ?? {}, null, 't', null, methods);
     const plan = selectPlan(context, request);
     return prepareParameters(context.restore(plan.sql), context.params, request.environment);
+}
+
+const DerivedContext = derivedContext(Context);
+
+/** The base compiler of composed reads. A backend compiler overrides only the SQL that differs. */
+export class SelectCompiler {
+    constructor(tables, environment, methods) {
+        this.tables = tables; this.environment = environment; this.methods = methods;
+    }
+    get contextClass() { return Context; }
+    get derivedContextClass() { return DerivedContext; }
+    get readOptions() { return READ_OPTIONS; }
+    // The maximum byte length of an output name; null is no limit.
+    get maxNameLength() { return null; }
+    selectPlan(context, request) { return selectPlan(context, request); }
+    /** Compile a query on a query or a set operation; the same algorithm on every backend. */
+    composeSelect(query, options, {count = false} = {}) {
+        return compileComposition(this, query, options, {count});
+    }
+    /** An unquoted output name as the outer SELECT of a composition sees it. */
+    outputName(name) { return name; }
+    /** One branch of UNION, INTERSECT or EXCEPT; a derived table keeps its ORDER BY and LIMIT. */
+    setOperand(sql) { return `SELECT * FROM (${sql}) AS ${q('branch')}`; }
 }
