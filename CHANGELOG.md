@@ -6,8 +6,30 @@ All notable changes to asqueel-js are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.10.0] — 2026-12-03
+
+The version number now takes the minor version of Python Asqueel. Versions 0.4
+to 0.9 do not exist. The Python parity reference stays Asqueel 0.10.0 (`408f8af`)
+and asqueel-migration 0.4.0.
+
+### Changed
+
+- Breaking: `queries()` refuses a model whose implementation is not `sqlite` or
+  `postgres`. It also refuses an adapter whose `dialect` is not the dialect of the
+  model.
+
 ### Added
 
+- PostgreSQL reads on Node.js: `openNodePostgres` from
+  `@asqueel/asqueel-js/adapters/postgres`, on the `pg` driver. The session is
+  read-only. A model with `implementation: 'postgres'` compiles its reads for
+  PostgreSQL. Writes, aggregated subquery modes, a query on a query and the set
+  operations raise `UnsupportedFeatureError`.
+- Cached selections on PostgreSQL. `fetch({destinationName, cacheAdapter})` stores
+  the rows of a query. `table.cached(key, cacheAdapter)` gives `sort`, `search`
+  and `fetch` on the stored rows. `cleanupCachedTables(owner, cacheAdapter)`
+  removes the stored rows of an owner.
+- `pg` 8.23.1 or later is a dependency.
 - DuckDB migration on Node.js and Bun: `SqlMigrator` and `DuckdbDatabase` from
   `@asqueel/asqueel-js/migration`. It translates the DuckDB migrator of
   asqueel-migration 0.4.0, with the same methods and options:
