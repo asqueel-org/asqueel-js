@@ -1,5 +1,5 @@
 // Hierarchical model, mechanically following Asqueel object_tree*.py and model_source.py.
-import { SqliteQueries } from "./queries.js";
+import { ModelQueries } from "./queries.js";
 import grammar from "./generated/grammar.json" with { type: "json" };
 import contract from "./generated/contract.json" with { type: "json" };
 import { defaults, readOptions } from "./options.js";
@@ -935,7 +935,7 @@ export class DbModel {
     for (const c of aliases.values()) inherit(c);
   }
   queries(adapter = null, runtime = {}) {
-    return new SqliteQueries(this, adapter, null, runtime);
+    return new ModelQueries(this, adapter, null, runtime);
   }
   /** The migration JSON of the recipe this model was built from. */
   toMigration(options = {}) {

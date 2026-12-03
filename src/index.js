@@ -2,7 +2,7 @@ import { CompositionBuilder } from "./composition.js";
 import grammar from "./generated/grammar.json" with { type: "json" };
 import configurationGrammar from "./generated/configuration-grammar.json" with { type: "json" };
 import { resolveModel, migrationForBuilder } from "./model.js";
-import { SqliteQueries } from "./queries.js";
+import { ModelQueries } from "./queries.js";
 import { sourceBagToTytx } from "@genrojs/builders";
 import { fromTytx as decodeTytx } from "@genrojs/tytx";
 import { SqlSourceBag } from "./source-bag.js";
@@ -27,7 +27,7 @@ export class SqlBuilder extends CompositionBuilder {
     return migrationForBuilder(this, options);
   }
   queries(adapter = null, runtime = {}) {
-    return new SqliteQueries(this, adapter, null, runtime);
+    return new ModelQueries(this, adapter, null, runtime);
   }
   /** The recipe source in TYTX, as Python ``recipe.source.to_tytx()`` writes it. */
   toTytx() {

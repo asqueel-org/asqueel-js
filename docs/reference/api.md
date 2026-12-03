@@ -21,7 +21,7 @@
 | `toMigration({foreignKeys = true})` | The `structure-1.0` migration JSON. |
 | `toTytx()` | The recipe source as TYTX text. |
 | `SqlBuilder.fromTytx(text)` | A `SqlDatabaseConfig` rebuilt by replaying the saved `db` node. |
-| `queries(adapter = null, runtime = {})` | An `SqliteQueries` bound to the adapter. |
+| `queries(adapter = null, runtime = {})` | An `ModelQueries` bound to the adapter. |
 | `contribution(name, callback)` | The callback result; declarations are recorded under `name`. |
 | `node(path)` | The source node at `path`, as a declaration handle. |
 | `clone()` | A copy with the same attribute origins. |
@@ -40,7 +40,7 @@
 `RecordNotFoundError`, `RecordMultipleRowsError`, `TransactionStateError`,
 `UnsupportedFeatureError`.
 
-## `SqliteQueries`
+## `ModelQueries`
 
 Created by `model.queries(adapter, runtime)`.
 
@@ -92,3 +92,30 @@ Every adapter exposes `query(sql, params)`, `execute(sql, params)` and `close()`
 | `readTransfer(bundle)` | Validates a bundle and returns its builder, without I/O. |
 | `importTransfer(adapter, bundle)` | Migrates and loads the records; `{builder, counts}`. |
 | `exportTransfer(adapter, builder, {tables})` | A bundle with the source and the records of the chosen tables. |
+
+## PostgreSQL cached selections
+
+Use a dedicated `openNodePostgres(config, {readOnly: false})` connection for cache
+operations; the adapter remains read-only by default. Provision the shared
+`_asql_._asql_cached_fetch` catalog (Python cachedFetch migration or Rust install)
+and permit cache DDL in that schema. Business tables can remain SELECT-only.
+
+```javascript
+const total = await table.query({columns: '$id,$name', order_by: '$id'})
+    .fetch({destinationName: 'page1:rows', cacheAdapter});
+const cached = table.cached('page1:rows', cacheAdapter);
+await cached.sort('name ASC');
+const matches = await cached.search('two words');
+const rows = await cached.fetch({start: 0, count: 200});
+await queries.cleanupCachedTables('page1', cacheAdapter);
+```
+
+Materialization and replacement are atomic and return the full row count without
+sending all rows to the application. Windows use persisted zero-based numbering.
+Search matches every whitespace-separated token across text columns,
+case-insensitively, with literal `%` and `_`. Sorting accepts result-column names,
+ASC/DESC and NULLS FIRST/LAST; ties use the original row index. Each operation
+preserves the other; pass `null` to clear search or sorting. The original snapshot
+stays intact. Cleanup is owner-scoped. Generate owner IDs on the server, keep them
+private to the page, and clean up when its lifecycle ends. Use a separate adapter
+outside application transactions; cache operations on that adapter are serialized.

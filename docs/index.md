@@ -52,6 +52,7 @@ guide/models
 guide/queries
 guide/writes
 guide/sqlite
+guide/postgres
 guide/imports
 guide/transfers
 guide/browser

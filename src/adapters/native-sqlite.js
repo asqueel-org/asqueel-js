@@ -7,6 +7,7 @@ export function nativeAdapter(database) {
     try { database.exec('PRAGMA foreign_keys=ON'); }
     catch (error) { database.close(); throw error; }
     return {
+        dialect: 'sqlite',
         async query(sql, params = []) {
             checkOpen();
             const values = sqliteBindings(params);

@@ -27,6 +27,42 @@ export function prepareParameters(sql, values = {}, environment = {}) {
     return {sql: sql.replaceAll('\x01', ':'), params: structuredClone(params)};
 }
 
+/** Bind PostgreSQL parameters in order of appearance, including repeated names. */
+export function preparePostgresParameters(sql, values = {}, environment = {}) {
+    const params = [];
+    const slots = new Map();
+    let statement = '', position = 0;
+    for (const match of parameterMatches(sql)) {
+        statement += sql.slice(position, match.index);
+        position = match.index + match[0].length;
+        const name = match.groups.parameter;
+        const value = Object.hasOwn(values, name) ? values[name] :
+            name.startsWith('env_') ? environment[name.slice(4)] ?? null : null;
+        if (!slots.has(name)) {
+            const bound = Array.isArray(value) ? value.map(scalar) :
+                scalar(typeof value === 'string' && /^\\[$@]/.test(value) ? value.slice(1) : value);
+            params.push(bound);
+            slots.set(name, `$${params.length}`);
+        }
+        const placeholder = slots.get(name);
+        // PostgreSQL infers the array's element type from the left operand. This
+        // preserves IN and NOT IN for empty arrays, including integer identifiers.
+        const membership = Array.isArray(value) && /\b(NOT\s+)?IN\s*(\(\s*)?$/i.exec(statement);
+        if (membership) {
+            if (membership[2]) {
+                const close = /^\s*\)/.exec(sql.slice(position));
+                if (!close) throw new Error('A collection must be the only parameter in its IN list');
+                position += close[0].length;
+            }
+            const operator = membership[1] ? '<> ALL' : '= ANY';
+            statement = statement.slice(0, membership.index) + `${operator}(${placeholder})`;
+        } else {
+            statement += placeholder;
+        }
+    }
+    return {sql: statement + sql.slice(position), params};
+}
+
 /** Drivers only receive live placeholders; Python permits extra, unused kwargs. */
 export function driverParameters({sql, params}) {
     const used = new Set([...parameterMatches(sql)].map(m => m.groups.parameter));

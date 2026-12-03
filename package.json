@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.js",
     "./sqlite": "./src/sqlite.js",
+    "./adapters/postgres": "./src/adapters/node-postgres.js",
     "./adapters/node": "./src/adapters/node-sqlite.js",
     "./adapters/bun": "./src/adapters/bun-sqlite.js",
     "./adapters/browser": "./src/adapters/browser-sqlite.js",
@@ -42,6 +43,7 @@
     "@genrojs/toolbox": ">=0.19.0",
     "@genrojs/tytx": ">=0.16.3",
     "@noble/hashes": "2.4.0",
+    "pg": "^8.23.1",
     "wa-sqlite": "1.0.0"
   },
   "devDependencies": {

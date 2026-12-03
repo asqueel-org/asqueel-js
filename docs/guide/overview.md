@@ -35,7 +35,7 @@ JavaScript functions registered at run time.
 | Bun | `bun:sqlite` | `@asqueel/asqueel-js/adapters/bun` |
 
 The model, the compiler and the migrations are the same code in the three runtimes.
-Only the adapter changes. PostgreSQL is not supported.
+Only the SQLite adapter changes. Node.js also provides a {doc}`read-only PostgreSQL adapter <postgres>` for existing databases.
 
 ## What is available
 
