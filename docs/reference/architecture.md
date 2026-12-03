@@ -37,7 +37,7 @@ implement their effects.
 
 ## Transactions and concurrency
 
-`SqliteQueries` serializes its operations on one adapter instance and offers
+`ModelQueries` serializes its operations on one adapter instance and offers
 `transaction(callback)`. `migrateSQLite` runs one transaction per migration. Direct use
 of the adapter must be serialized by the caller. In the playground a queue in the worker
 and Web Locks do this. Nested `BEGIN` statements are never issued.

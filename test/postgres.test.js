@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {defineModel} from '@asqueel/asqueel-js';
+import {openNodePostgres} from '@asqueel/asqueel-js/adapters/postgres';
+
+const model = defineModel(root => {
+    const pkg = root.db({name: 'metadata', implementation: 'postgres'})
+        .packages().package({name: 'catalog', sqlschema: 'pg_catalog', sqlprefix: false});
+    const namespace = pkg.table({name: 'schema', sqlname: 'pg_namespace', pkey: 'id'});
+    namespace.column({name: 'id', sqlname: 'oid', dtype: 'I'});
+    namespace.column({name: 'name', sqlname: 'nspname', dtype: 'T'});
+    const relation = pkg.table({name: 'relation', sqlname: 'pg_class', pkey: 'id'});
+    relation.column({name: 'id', sqlname: 'oid', dtype: 'I'});
+    relation.column({name: 'name', sqlname: 'relname', dtype: 'T'});
+    relation.column({name: 'schema_id', sqlname: 'relnamespace', dtype: 'I'})
+        .relation({related_column: 'catalog.schema.id'});
+});
+
+test('PostgreSQL projects native selectors and binds each named value once', () => {
+    const db = model.queries();
+    const query = db.table('catalog.relation').query({
+        columns: '$name,@schema_id.name AS schema',
+        where: '$name ILIKE :term AND (@schema_id.name IN :names OR $name=:term) AND :show IS TRUE',
+        sqlparams: {unused: 'ignored', names: ['pg_catalog', 'public'], term: 'Pg_%', show: true},
+        order_by: '$name', offset: 1,
+    }).compiled;
+    assert.deepEqual(query.params, ['Pg_%', ['pg_catalog', 'public'], true]);
+    assert.match(query.sql, /LEFT JOIN "pg_catalog"\."pg_namespace"/);
+    assert.match(query.sql, /ILIKE \$1/);
+    assert.match(query.sql, /= ANY\(\$2\)/);
+    assert.match(query.sql, /=\$1\).*\$3 IS TRUE/);
+    assert.doesNotMatch(query.sql, /LIMIT/);
+    assert.match(query.sql, /OFFSET 1$/);
+    assert.throws(() => model.queries({dialect: 'sqlite'}), /cannot execute/);
+    assert.throws(() => db.compile({table: 'catalog.relation', operation: 'delete', pkey: 1}), /read-only/);
+    const relations = db.table('catalog.relation').query({columns: '$name'});
+    assert.throws(() => relations.query({columns: '$name'}).compiled, /Composed reads/);
+    assert.throws(() => relations.union(relations).compiled, /Composed reads/);
+});
+
+test('PostgreSQL reads from real catalogs and recovers after an aborted transaction', {
+    skip: !process.env.ASQUEEL_TEST_POSTGRES_DATABASE,
+}, async () => {
+    const adapter = await openNodePostgres({database: process.env.ASQUEEL_TEST_POSTGRES_DATABASE});
+    try {
+        const db = model.queries(adapter);
+        assert.equal((await adapter.query('SHOW transaction_read_only'))[0].transaction_read_only, 'on');
+        const table = db.table('catalog.relation');
+        const query = {
+            columns: '$name,@schema_id.name AS schema',
+            where: '$name ILIKE :term AND @schema_id.name IN :names',
+            sqlparams: {term: 'PG_CLASS', names: ['pg_catalog']},
+        };
+        assert.deepEqual(await table.query(query).fetch(), [{name: 'pg_class', schema: 'pg_catalog'}]);
+        assert.equal(await table.query(query).count(), 1);
+        assert.deepEqual(await table.query({...query, sqlparams: {term: '%', names: []}}).fetch(), []);
+        assert.equal(await table.query({columns: '$id', where: '$id IN (:ids)', sqlparams: {ids: []}}).exists(), false);
+        assert.equal(await table.query({columns: '$id', where: '$id NOT IN :ids', sqlparams: {ids: []}}).exists(), true);
+        await assert.rejects(db.transaction(tx => tx.table('catalog.relation').query({
+            columns: '$name', where: '1 / 0 = 1',
+        }).fetch()), /division by zero/);
+        assert.equal(await db.transaction(tx => tx.table('catalog.relation').query(query).exists()), true);
+        await assert.rejects(table.insert({name: 'denied'}), /read-only/);
+    } finally {
+        await adapter.close();
+    }
+});

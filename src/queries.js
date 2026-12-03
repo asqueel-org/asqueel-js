@@ -1,3 +1,4 @@
+import {materialize, CachedSelection, cleanupCachedTables} from './cached-fetch.js';
 import {sqlInsert, adaptImportRecord} from './import-runtime.js';
 import {CompilerMethods, validateCompilerMethods} from './compiler-methods.js';
 import {projectApplication} from './application.js';
@@ -46,11 +47,18 @@ export function modelFromQuerySource(source, Builder) {
 }
 
 
-export class SqliteQueries {
+export class ModelQueries {
     constructor(builder, adapter = null, scope = null, runtime = {}) {
         const application = projectApplication(builder, builder.constructor, {withModel: true});
         this.model = application.model;
         this.model.toMigration();
+        this.dialect = this.model.implementation.split(':')[0];
+        if (!['sqlite', 'postgres'].includes(this.dialect)) {
+            throw new UnsupportedFeatureError(`Unsupported query dialect: ${this.dialect}`);
+        }
+        if (adapter?.dialect && adapter.dialect !== this.dialect) {
+            throw new Error(`The ${adapter.dialect} adapter cannot execute a ${this.dialect} model`);
+        }
         this.tables = application.tables;
         this.adapter = adapter;
         this.scope = scope;
@@ -119,12 +127,14 @@ export class SqliteQueries {
         const allowed = read ? ['operation', 'table', ...READ_OPTIONS, 'environment']
             : ['operation', 'table', 'values', 'pkey', 'old_record', 'ignore_partition', 'environment'];
         for (const name of Object.keys(request)) if (!allowed.includes(name)) throw new Error(`Unsupported query option: ${name}`);
+        if (!read && this.dialect === 'postgres') throw new UnsupportedFeatureError('PostgreSQL queries are read-only');
         const table = this.resolveTable(request.table, !read);
         if (!read) return compileWrite(table, request.operation, request.values, {...request, methods});
-        return compileSelect(this.tables, table, request, methods);
+        return compileSelect(this.tables, table, request, methods, this.dialect);
     }
     /** Compile a query on a query or a set operation. */
     composeSelect(query, options, count = false) {
+        if (this.dialect === 'postgres') throw new UnsupportedFeatureError('Composed reads are not supported by the PostgreSQL reader');
         const {environment, methods} = this.compilerScope();
         return new SelectCompiler(this.tables, environment, methods).composeSelect(query, options, {count});
     }
@@ -135,15 +145,16 @@ export class SqliteQueries {
     async _executeCompiled(compiled, write = false) {
         if (!this.adapter) throw new Error('No adapter bound');
         const state = adapterState(this.adapter);
+        const params = this.dialect === 'postgres' ? compiled.params : driverParameters(compiled);
         if (this.scope) {
-            return this._inScope(() => this.adapter.query(compiled.sql, driverParameters(compiled)));
+            return this._inScope(() => this.adapter.query(compiled.sql, params));
         }
         if (state.transaction) throw new TransactionStateError('Use the tx context for operations during a transaction');
         return enqueue(state, async () => {
-            if (!write) return this.adapter.query(compiled.sql, driverParameters(compiled));
+            if (!write) return this.adapter.query(compiled.sql, params);
             await this.adapter.execute('BEGIN IMMEDIATE');
             try {
-                const rows = await this.adapter.query(compiled.sql, driverParameters(compiled));
+                const rows = await this.adapter.query(compiled.sql, params);
                 await this.adapter.execute('COMMIT');
                 return rows;
             } catch (error) { await this.adapter.execute('ROLLBACK'); throw error; }
@@ -159,6 +170,7 @@ export class SqliteQueries {
         });
     }
     async _writeRecord(name, operation, values, options = {}) {
+        if (this.dialect === 'postgres') throw new UnsupportedFeatureError('PostgreSQL queries are read-only');
         record(options);
         for (const key of Object.keys(options)) if (!['pkey', 'old_record', 'ignore_partition', 'environment'].includes(key))
             throw new Error(`Unsupported write option: ${key}`);
@@ -166,7 +178,7 @@ export class SqliteQueries {
         return this._inScope(async () => {
             const child = {active: true, tail: Promise.resolve(), root: this.scope.root ?? this.scope,
                 environment: structuredClone(options.environment ?? this.environment()), trigger: this.scope.trigger};
-            const db = new SqliteQueries(this.model, this.adapter, child, this.runtime);
+            const db = new ModelQueries(this.model, this.adapter, child, this.runtime);
             try {
                 const result = await writeRecord(db, db.resolveTable(name, false), operation, values, options);
                 child.active = false;
@@ -177,11 +189,12 @@ export class SqliteQueries {
         });
     }
     async _sqlInsert(name, source, options = {}) {
+        if (this.dialect === 'postgres') throw new UnsupportedFeatureError('PostgreSQL queries are read-only');
         if (!this.scope) return this.transaction(tx => tx._sqlInsert(name, source, options));
         return this._inScope(async () => {
             const child = {active: true, tail: Promise.resolve(), root: this.scope.root ?? this.scope,
                 environment: this.environment(), trigger: this.scope.trigger};
-            const db = new SqliteQueries(this.model, this.adapter, child, this.runtime);
+            const db = new ModelQueries(this.model, this.adapter, child, this.runtime);
             try {
                 const result = await sqlInsert(db, db.resolveTable(name, false), source, options);
                 await child.tail;
@@ -197,8 +210,8 @@ export class SqliteQueries {
         if (this.scope || state.transaction) throw new TransactionStateError('Nested transactions are not supported');
         return enqueue(state, async () => {
             const scope = {active: true, tail: Promise.resolve(), environment: this.environment()};
-            const tx = new SqliteQueries(this.model, this.adapter, scope, this.runtime);
-            await this.adapter.execute('BEGIN IMMEDIATE');
+            const tx = new ModelQueries(this.model, this.adapter, scope, this.runtime);
+            await this.adapter.execute(this.dialect === 'postgres' ? 'BEGIN READ ONLY' : 'BEGIN IMMEDIATE');
             state.transaction = scope;
             try {
                 const result = await callback(tx);
@@ -215,10 +228,12 @@ export class SqliteQueries {
             } finally { scope.active = false; state.transaction = null; }
         });
     }
+    cleanupCachedTables(owner, cacheAdapter) {return cleanupCachedTables(cacheAdapter,owner);}
     table(name) {
         this.resolveTable(name, false);
         const query = (options = {}) => new SqliteQuery(this, name, options);
         return {
+            cached: (key, cacheAdapter) => new CachedSelection(cacheAdapter,name,key),
             sql_insert: (source, options) => this._sqlInsert(name, source, options),
             adaptRecord: values => adaptImportRecord(this, this.resolveTable(name, false), values),
             insert: (values, options) => this._writeRecord(name, 'insert', values, options),
@@ -265,7 +280,12 @@ class SqliteQuery {
     unionAll(other) { return this.combine(other, 'UNION ALL'); }
     intersect(other) { return this.combine(other, 'INTERSECT'); }
     except(other) { return this.combine(other, 'EXCEPT'); }
-    fetch() { return this.rows(); }
+    fetch(options = {}) {
+        const {destinationName, cacheAdapter} = options;
+        if (Object.keys(options).some(k=>!['destinationName','cacheAdapter'].includes(k))) throw new Error('Unknown fetch option');
+        if (destinationName===undefined) return this.rows();
+        return materialize(cacheAdapter, this.table, this.compiled, destinationName);
+    }
     async fetchRecord(ignoreMissing = false) {
         const rows = await this.rows(this.options.order_by ? {limit: 1} : {});
         if (!rows.length) { if (ignoreMissing) return null; throw new RecordNotFoundError(); }

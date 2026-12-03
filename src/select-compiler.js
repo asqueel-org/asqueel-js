@@ -3,7 +3,7 @@ import {expandTemplates, expandInRange} from './query-macros.js';
 import {CompilerMethods} from './compiler-methods.js';
 import {names} from './structures.js';
 import {IDENT, q, record, columnName, tableSQL, tokens, split, projectionAlias, fieldReference} from './sql-expressions.js';
-import {prepareParameters} from './sql-parameters.js';
+import {prepareParameters, preparePostgresParameters} from './sql-parameters.js';
 import {QueryBindings} from './query-bindings.js';
 import {aggregateColumns, callArguments} from './query-aggregates.js';
 import {UnsupportedFeatureError} from './query-errors.js';
@@ -24,7 +24,8 @@ function environmentText(value) {
 
 /** SQLite SELECT clauses ported from the hierarchical Python 0.6.1 compiler. */
 export class Context {
-    constructor(tables, table, parameters, environment, parent = null, aliasPrefix = 't', bindings = null, methods = null) {
+    constructor(tables, table, parameters, environment, parent = null, aliasPrefix = 't', bindings = null, methods = null, dialect = 'sqlite') {
+        this.dialect = parent?.dialect ?? dialect;
         this.tables = tables; this.table = table; this.environment = environment;
         this.bindings = bindings ?? new QueryBindings(record(parameters ?? {}));
         this.params = this.bindings.params;
@@ -194,6 +195,9 @@ export class Context {
             ...options, columns: options.columns ?? (exists ? '1' : '*'), where, environment: this.environment};
         const plan = selectPlan(child, request), sql = plan.sql;
         const row = q(child.baseAlias + '_rows');
+        if (mode != null && this.dialect === 'postgres') {
+            throw new UnsupportedFeatureError('Aggregated subquery modes are not supported by the PostgreSQL reader');
+        }
         if (mode === 'join') return `(SELECT COALESCE(group_concat(${row}.value, ${row}.separator), '') FROM (${sql}) AS ${row})`;
         if (mode === 'to_json') {
             const fields = split(plan.projected).flatMap(column => {
@@ -333,7 +337,8 @@ export class Context {
             if (/;|\b(?:SELECT|INSERT|UPDATE|DELETE|DROP|ATTACH|DETACH|PRAGMA|WITH)\b/i.test(token.text))
                 throw new Error('Subqueries and statements inside expressions are not supported');
             if (/#/.test(token.text)) throw new Error('Unsupported SQL macro');
-            return replaceFields(token.text).replace(/\bILIKE\b/gi, 'LIKE');
+            const expression = replaceFields(token.text);
+            return this.dialect === 'sqlite' ? expression.replace(/\bILIKE\b/gi, 'LIKE') : expression;
         }).join('');
     }
     resolveReferences(expressions, table = this.table, alias = this.baseAlias) {
@@ -443,16 +448,17 @@ function selectPlan(context, request) {
     let sql = `SELECT ${distinct ? 'DISTINCT ' : ''}${projected}\n FROM ${context.fromSQL()}`;
     for (const join of context.joins.values()) sql += `\n       LEFT JOIN ${tableSQL(join.table)} AS ${q(join.alias)} ON (${join.condition})`;
     for (const name of ['WHERE', 'GROUP BY', 'HAVING', 'ORDER BY']) if (resolved.get(name)) sql += `\n${name} ${resolved.get(name)}`;
-    if (limit) sql += `\nLIMIT ${limit}`;
-    else if (offset) sql += '\nLIMIT 9223372036854775807';
+    if (limit || (context.dialect === 'postgres' && limit === 0)) sql += `\nLIMIT ${limit}`;
+    else if (offset && context.dialect === 'sqlite') sql += '\nLIMIT 9223372036854775807';
     if (offset) sql += `\nOFFSET ${offset}`;
     return {sql, projected, columns};
 }
 
-export function compileSelect(tables, table, request, methods = null) {
-    const context = new Context(tables, table, request.sqlparams, request.environment ?? {}, null, 't', null, methods);
+export function compileSelect(tables, table, request, methods = null, dialect = 'sqlite') {
+    const context = new Context(tables, table, request.sqlparams, request.environment ?? {}, null, 't', null, methods, dialect);
     const plan = selectPlan(context, request);
-    return prepareParameters(context.restore(plan.sql), context.params, request.environment);
+    const prepare = dialect === 'postgres' ? preparePostgresParameters : prepareParameters;
+    return prepare(context.restore(plan.sql), context.params, request.environment);
 }
 
 const DerivedContext = derivedContext(Context);

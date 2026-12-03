@@ -5,6 +5,7 @@ ported. A declaration outside this list raises an explicit error: nothing is ign
 
 | Area | Available | Not available |
 |---|---|---|
+| PostgreSQL in Node.js | Read-only model queries, joined projections, bound filters, pagination, read-only transactions; named cached selections on a dedicated cache connection | Model writes, migration, aggregated subquery modes, a query on a query and set operations |
 | Model | Python grammar, contributions, composition, options and expansions, hierarchy, relations, aliases, column groups, virtualRelation declarations, source saved in TYTX | Python package folders (`package({path})`), Python callables |
 | SQLite schema | New tables with PK, UNIQUE and FK, new nullable columns, non-unique indexes | Rebuilds, alter or drop, later CHECK, generated columns in the JS migrator |
 | Writes | INSERT, UPDATE, DELETE by key (also composite), SQL defaults, `sql_value`, RETURNING, transactions | Bulk writes and writes on a selection |

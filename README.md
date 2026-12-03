@@ -15,6 +15,7 @@
 **Asqueel JS runs an [Asqueel](https://asqueel.readthedocs.io/en/latest/) data model on
 SQLite from JavaScript:** in the browser on SQLite WebAssembly persisted in IndexedDB,
 on Node.js and on Bun. It targets local applications that keep working without a network.
+Node.js also supports read-only [PostgreSQL queries](docs/guide/postgres.md) over existing tables.
 
 The model grammar, the query language and the behaviors are those of the Python
 package; a model saved by Python in TYTX loads in JavaScript and the other way round.

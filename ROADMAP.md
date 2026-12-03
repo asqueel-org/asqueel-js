@@ -4,6 +4,11 @@ The first goal is a small local application that really works without a network.
 Coverage of the Asqueel features that apply to SQLite grows in verifiable steps.
 This roadmap never declares a feature supported only because the grammar contains it.
 
+## PostgreSQL in Node.js
+
+- [x] Read existing schemas with the shared model, native bound filters, joined captions and read-only transactions.
+- PostgreSQL writes, migrations and aggregated subquery modes remain outside this reader.
+
 ## 0. Independent base
 
 - [x] Import the PoC keeping the grammar and independent Python oracles.

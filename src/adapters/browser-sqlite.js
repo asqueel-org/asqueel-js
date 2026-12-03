@@ -37,6 +37,7 @@ export async function openBrowserSQLite(idbName = 'asqueel-js-playground-v1', {w
     }
     let closed = false;
     const adapter = {
+        dialect: 'sqlite',
         async query(sql, params = []) {
             if (closed) throw new Error('Database chiuso');
             const rows = [];
