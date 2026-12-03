@@ -1,6 +1,6 @@
 {
   "name": "@asqueel/asqueel-js",
-  "version": "0.3.0",
+  "version": "0.10.0",
   "type": "module",
   "description": "Run Asqueel data models on SQLite in the browser, Node.js and Bun, offline, with Python parity",
   "exports": {
