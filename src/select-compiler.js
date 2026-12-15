@@ -7,7 +7,7 @@ import {prepareParameters, preparePostgresParameters} from './sql-parameters.js'
 import {QueryBindings} from './query-bindings.js';
 import {aggregateColumns, callArguments} from './query-aggregates.js';
 import {UnsupportedFeatureError} from './query-errors.js';
-import {compileComposition, derivedContext} from './query-composition.js';
+import {compileComposition, derivedContext, projectionFields, withFields} from './query-composition.js';
 
 /** The read options that one SELECT scope accepts. */
 export const READ_OPTIONS = ['columns', 'where', 'sqlparams', 'order_by', 'limit', 'offset', 'distinct', 'group_by',
@@ -378,8 +378,9 @@ export class Context {
                 // A lowercase alias is the same name quoted or not.
                 alias = q(written);
             }
-            entries.set(q(explicit ? written : name), `${this.expression(value, this.table, this.baseAlias, references)} AS ${alias}`);
-            fields.set(q(explicit ? alias : name), this.projectedField(value, explicit, alias, name));
+            const key = q(explicit ? written : name);
+            entries.set(key, `${this.expression(value, this.table, this.baseAlias, references)} AS ${alias}`);
+            fields.set(key, this.projectedField(value, explicit, alias, name));
         }
         if (!entries.size) throw new Error('SELECT requires columns');
         this.expandedCount = expanded.length;
@@ -458,7 +459,8 @@ export function compileSelect(tables, table, request, methods = null, dialect = 
     const context = new Context(tables, table, request.sqlparams, request.environment ?? {}, null, 't', null, methods, dialect);
     const plan = selectPlan(context, request);
     const prepare = dialect === 'postgres' ? preparePostgresParameters : prepareParameters;
-    return prepare(context.restore(plan.sql), context.params, request.environment);
+    const compiled = prepare(context.restore(plan.sql), context.params, request.environment);
+    return request.operation === 'count' ? compiled : withFields(compiled, projectionFields(context));
 }
 
 const DerivedContext = derivedContext(Context);

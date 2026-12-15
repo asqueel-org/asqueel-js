@@ -41,9 +41,23 @@ const adapter = openNodeSQLite(':memory:');
 await migrateSQLite(adapter, model.toMigration());
 const notes = model.queries(adapter, {environment: {user: 'ada'}}).table('app.note');
 await notes.insert({body: 'A local note'});
-console.log(await notes.query({columns: '$body,$__ins_user'}).fetch());
+const query = notes.query({columns: '$body,$__ins_user'});
+console.log(query.columns);
+console.log(await query.fetch());
 await adapter.close();
 ```
+
+For a native `table.query(...)`, `query.columns` describes the result in
+projection order without executing SQL, even when no rows match. Each entry
+has five keys. `name` is the actual row key, `dtype` the model type, `source`
+the fully qualified model column, and `name_long` and `name_short` the declared
+labels. Unavailable attributes are `null`. For a computed SQL expression
+such as `$price * 2 AS doubled`, only `name` is guaranteed.
+
+The compiler names `@state.name` as `_state_name`. With `@state.name AS StateName`,
+the key is `StateName` instead. Use distinct aliases for unambiguous row access.
+`await query.fetch()` returns a list of row objects, or `[]`.
+A null value keeps its key.
 
 ## What it does
 

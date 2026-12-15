@@ -261,6 +261,8 @@ class SqliteQuery {
         this.compiledQuery ??= this.compile();
         return this.compiledQuery;
     }
+    /** Ordered result descriptors, available without executing the SELECT. */
+    get columns() { return this.compiled.resultColumns.map(field => ({...field})); }
     compile(extra = {}, count = false) {
         if (!this.source) return this.db.compile(this.request({...extra, ...(count ? {operation: 'count'} : {})}));
         return this.db.composeSelect(this, {...this.options, ...extra}, count);

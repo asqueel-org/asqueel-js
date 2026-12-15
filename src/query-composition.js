@@ -8,8 +8,6 @@ import {commonRelation, forwardEdge, originKey, tableOf} from './projected-relat
 // The FROM of a derived scope until the inner SQL replaces it.
 const FROM = '\u0000from\u0000';
 
-const columnOf = (table, name) => table.columns.get(name) ?? table.virtual.get(name) ?? table.composites.get(name);
-
 // The column at the end of a model path, as Python Table.column(path) resolves it.
 function columnAt(tables, table, path) {
     const parts = path.replace(/^\$/, '').split('.');
@@ -19,12 +17,13 @@ function columnAt(tables, table, path) {
         const joiner = relation.joiner;
         table = tableOf(tables, joiner.mode === 'O' ? joiner.one_relation : joiner.many_relation);
     }
-    const name = parts.at(-1), column = columnOf(table, name);
-    return column ? {column, source: `${table.key}.${name}`} : null;
+    return table.model.column(parts.at(-1));
 }
 
-function resultColumn(found, name) {
-    return found ? {name, dtype: found.column.a.dtype ?? null, source: found.source} : {name, dtype: null, source: null};
+function resultColumn(column, name) {
+    const attrs = column?.attributes;
+    return {name, dtype: column?.dtype ?? null, source: column?.fullname ?? null,
+        name_long: attrs?.name_long ?? null, name_short: attrs?.name_short ?? null};
 }
 
 /** A scope that selects from the rows of an inner query. */
@@ -101,10 +100,19 @@ export function derivedContext(Base) {
     };
 }
 
-function fieldsOf(context, compiler) {
-    const fields = context.projectedFields.map(field => field.path == null ? {name: field.name, dtype: null, source: null}
+export function projectionFields(context) {
+    return context.projectedFields.map(field => field.path == null ? resultColumn(null, field.name)
         : context.modelSource ? resultColumn(columnAt(context.tables, context.table, field.path), field.name)
             : context.resultColumn(field.path, field.name));
+}
+
+// Keep the serialized compiler contract (SQL and bindings) unchanged.
+export function withFields(compiled, fields) {
+    return Object.defineProperty(compiled, 'resultColumns', {value: fields});
+}
+
+function fieldsOf(context, compiler) {
+    const fields = projectionFields(context);
     const names = fields.map(field => field.name), limit = compiler.maxNameLength;
     if (context.expandedCount !== names.length || names.length !== new Set(names).size)
         throw new Error('Composed query requires unique column names');
@@ -167,7 +175,7 @@ function setFields(left, right) {
         if (leftType && rightType && leftType !== rightType)
             throw new Error(`Incompatible types for set column ${a.name}: ${a.dtype} and ${b.dtype}`);
         if (a.source && a.source === b.source && a.dtype === b.dtype) return a;
-        return {name: a.name, dtype: a.dtype === b.dtype ? a.dtype : null, source: null};
+        return {...resultColumn(null, a.name), dtype: a.dtype === b.dtype ? a.dtype : null};
     });
 }
 
@@ -224,8 +232,9 @@ class Scopes {
 /** The compiler supplies the SQL that differs: set operands, output names and contexts. */
 export function compileComposition(compiler, query, options, {count = false} = {}) {
     const scopes = new Scopes(compiler);
-    let {sql} = scopes.render(query, options);
+    let {sql, fields} = scopes.render(query, options);
     if (count) sql = `SELECT COUNT(*) AS gnr_row_count FROM (${sql}) AS counted`;
-    return prepareParameters(sql, scopes.params, compiler.environment);
+    const compiled = prepareParameters(sql, scopes.params, compiler.environment);
+    return count ? compiled : withFields(compiled, fields);
 }
 
