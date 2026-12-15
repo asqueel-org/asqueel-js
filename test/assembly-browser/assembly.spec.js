@@ -14,7 +14,7 @@ async function fillNote(page,text,field='discussion'){
 }
 async function chooseItem(page,id,step){
     await page.getByRole('tab',{name:/Ordine del giorno/}).click();
-    await page.locator('#agenda-'+id).click();
+    await page.locator('#agenda-'+id).getByRole('button').click();
     await expect(page.locator('#work-stack')).toBeVisible();
     await page.locator('#step-'+step).click();
 }
@@ -45,7 +45,7 @@ async function execute(page,a){
     if(a.kind==='delegate'){await page.locator('#delegate-'+a.person).selectOption(a.delegate??'');await page.locator('#apply-'+a.person).click();}
     if(a.kind==='agenda_save'){
         await page.getByRole('tab',{name:/Ordine del giorno/}).click();
-        if(!await page.evaluate(()=>window.gramlot.data.getItem('agendaUnlocked')))await page.locator('#agenda-lock').click();
+        if(!await page.evaluate(()=>window.gramlot.data.getItem('agendaUnlocked')))await page.locator('#agenda-lock').getByRole('button').click();
         for(const item of a.items){
             if(!a.base.some(x=>x.id===item.id)){
                 await page.locator('#agenda-new-title').fill(item.title);await page.locator('#agenda-new-title').press('Tab');await page.locator('#agenda-add').click();
@@ -137,7 +137,7 @@ test('assembly: real Gramlot controls, Python parity, offline browser restart an
         await page.getByRole('tab',{name:/Verbale/}).click();
         await expect(page.locator('#minutes-document').frameLocator('iframe').locator('body')).toContainText('nuovi preventivi');
         await chooseItem(page,'a3','discussion');
-        await page.locator('#assembly-participants').click();
+        await page.locator('#assembly-participants').getByRole('button').click();
         await expect(page.locator('#drawer-manage')).toBeVisible();
         await page.screenshot({path:'output/assembly-desktop.png',fullPage:true});
         await page.emulateMedia({colorScheme:'dark'});
@@ -199,9 +199,9 @@ test('compact navigation, draft handoff, drawer and small-screen themes',async()
                 await page.setViewportSize({width,height:900});
                 await page.getByRole('tab',{name:/Costituzione/}).click();
                 expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-                await page.locator('#assembly-participants').click();await expect(page.locator('#drawer-manage')).toBeVisible();
+                await page.locator('#assembly-participants').getByRole('button').click();await expect(page.locator('#drawer-manage')).toBeVisible();
                 await page.screenshot({path:`output/assembly-drawer-${colorScheme}-${width}.png`,fullPage:true});
-                await page.locator('#drawer-manage').click();await expect(page.locator('#drawer-manage')).not.toBeVisible();
+                await page.locator('#drawer-manage').getByRole('button').click();await expect(page.locator('#drawer-manage')).not.toBeVisible();
             }
         }
         await page.setViewportSize({width:1280,height:960});
@@ -221,7 +221,7 @@ test('agenda lock, blur-to-Bag, draft validation, keyboard reorder and explicit 
         const title=page.locator('#agenda-title-a1'),save=page.locator('#agenda-save').getByRole('button');
         await expect(title).toHaveAttribute('readonly','');await expect(save).toBeDisabled();
         await expect(page.locator('#agenda-drag-a1')).toHaveAttribute('draggable','false');
-        await page.locator('#agenda-lock').click();await expect(title).not.toHaveAttribute('readonly','');
+        await page.locator('#agenda-lock').getByRole('button').click();await expect(title).not.toHaveAttribute('readonly','');
         await title.fill('Bilancio aggiornato');
         expect(await page.evaluate(()=>window.gramlot.data.getItem('agendaDraft.a1'))).toBe('Bilancio preventivo');
         await title.press('Tab');
@@ -229,8 +229,8 @@ test('agenda lock, blur-to-Bag, draft validation, keyboard reorder and explicit 
         expect((await snapshot(page)).view.agenda[0].title).toBe('Bilancio preventivo');await expect(save).toBeEnabled();
         await title.fill('Bilancio preventivo');await title.press('Tab');await expect(save).toBeDisabled();
         await title.fill('Bilancio aggiornato');await title.press('Tab');
-        await page.locator('#agenda-lock').click();await expect(title).toHaveAttribute('readonly','');await expect(save).toBeEnabled();
-        await page.locator('#agenda-lock').click();
+        await page.locator('#agenda-lock').getByRole('button').click();await expect(title).toHaveAttribute('readonly','');await expect(save).toBeEnabled();
+        await page.locator('#agenda-lock').getByRole('button').click();
         await page.locator('#agenda-drag-a5').dragTo(page.locator('#agenda-row-a1'));
         expect(await page.evaluate(()=>window.gramlot.data.getItem('agendaOrder'))).toEqual(['a5','a1','a2','a3','a4']);
         await page.locator('#agenda-drag-a2').getByRole('button').press('Enter');await page.locator('#agenda-drag-a3').getByRole('button').press('Enter');
@@ -251,7 +251,7 @@ test('agenda lock, blur-to-Bag, draft validation, keyboard reorder and explicit 
         await page.reload();await page.waitForFunction(()=>window.gramlot?.data.getItem('ready'));
         expect((await snapshot(page)).view.agenda).toEqual(committed);
         await page.getByRole('tab',{name:/Ordine del giorno/}).click();
-        await page.locator('#agenda-lock').click();await title.fill('Bozza locale');await title.press('Tab');
+        await page.locator('#agenda-lock').getByRole('button').click();await title.fill('Bozza locale');await title.press('Tab');
         // Another writer wins first; the stale draft cannot silently overwrite it.
         await page.evaluate(()=>window.gramlot.logic.act({kind:'agenda_edit',agenda:'a1',title:'Aggiornamento da altra finestra'}));
         await expect(title).toHaveValue('Bozza locale');await save.click();
@@ -469,7 +469,7 @@ test('discussion timeline: participant picker, separate administrator, timestamp
     try{
         const page=context.pages()[0];await page.goto(pathToFileURL(file).href);await page.waitForFunction(()=>window.gramlot?.data.getItem('ready'));
         await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
-        expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--gramlot-background').trim())).toBe('#242527');
+        expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--gramlot-background').trim())).toBe('#0e1513');
         await chooseItem(page,'a1','discussion');
         await expect(page.locator('#discussion-toolbar')).toBeVisible();await expect(page.locator('#discussion')).toHaveCount(0);
         await expect(page.locator('#intervention-composer')).toBeHidden();

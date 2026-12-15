@@ -23,14 +23,19 @@ test('PostgreSQL projects native selectors and binds each named value once', () 
         where: '$name ILIKE :term AND (@schema_id.name IN :names OR $name=:term) AND :show IS TRUE',
         sqlparams: {unused: 'ignored', names: ['pg_catalog', 'public'], term: 'Pg_%', show: true},
         order_by: '$name', offset: 1,
-    }).compiled;
-    assert.deepEqual(query.params, ['Pg_%', ['pg_catalog', 'public'], true]);
-    assert.match(query.sql, /LEFT JOIN "pg_catalog"\."pg_namespace"/);
-    assert.match(query.sql, /ILIKE \$1/);
-    assert.match(query.sql, /= ANY\(\$2\)/);
-    assert.match(query.sql, /=\$1\).*\$3 IS TRUE/);
-    assert.doesNotMatch(query.sql, /LIMIT/);
-    assert.match(query.sql, /OFFSET 1$/);
+    });
+    assert.deepEqual(query.columns, [
+        {name: 'name', dtype: 'T', source: 'catalog.relation.name', name_long: null, name_short: null},
+        {name: 'schema', dtype: 'T', source: 'catalog.schema.name', name_long: null, name_short: null},
+    ]);
+    const compiled = query.compiled;
+    assert.deepEqual(compiled.params, ['Pg_%', ['pg_catalog', 'public'], true]);
+    assert.match(compiled.sql, /LEFT JOIN "pg_catalog"\."pg_namespace"/);
+    assert.match(compiled.sql, /ILIKE \$1/);
+    assert.match(compiled.sql, /= ANY\(\$2\)/);
+    assert.match(compiled.sql, /=\$1\).*\$3 IS TRUE/);
+    assert.doesNotMatch(compiled.sql, /LIMIT/);
+    assert.match(compiled.sql, /OFFSET 1$/);
     assert.throws(() => model.queries({dialect: 'sqlite'}), /cannot execute/);
     assert.throws(() => db.compile({table: 'catalog.relation', operation: 'delete', pkey: 1}), /read-only/);
     const relations = db.table('catalog.relation').query({columns: '$name'});

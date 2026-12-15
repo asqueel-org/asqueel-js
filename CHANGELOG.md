@@ -6,6 +6,22 @@ All notable changes to asqueel-js are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.10.1] — 2026-12-15
+
+### Added
+
+- Read ordered result metadata from `query.columns` before fetching rows,
+  including for empty results. Column descriptors preserve compiled names,
+  explicit aliases, types, sources and display labels (asqueel-org/asqueel#113).
+
+### Changed
+
+- Use Gramlot 0.6 standard collections, the native CodeMirror editor and
+  companion logic modules in the playground and offline examples.
+- Build the demo with current Gramlot and Serverless packages so the SVG
+  renderer uses the public Builders API. Update CodeMirror View, Playwright,
+  esbuild and the hashes dependency.
+
 ## [0.10.0] — 2026-12-03
 
 The version number now takes the minor version of Python Asqueel. Versions 0.4

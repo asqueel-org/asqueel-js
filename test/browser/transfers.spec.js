@@ -29,7 +29,7 @@ test('Gramlot loads a Python snapshot and downloads its TYTX return', async ({pa
     await page.waitForFunction(() => window.gramlot?.data.getItem('ready') === true);
     await expect(page.locator('#transfer-load')).toBeEnabled();
     await page.locator('#transfer-file').setInputFiles({name:'snapshot.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(oracle[1].bundle))});
-    await page.locator('#transfer-load').click();
+    await page.locator('#transfer-load').getByRole('button').click();
     await expect(page.locator('#transfer-status')).toContainText('Snapshot loaded into IndexedDB');
     const pending=page.waitForEvent('download');await page.locator('#transfer-export').click();
     const download=await pending;
@@ -57,7 +57,7 @@ test('Gramlot uploads Bag/blob snapshots and exports lossless TYTX values', asyn
     const example=await examplePending;
     expect(JSON.parse(await readFile(await example.path(),'utf8'))).toEqual(entry.bundle);
     await page.locator('#transfer-file').setInputFiles({name:'bag-blob.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(entry.bundle))});
-    await page.locator('#transfer-load').click();
+    await page.locator('#transfer-load').getByRole('button').click();
     await expect(page.locator('#transfer-status')).toContainText('files.asset: 4 records');
     await expect(page.locator('#offline-status')).toContainText('App ready');
     await context.setOffline(true);
@@ -85,7 +85,7 @@ test('real offline cycle: load, CRUD, close/reopen app, export back to Python', 
     await page.waitForFunction(() => window.gramlot?.data.getItem('ready') === true);
     await expect(page.locator('#offline-status')).toContainText('App ready');
     await page.locator('#transfer-file').setInputFiles({name:'snapshot.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(entry.bundle))});
-    await page.locator('#transfer-load').click();
+    await page.locator('#transfer-load').getByRole('button').click();
     await expect(page.locator('#transfer-status')).toContainText('Snapshot loaded');
     const snapshot = target => target.evaluate(() => JSON.parse(window.gramlot.data.getItem('transferSample')));
     const compare = (actual, expected) => {
@@ -96,7 +96,7 @@ test('real offline cycle: load, CRUD, close/reopen app, export back to Python', 
     await expect(page.locator('#connection-status')).toContainText('Offline');
     const execute = async request => {
         await page.evaluate(request => window.gramlot.data.setItem('transferRequest',JSON.stringify(request)), request);
-        await page.locator('#transfer-edit').click();
+        await page.locator('#transfer-edit').getByRole('button').click();
         await expect(page.locator('#transfer-status')).toContainText(request.operation.toUpperCase()+' completed');
     };
     await execute({operation:'update',table:'work.document',values:{id:'d1',title:'Changed offline'}});
@@ -138,7 +138,7 @@ test('failed replacement preserves the previous offline workspace', async ({page
     const entry=oracle.find(e=>e.name==='tables');
     const load=async bundle => {
         await page.locator('#transfer-file').setInputFiles({name:'snapshot.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(bundle))});
-        await page.locator('#transfer-load').click();
+        await page.locator('#transfer-load').getByRole('button').click();
         await page.waitForFunction(() => !window.gramlot.data.getItem('busy'));
     };
     await load(entry.bundle);

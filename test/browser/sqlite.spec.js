@@ -130,10 +130,10 @@ test('Gramlot query actions persist real data across pages and reload', async ({
     await ready(page, 'queries');
     await page.getByRole('button', {name: 'Apply migration'}).click();
     await expect(page.locator('#db-status')).toContainText('commit completed');
-    await page.locator('#query-run').click();
+    await page.locator('#query-run').getByRole('button').click();
     await expect(page.locator('#query-status')).toContainText('INSERT completed and saved');
     await page.locator('#query-example').selectOption('people');
-    await page.locator('#query-run').click();
+    await page.locator('#query-run').getByRole('button').click();
     await expect(page.locator('#query-status')).toContainText('1 rows read');
     const records = JSON.parse(await page.locator('#query-rows').textContent());
     expect(records).toHaveLength(1);
@@ -145,7 +145,7 @@ test('Gramlot query actions persist real data across pages and reload', async ({
     await page.reload();
     await ready(page, 'queries');
     await page.locator('#query-example').selectOption('people');
-    await page.locator('#query-run').click();
+    await page.locator('#query-run').getByRole('button').click();
     await expect(page.locator('#query-status')).toContainText('1 rows read');
     expect(JSON.parse(await page.locator('#query-rows').textContent())).toEqual(records);
     await page.locator('#query-test').click();
@@ -264,10 +264,10 @@ test('Gramlot PERIOD query preview and ordinary worker execution use the same da
     const owner = periodOracle.cases.find(c => c.request.table === 'period.owner' && c.request.values?.id === event.request.values.owner_id);
     for (const c of [owner, event, query]) {
         await page.locator('#query-input').getByRole('textbox').fill(JSON.stringify(c.request, null, 2));
-        await page.locator('#query-compile').click();
+        await page.locator('#query-compile').getByRole('button').click();
         expect(await page.locator('#query-sql').textContent()).toBe(c.compiled.sql);
         expect(JSON.parse(await page.locator('#query-params').textContent())).toEqual(c.compiled.params);
-        await page.locator('#query-run').click();
+        await page.locator('#query-run').getByRole('button').click();
         await expect.poll(async () => page.locator('#query-rows').textContent()).toBe(JSON.stringify(c.rows, null, 2));
     }
     await page.screenshot({path: 'output/gramlot-period-query.png'});
@@ -290,7 +290,7 @@ for (const [format, content] of [
     await expect(page.locator('#import-status')).toContainText('1 records imported and saved');
     await page.reload(); await ready(page, 'queries');
     await page.locator('#query-example').selectOption('people');
-    await page.locator('#query-run').click();
+    await page.locator('#query-run').getByRole('button').click();
     await expect(page.locator('#query-status')).toContainText('1 rows read');
     const rows = JSON.parse(await page.locator('#query-rows').textContent());
     expect(rows[0].id).toBe(81); expect(rows[0].name).toBe('Tea, green');

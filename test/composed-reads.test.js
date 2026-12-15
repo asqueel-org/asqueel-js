@@ -132,9 +132,12 @@ composedTest('each branch keeps its order, limit and parameters', async (db, row
 
 composedTest('written names keep their case on every backend', async db => {
     const named = db.table('app.invoice').query({columns: '$who AS Contact', where: '$id=:i', sqlparams: {i: 10}});
+    const expected = [{name: 'Contact', dtype: 'I', source: 'app.invoice.who', name_long: null, name_short: null}];
+    assert.deepEqual(named.columns, expected);
     assert.deepEqual((await named.fetch()).map(row => row.Contact), [1]);
     assert.deepEqual(values(await named.query('$Contact').fetch()), [[1]]);
     const quoted = db.table('app.invoice').query({columns: '$who AS "Contact"', where: '$id=10'});
+    assert.deepEqual(quoted.columns, expected);
     assert.deepEqual(values(await quoted.query('$Contact').fetch()), [[1]]);
 });
 
