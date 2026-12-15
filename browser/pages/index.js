@@ -7,6 +7,7 @@ export class PlaygroundIndex extends IndexPage {
     static devices = ['desktop', 'tablet', 'phone'];
     static initialSection = 'models';
     static compact = false;
+    static sidebarTools = [];
     static get navigation() {
         const navigation = new Bag();
         for (const [key, title] of [['models', 'Models'], ['sqlite', 'SQLite migrations'], ['queries', 'Queries'], ['transfer', 'Offline transfer']])

@@ -1,7 +1,7 @@
 /* App layout only. Base + Compact supply the same visual tokens as the Gramlot gallery. */
 body{margin:0;padding:0;background:var(--gramlot-background);color:var(--gramlot-ink)}
 [hidden]{display:none!important}
-body[data-view=index]{overflow:hidden}#index{height:100dvh!important}#index iframe{display:block}#boot-status{padding:20px}
+body[data-view=index]{overflow:hidden;--gramlot-tab-inset:0px}#index{height:100dvh!important}#index iframe{display:block}#boot-status{padding:20px}
 .gallery-toolbar{display:flex;align-items:center;gap:.6rem;padding:.35rem .6rem;background:var(--gramlot-surface-subtle);border-block-start:3px solid var(--gramlot-brand-yellow);border-block-end:1px solid var(--gramlot-border)}
 .gallery-toolbar h1{flex:1;min-width:0;margin:0;font-size:1rem;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .index-footer{font-size:.85rem;color:var(--gramlot-text-secondary);background:var(--gramlot-surface-subtle);border-top:1px solid var(--gramlot-border)}

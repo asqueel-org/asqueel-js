@@ -1,3 +1,4 @@
+import collectionModules from './dist/modules.json' with {type:'json'};
 import {mount} from '@gramlot/gramlot-serverless/standalone';
 // Exposed to the Gramlot page and to the real offline acceptance test.
 window.offlineReady = (async () => {
@@ -28,10 +29,8 @@ worker.searchParams.set('compact', matchMedia('(max-width: 700px)').matches ? '1
 try {
     await mount({workerUrl: worker.href, modules: {
         playground: new URL('./logic.js', import.meta.url).href,
-        editors: new URL('./editors.js', import.meta.url).href,
+        ...collectionModules,
         index: new URL('./index-logic.js', import.meta.url).href,
-        layout: new URL('./layout.js', import.meta.url).href,
-        tree: new URL('./tree.js', import.meta.url).href,
     }});
     document.querySelector('#boot-status').remove();
 } catch (error) {

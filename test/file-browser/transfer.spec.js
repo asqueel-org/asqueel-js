@@ -18,7 +18,7 @@ async function execute(page, request) {
     // Edit the real bound control, not a test-only command channel.
     await page.locator('#transfer-request').fill(JSON.stringify(request));
     await page.locator('#transfer-request').press('Tab');
-    await page.locator('#transfer-edit').click();
+    await page.locator('#transfer-edit').getByRole('button').click();
     await expect(page.locator('#transfer-status')).toContainText(request.operation.toUpperCase()+' completed');
 }
 async function download(page) {

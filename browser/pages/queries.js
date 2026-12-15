@@ -28,7 +28,7 @@ export class QueryPage extends PlaygroundPage {
         body.html_label('Request', {for: 'query-example'});
         const select = body.select({id: 'query-example', value: '^queryExample', disabled: '^busy', connect_onchange: 'playground.selectQuery'});
         for (const [value, label] of Object.entries(queryLabels)) select.option(label, {value});
-        body.codeEditor({id: 'query-input', value: '^queryInput', language: 'json', label: 'JSON query request', disabled: '^busy', connect_onchange: 'playground.editQuery'});
+        body.codeMirror({id: 'query-input', value: '^queryInput', language: 'json', 'aria-label': 'JSON query request', disabled: '^busy', connect_oninput: 'playground.editQuery'});
         const buttons = body.div({class: 'db-actions'});
         action(buttons, 'Compile query', 'compileQuery', {id: 'query-compile'});
         action(buttons, 'Run query', 'executeQuery', {id: 'query-run'});

@@ -7,7 +7,7 @@ export class ModelPage extends PlaygroundPage {
         const editor = grid.section();
         editor.h2('JavaScript model');
         editor.p('The root variable is already available. The code runs locally.', {class: 'hint'});
-        editor.codeEditor({id: 'model', value: '^source', language: 'javascript', label: 'JavaScript model', disabled: '^busy', connect_onchange: 'playground.editModel'});
+        editor.codeMirror({id: 'model', value: '^source', language: 'javascript', 'aria-label': 'JavaScript model', disabled: '^busy', connect_oninput: 'playground.editModel'});
         const output = grid.section();
         const heading = output.h2();
         heading.html_label('Migration', {for: 'output'});

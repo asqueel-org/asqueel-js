@@ -1,8 +1,22 @@
 import {build} from 'esbuild';
 import {copyFile, cp, mkdir, readFile, writeFile, readdir} from 'node:fs/promises';
-await mkdir('browser/dist', {recursive: true});
-const app = await build({metafile:true, entryPoints: ['browser/app.js', 'browser/logic.js', 'browser/index-logic.js', 'browser/editors.js',
-    'browser/layout.js', 'browser/tree.js', 'browser/sqlite-worker.js'], bundle: true, splitting: true,
+import {collectionAssets, GramlotServer} from '@gramlot/gramlot/server';
+await mkdir('browser/dist', {recursive:true});
+const server = new GramlotServer();
+const entries = new Map(collectionAssets().map(({url,file}) => [url,file]));
+const modules = {};
+const libraries = Object.values(server.libraryModules(server.collections));
+for (const {module, name, css = []} of server.collections) {
+    const target = '/dist/collections/' + name + '/';
+    const prefix = module.slice(0, module.lastIndexOf('/') + 1);
+    await cp(new URL('.', entries.get(module)), 'browser' + target, {recursive:true});
+    for (const url of [module, ...css, ...libraries.filter(url => url.startsWith(prefix))]) {
+        modules[url] = target + url.slice(prefix.length);
+    }
+}
+await writeFile('browser/dist/modules.json', JSON.stringify(modules));
+const app = await build({metafile:true, entryPoints: ['browser/app.js', 'browser/logic.js', 'browser/index-logic.js',
+    'browser/sqlite-worker.js'], bundle: true, splitting: true,
     format: 'esm', outdir: 'browser/dist', platform: 'browser', logLevel: 'info'});
 // Gramlot's standalone host starts a classic Worker; its Page declarations run there.
 const page = await build({metafile:true, entryPoints: ['browser/page-worker.js'], bundle: true,
@@ -18,7 +32,7 @@ async function files(dir) {
 }
 const assets = [...new Set(['browser/index.html', 'browser/style.css',
     ...Object.keys(app.metafile.outputs), ...Object.keys(page.metafile.outputs),
-    'browser/dist/wa-sqlite-async.wasm', ...await files('browser/themes')])].sort();
+    'browser/dist/wa-sqlite-async.wasm', ...await files('browser/themes'), ...await files('browser/dist/collections')])].sort();
 const {createHash} = await import('node:crypto');
 const hash = createHash('sha256');
 const template = await readFile('browser/service-worker.template.js', 'utf8');

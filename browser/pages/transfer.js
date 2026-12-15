@@ -22,7 +22,7 @@ export class TransferPage extends PlaygroundPage {
         action(load,'Reread the local workspace','resumeTransfer',{id:'transfer-resume'});
         body.h3('Change the records also without network');
         body.p('After “App ready” you can disconnect. Run select, insert, update or delete requests through the loaded model, then close and reopen this address: model and data are recovered from IndexedDB.');
-        body.codeEditor({id:'transfer-request',value:'^transferRequest',language:'json',label:'Request on the local workspace',disabled:'^busy'});
+        body.codeMirror({id:'transfer-request',value:'^transferRequest',language:'json','aria-label':'Request on the local workspace',disabled:'^busy'});
         action(body,'Run on the local database','editTransfer',{id:'transfer-edit'});
         body.p('Loading creates a separate IndexedDB database. The check uses complete sources, sources per package and per table: it changes a document, adds a row and compares the result with Python. The exported file holds the snapshot, not synchronization instructions.',{class:'db-note'});
         body.p('^transferStatus',{id:'transfer-status',role:'status'});
