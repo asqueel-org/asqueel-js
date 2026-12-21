@@ -19,5 +19,5 @@ export {
     newTableItem,
 } from './structures.js';
 export {StructureValidator} from './validation.js';
-export {ENGINES, CONTRACT, RUST_ENGINE_SERIES, RustDatabase, StaleMigrationPlan, UnsupportedMigration, bunSqliteSession,
+export {ENGINES, CONTRACT, DatabaseError, RUST_ENGINE_SERIES, RustDatabase, StaleMigrationPlan, UnsupportedMigration, bunSqliteSession,
     databaseFor, loadRustEngine, nodeSqliteSession, pgSession} from './engine.js';

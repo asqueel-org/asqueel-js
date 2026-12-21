@@ -101,10 +101,10 @@
     "@duckdb/node-api": "2.0.1-r.1"
   },
   "peerDependencies": {
-    "asqueel-migration-engine": "0.5.x"
+    "@asqueel/asqueel-migration-engine": "0.5.x"
   },
   "peerDependenciesMeta": {
-    "asqueel-migration-engine": {
+    "@asqueel/asqueel-migration-engine": {
       "optional": true
     }
   }
