@@ -1,3 +1,13 @@
+/* Assembly keeps the Mimi dark surfaces and text after Gramlot 0.6.3. */
+:root[data-theme="dark"] {
+    --gramlot-color-bg-container: #0e1513;
+    --gramlot-color-bg-base: #1a211f;
+    --gramlot-color-bg-layout: #090f0e;
+    --gramlot-color-bg-elevated: #252b2a;
+    --gramlot-color-text: #dde4e1;
+    --gramlot-color-text-secondary: #bec9c6;
+    --gramlot-color-border-secondary: #3f4947;
+}
 body{margin:0;background:var(--gramlot-background);color:var(--gramlot-ink);font-family:var(--gramlot-font-ui)}
 .assembly{height:100dvh;display:flex;flex-direction:column;padding:18px 26px 0;max-width:1560px;margin:auto;--gramlot-field-height:30px;--gramlot-field-padding:4px 8px;--gramlot-field-font-size:13px}
 .assembly-header{display:flex;align-items:center;justify-content:space-between;gap:16px}.eyebrow{font-size:10px;letter-spacing:.13em;font-weight:750;color:var(--gramlot-text-secondary)}
