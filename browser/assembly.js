@@ -16,7 +16,7 @@ const button=(parent,text,func,id,args={},attrs={})=>parent.button(text,{id,disa
 const next=(parent,label,step,id)=>button(parent,label,'step',id,{step});
 export class Page extends BasePage {
     static title='Assemblea · Gramlot e Asqueel-JS';
-    static css=['/themes/gramlot-base/theme.css','/themes/gramlot-compact/theme.css','/themes/mimi/theme.css'];
+    static css=['/themes/gramlot-base/theme.css','/themes/densities/compact.css','/themes/appearances/outlined.css'];
     main(root) {
         for(const [key,value] of Object.entries({busy:true,ready:false,status:'Avvio del database locale…',noBallot:true,rosterLocked:true,
             phase:'constitution',workStep:'topic',selectedAgenda:'a1',drawerMode:'close',drawerWidth:'310px',centerHidden:false,editorLocked:false,canOpen:false,notesDirty:false,pendingNotes:'',interventionSpeaker:'',interventionText:'',interventionComposerHidden:true,interventionAdministrator:false,interventionRegisterLocked:true,interventionCopyLocked:true,minutesText:'',discussionText:'',

@@ -4,7 +4,7 @@ import {transferPanel} from './transfer-panel.js';
 
 export class Page extends BasePage {
     static title = 'Asqueel · standalone HTML';
-    static css = ['/themes/gramlot-compact/theme.css'];
+    static css = ['/themes/densities/compact.css'];
     main(root) {
         for (const [path,value] of Object.entries({busy:true, ready:false, transferStatus:'Starting the embedded SQLite…',
             transferSample:'', transferFileName:'No file selected',
