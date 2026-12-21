@@ -12,11 +12,16 @@ async function fillNote(page,text,field='discussion'){
     await noteInput(page,field).fill(text);
     await page.locator('#'+field+'-lock').getByRole('button').focus();
 }
+async function selectStep(page,step){
+    // The host can receive clicks while its inner button is still disabled.
+    await page.locator('#step-'+step).getByRole('button').click();
+    await expect(page.locator('#step-'+step)).toHaveAttribute('aria-current','step');
+}
 async function chooseItem(page,id,step){
     await page.getByRole('tab',{name:/Ordine del giorno/}).click();
     await page.locator('#agenda-'+id).getByRole('button').click();
     await expect(page.locator('#work-stack')).toBeVisible();
-    await page.locator('#step-'+step).click();
+    await selectStep(page,step);
 }
 async function comparePresenceLeds(page,view){
     const expected=view.people.map(p=>p.present?'led-present':p.delegate_id?'led-delegated':'led-absent');
@@ -396,17 +401,17 @@ test('attributed interventions: selective import, discard, duplicate prevention 
         expect((await snapshot(page)).view.interventions.every(x=>!x.included)).toBe(true);
         page.once('dialog',d=>d.accept());await page.locator('#minutes-discard').getByRole('button').click();
         await expect(noteInput(page)).toHaveValue('Introduzione già salvata.');
-        await page.locator('#step-discussion').click();await expect(page.locator('#intervention-copy-i1').getByRole('button')).toBeEnabled();
+        await selectStep(page,'discussion');await expect(page.locator('#intervention-copy-i1').getByRole('button')).toBeEnabled();
         await page.locator('#intervention-copy-i1').click();
         await page.locator('#minutes-save').getByRole('button').click();await page.waitForFunction(()=>!window.gramlot.data.getItem('busy'));
-        await page.locator('#step-discussion').click();
+        await selectStep(page,'discussion');
         await expect(page.locator('#intervention-status-i1')).toHaveText('Riportato nel verbale');
         await expect(page.locator('#intervention-copy-i1').getByRole('button')).toBeDisabled();
         await page.locator('#interventions-copy').click();
         expect((await noteInput(page).inputValue()).split('Intervento 1 — Anna Rossi')).toHaveLength(2);
         await expect(noteInput(page)).toHaveValue(new RegExp("Intervento\\ 2\\ —\\ Luca\\ Bianchi"));
         await page.locator('#minutes-save').getByRole('button').click();await page.waitForFunction(()=>!window.gramlot.data.getItem('busy'));
-        await page.locator('#step-discussion').click();await expect(page.locator('#interventions-copy').getByRole('button')).toBeDisabled();
+        await selectStep(page,'discussion');await expect(page.locator('#interventions-copy').getByRole('button')).toBeDisabled();
         await page.screenshot({path:'output/assembly-interventions.png',fullPage:true});
         await page.setViewportSize({width:390,height:844});
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -414,7 +419,7 @@ test('attributed interventions: selective import, discard, duplicate prevention 
         const before=await snapshot(page);await context.close();context=await launch();page=context.pages()[0];await page.goto(url);
         await page.waitForFunction(()=>window.gramlot?.data.getItem('ready'));compare(await snapshot(page),before);
         await chooseItem(page,'a1','discussion');await expect(page.locator('#intervention-status-i2')).toHaveText('Riportato nel verbale');
-        await page.locator('#step-minutes').click();await expect(noteInput(page)).toHaveValue(new RegExp("Introduzione\\ già\\ salvata\\."));
+        await selectStep(page,'minutes');await expect(noteInput(page)).toHaveValue(new RegExp("Introduzione\\ già\\ salvata\\."));
         await expect(noteInput(page)).toHaveValue(new RegExp("Osservazione\\ di\\ Luca\\."));expect(errors).toEqual([]);
     }finally{await context.close();await rm(dir,{recursive:true,force:true});}
 });
