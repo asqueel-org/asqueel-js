@@ -6,25 +6,30 @@ The test suite compares Asqueel JS with a pinned Python reference.
 | Package | Reference |
 |---|---|
 | asqueel | 0.10.0, commit `408f8af` (release tag `v0.10.0`) |
+| Public projection names | 0.10.13, commit `b1f38a0` (release tag `v0.10.13`) |
 | asqueel-migration | 0.4.0 |
 | genro-builders | 0.30.0 |
 | genro-bag | 0.28.0 |
 | genro-tytx | 0.16.4 |
 | genro-toolbox (Python) / `@genrojs/toolbox` (JS) | 0.18.0 / 0.19.0 |
 
-CI checks out the asqueel commit and installs the exact releases of
+CI checks out both Asqueel commits and installs the exact releases of
 `scripts/requirements-parity.txt`. The verifier refuses another commit or version.
+The query oracle uses Python 0.10.13's `path_name` and `projection_columns`
+before the 0.10.0 compiler renders SQL and executes it on SQLite. This keeps
+the binding and aggregate contracts pinned while adopting names such as
+`_at_state_name`. The SQL, parameters and result keys are compared exactly.
 
 ## Running the live comparison
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r scripts/requirements-parity.txt
-ASQUEEL_PYTHON_ROOT=/path/to/asqueel PYTHON=.venv/bin/python npm run verify:python
+ASQUEEL_PYTHON_ROOT=/path/to/asqueel-0.10.0 ASQUEEL_PROJECTION_ROOT=/path/to/asqueel-0.10.13 PYTHON=.venv/bin/python npm run verify:python
 ```
 
-Node.js and Bun are required. Without the variable the scripts look for
-`.reference/asqueel-current`. `npm run export:python` regenerates the grammar, the
+Node.js and Bun are required. The default reference directories are
+`.reference/asqueel-current` and `.reference/projection`. `npm run export:python` regenerates the grammar, the
 contract, the example sources and the fixtures; `npm run export:model` regenerates the
 model corpus only. Fixtures are never edited by hand.
 

@@ -54,7 +54,7 @@ the fully qualified model column, and `name_long` and `name_short` the declared
 labels. Unavailable attributes are `null`. For a computed SQL expression
 such as `$price * 2 AS doubled`, only `name` is guaranteed.
 
-The compiler names `@state.name` as `_state_name`. With `@state.name AS StateName`,
+The compiler names `@state.name` as `_at_state_name`. With `@state.name AS StateName`,
 the key is `StateName` instead. Use distinct aliases for unambiguous row access.
 `await query.fetch()` returns a list of row objects, or `[]`.
 A null value keeps its key.

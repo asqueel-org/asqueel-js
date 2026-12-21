@@ -6,6 +6,12 @@ All notable changes to asqueel-js are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Match Python's generated names for relation projections in SQL, result
+  metadata and fetched rows. For example, `@state.name` now returns
+  `_at_state_name`. Explicit `AS` names remain unchanged.
+
 ## [0.10.1] — 2026-12-15
 
 ### Added
