@@ -330,7 +330,7 @@ export class Context {
         references ??= this.resolveReferences([text], table, alias);
         // Python's legacy discover/substitute also resolves references inside SQL literals.
         const replaceFields = text => text.replace(new RegExp(`\\$(${IDENT})|@(${IDENT}(?:\\.@?${IDENT})+)`, 'g'),
-            (_, field, path) => references.get(field ?? ('@' + path).replace(/\W/g, '_')));
+            (_, field, path) => references.get(field ?? '@' + path));
         return tokens(text).map(token => {
             if (token.kind === 'field') throw new Error('Quoted logical names are not supported, as in Python');
             if (token.kind === 'protected') return replaceFields(token.text);
@@ -349,7 +349,7 @@ export class Context {
             for (const match of text.matchAll(new RegExp(`\\$(${IDENT})`, 'g')))
                 refs.set(match[1], {field: match[1]});
             for (const match of text.matchAll(new RegExp(`@(${IDENT}(?:\\.@?${IDENT})+)`, 'g')))
-                refs.set(('@' + match[1]).replace(/\W/g, '_'), {path: match[1]});
+                refs.set('@' + match[1], {path: match[1]});
         }
         return new Map([...refs].map(([key, ref]) => [key, ref.field ? this.field(table, alias, ref.field) : this.related(ref.path, table, alias)]));
     }
@@ -369,8 +369,11 @@ export class Context {
         const entries = new Map(), fields = new Map();
         for (const raw of expanded) {
             const [value, explicit] = projectionAlias(raw);
-            const discovered = value.replace(new RegExp(`@(${IDENT}(?:\\.@?${IDENT})+)`, 'g'), path => '$' + path.replace(/\W/g, '_'));
-            const name = explicit ?? fieldReference(discovered) ?? discovered.replace(/\W/g, '_');
+            // Match Python path_name without reusing internal reference keys.
+            const name = explicit ?? fieldReference(value) ?? value
+                .replace(new RegExp(`@${IDENT}(?:\\.@?${IDENT})+`, 'g'),
+                    path => path.replaceAll('.@', '@').replaceAll('@', '_at_'))
+                .replace(/\W/g, '_');
             const written = explicit ? raw.slice(value.length).trim().replace(/^AS\s+/i, '') : null;
             let alias = explicit ? written : q(/^\d/.test(name) ? '_' + name : name);
             if (explicit && /^[A-Za-z_][A-Za-z_0-9]*$/.test(written) && written !== written.toLowerCase()) {

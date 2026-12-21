@@ -3,7 +3,7 @@ import {Bag, IndexPage} from '@gramlot/gramlot/page';
 export class PlaygroundIndex extends IndexPage {
     static title = 'Asqueel JS · Playground';
     static css_theme = 'gramlot-base';
-    static css = ['/themes/gramlot-compact/theme.css', '/themes/gramlot-index/theme.css', '/style.css'];
+    static css = ['/themes/densities/compact.css', '/themes/gramlot-index/theme.css', '/style.css'];
     static devices = ['desktop', 'tablet', 'phone'];
     static initialSection = 'models';
     static compact = false;

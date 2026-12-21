@@ -22,7 +22,7 @@ const app = await build({metafile:true, entryPoints: ['browser/app.js', 'browser
 const page = await build({metafile:true, entryPoints: ['browser/page-worker.js'], bundle: true,
     format: 'iife', outdir: 'browser/dist', platform: 'browser', logLevel: 'info'});
 await copyFile('node_modules/wa-sqlite/dist/wa-sqlite-async.wasm', 'browser/dist/wa-sqlite-async.wasm');
-for (const theme of ['gramlot-base', 'gramlot-compact', 'gramlot-index'])
+for (const theme of ['gramlot-base', 'densities', 'gramlot-index'])
     await cp(`node_modules/@gramlot/gramlot/themes/${theme}`, `browser/themes/${theme}`, {recursive: true});
 
 // Only current build outputs: old esbuild chunks must not become offline dependencies.

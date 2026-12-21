@@ -995,13 +995,13 @@
         "columns": "$id,@line_key.body,$body"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t1\".\"body\" AS \"_line_key_body\",\n\"t1\".\"body\" AS \"body\"\n FROM \"main\".\"app_note\" AS \"t0\"\n       LEFT JOIN \"main\".\"app_line\" AS \"t1\" ON ((\"t0\".\"doc\")=\"t1\".\"document_id\" AND (\"t0\".\"pos\")=\"t1\".\"pos\")",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t1\".\"body\" AS \"_at_line_key_body\",\n\"t1\".\"body\" AS \"body\"\n FROM \"main\".\"app_note\" AS \"t0\"\n       LEFT JOIN \"main\".\"app_line\" AS \"t1\" ON ((\"t0\".\"doc\")=\"t1\".\"document_id\" AND (\"t0\".\"pos\")=\"t1\".\"pos\")",
         "params": {}
       },
       "rows": [
         {
           "id": 1,
-          "_line_key_body": "updated",
+          "_at_line_key_body": "updated",
           "body": "updated"
         }
       ]

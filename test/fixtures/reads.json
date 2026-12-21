@@ -637,7 +637,7 @@
         "columns": "$adjusted,@currency_id.adjusted,$discounted"
       },
       "compiled": {
-        "sql": "SELECT ( \"t0\".\"unit_price\" * :f1_rate ) AS \"adjusted\",\n( \"t1\".\"conversion_factor\" * :f3_rate ) AS \"_currency_id_adjusted\",\n( ( \"t0\".\"unit_price\" * :f1_rate ) - :f2_rate ) AS \"discounted\"\n FROM \"main\".\"read_item\" AS \"t0\"\n       LEFT JOIN \"main\".\"read_currency\" AS \"t1\" ON ((\"t0\".\"currency_id\")=\"t1\".\"id\")\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT ( \"t0\".\"unit_price\" * :f1_rate ) AS \"adjusted\",\n( \"t1\".\"conversion_factor\" * :f3_rate ) AS \"_at_currency_id_adjusted\",\n( ( \"t0\".\"unit_price\" * :f1_rate ) - :f2_rate ) AS \"discounted\"\n FROM \"main\".\"read_item\" AS \"t0\"\n       LEFT JOIN \"main\".\"read_currency\" AS \"t1\" ON ((\"t0\".\"currency_id\")=\"t1\".\"id\")\nORDER BY \"t0\".\"id\"",
         "params": {
           "f1_rate": 1.2,
           "f2_rate": 3,
@@ -647,17 +647,17 @@
       "rows": [
         {
           "adjusted": 12.0,
-          "_currency_id_adjusted": 2.0,
+          "_at_currency_id_adjusted": 2.0,
           "discounted": 9.0
         },
         {
           "adjusted": 24.0,
-          "_currency_id_adjusted": 3.0,
+          "_at_currency_id_adjusted": 3.0,
           "discounted": 21.0
         },
         {
           "adjusted": null,
-          "_currency_id_adjusted": null,
+          "_at_currency_id_adjusted": null,
           "discounted": null
         }
       ]

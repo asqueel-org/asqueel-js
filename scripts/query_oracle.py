@@ -9,7 +9,8 @@ from types import MethodType
 
 from python_reference import ROOT
 
-from asqueel import AsqueelDb, QueryCompiler, SqlDatabaseConfig
+from asqueel import AsqueelDb, SqlDatabaseConfig
+from projection_reference import ProjectionCompiler as QueryCompiler
 from asqueel.adapters.sqlite import SqlDbAdapter
 from asqueel.write_compiler import WriteCompiler
 from asqueel_migration import SqlMigrator

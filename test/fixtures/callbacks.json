@@ -660,7 +660,7 @@
         "environment": {}
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(  ( SELECT MAX((  ( SELECT SUM(\"t0_t1_t0\".\"amount\" * :s2_factor) AS \"SUM__amount____s2_factor_\"\n FROM \"main\".\"line\" AS \"t0_t1_t0\"\nWHERE (\"t0_t1_t0\".\"owner_id\"=\"t0_t1\".\"id\") )  )) AS \"MAX___owner_id_total_\"\n FROM \"main\".\"line\" AS \"t0_t0\"\n       LEFT JOIN \"main\".\"owner\" AS \"t0_t1\" ON ((\"t0_t0\".\"owner_id\")=\"t0_t1\".\"id\")\nWHERE (\"t0_t0\".\"owner_id\"=\"t0\".\"id\") )  ) AS \"nested\"\n FROM \"main\".\"owner\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(  ( SELECT MAX((  ( SELECT SUM(\"t0_t1_t0\".\"amount\" * :s2_factor) AS \"SUM__amount____s2_factor_\"\n FROM \"main\".\"line\" AS \"t0_t1_t0\"\nWHERE (\"t0_t1_t0\".\"owner_id\"=\"t0_t1\".\"id\") )  )) AS \"MAX__at_owner_id_total_\"\n FROM \"main\".\"line\" AS \"t0_t0\"\n       LEFT JOIN \"main\".\"owner\" AS \"t0_t1\" ON ((\"t0_t0\".\"owner_id\")=\"t0_t1\".\"id\")\nWHERE (\"t0_t0\".\"owner_id\"=\"t0\".\"id\") )  ) AS \"nested\"\n FROM \"main\".\"owner\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
           "s2_factor": 11
         }
@@ -1086,7 +1086,7 @@
         "environment": {}
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t1\".\"amount\" * :f1_factor ) AS \"_owner_id_scaled\",\n( \"t2\".\"amount\" * :f2_factor ) AS \"_other_id_scaled\"\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"owner\" AS \"t1\" ON ((\"t0\".\"owner_id\")=\"t1\".\"id\")\n       LEFT JOIN \"main\".\"owner\" AS \"t2\" ON ((\"t0\".\"other_id\")=\"t2\".\"id\")\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t1\".\"amount\" * :f1_factor ) AS \"_at_owner_id_scaled\",\n( \"t2\".\"amount\" * :f2_factor ) AS \"_at_other_id_scaled\"\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"owner\" AS \"t1\" ON ((\"t0\".\"owner_id\")=\"t1\".\"id\")\n       LEFT JOIN \"main\".\"owner\" AS \"t2\" ON ((\"t0\".\"other_id\")=\"t2\".\"id\")\nORDER BY \"t0\".\"id\"",
         "params": {
           "f1_factor": 2,
           "f2_factor": 2
@@ -1095,18 +1095,18 @@
       "rows": [
         {
           "id": 1,
-          "_owner_id_scaled": 20,
-          "_other_id_scaled": 40
+          "_at_owner_id_scaled": 20,
+          "_at_other_id_scaled": 40
         },
         {
           "id": 2,
-          "_owner_id_scaled": 20,
-          "_other_id_scaled": 40
+          "_at_owner_id_scaled": 20,
+          "_at_other_id_scaled": 40
         },
         {
           "id": 3,
-          "_owner_id_scaled": 40,
-          "_other_id_scaled": 20
+          "_at_owner_id_scaled": 40,
+          "_at_other_id_scaled": 20
         }
       ],
       "events": [
@@ -1127,7 +1127,7 @@
         "environment": {}
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(  ( SELECT SUM(\"t1_t0\".\"amount\" * :s1_factor) AS \"SUM__amount____s1_factor_\"\n FROM \"main\".\"line\" AS \"t1_t0\"\nWHERE (\"t1_t0\".\"owner_id\"=\"t1\".\"id\") )  ) AS \"_owner_id_total\",\n(  ( SELECT SUM(\"t2_t0\".\"amount\" * :s2_factor) AS \"SUM__amount____s2_factor_\"\n FROM \"main\".\"line\" AS \"t2_t0\"\nWHERE (\"t2_t0\".\"owner_id\"=\"t2\".\"id\") )  ) AS \"_other_id_total\"\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"owner\" AS \"t1\" ON ((\"t0\".\"owner_id\")=\"t1\".\"id\")\n       LEFT JOIN \"main\".\"owner\" AS \"t2\" ON ((\"t0\".\"other_id\")=\"t2\".\"id\")\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(  ( SELECT SUM(\"t1_t0\".\"amount\" * :s1_factor) AS \"SUM__amount____s1_factor_\"\n FROM \"main\".\"line\" AS \"t1_t0\"\nWHERE (\"t1_t0\".\"owner_id\"=\"t1\".\"id\") )  ) AS \"_at_owner_id_total\",\n(  ( SELECT SUM(\"t2_t0\".\"amount\" * :s2_factor) AS \"SUM__amount____s2_factor_\"\n FROM \"main\".\"line\" AS \"t2_t0\"\nWHERE (\"t2_t0\".\"owner_id\"=\"t2\".\"id\") )  ) AS \"_at_other_id_total\"\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"owner\" AS \"t1\" ON ((\"t0\".\"owner_id\")=\"t1\".\"id\")\n       LEFT JOIN \"main\".\"owner\" AS \"t2\" ON ((\"t0\".\"other_id\")=\"t2\".\"id\")\nORDER BY \"t0\".\"id\"",
         "params": {
           "s1_factor": 11,
           "s2_factor": 11
@@ -1136,18 +1136,18 @@
       "rows": [
         {
           "id": 1,
-          "_owner_id_total": 143,
-          "_other_id_total": 132
+          "_at_owner_id_total": 143,
+          "_at_other_id_total": 132
         },
         {
           "id": 2,
-          "_owner_id_total": 143,
-          "_other_id_total": 132
+          "_at_owner_id_total": 143,
+          "_at_other_id_total": 132
         },
         {
           "id": 3,
-          "_owner_id_total": 132,
-          "_other_id_total": 143
+          "_at_owner_id_total": 132,
+          "_at_other_id_total": 143
         }
       ],
       "events": [
@@ -1169,7 +1169,7 @@
         "environment": {}
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(  ( SELECT SUM(\"t1_t0\".\"amount\" * :s2_factor) AS \"SUM__amount____s2_factor_\"\n FROM \"main\".\"line\" AS \"t1_t0\"\nWHERE (\"t1_t0\".\"owner_id\"=\"t1\".\"id\") )  + :f1_factor ) AS \"_owner_id_from_formula\",\n(  ( SELECT SUM(\"t2_t0\".\"amount\" * :s4_factor) AS \"SUM__amount____s4_factor_\"\n FROM \"main\".\"line\" AS \"t2_t0\"\nWHERE (\"t2_t0\".\"owner_id\"=\"t2\".\"id\") )  + :f3_factor ) AS \"_other_id_from_formula\"\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"owner\" AS \"t1\" ON ((\"t0\".\"owner_id\")=\"t1\".\"id\")\n       LEFT JOIN \"main\".\"owner\" AS \"t2\" ON ((\"t0\".\"other_id\")=\"t2\".\"id\")\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(  ( SELECT SUM(\"t1_t0\".\"amount\" * :s2_factor) AS \"SUM__amount____s2_factor_\"\n FROM \"main\".\"line\" AS \"t1_t0\"\nWHERE (\"t1_t0\".\"owner_id\"=\"t1\".\"id\") )  + :f1_factor ) AS \"_at_owner_id_from_formula\",\n(  ( SELECT SUM(\"t2_t0\".\"amount\" * :s4_factor) AS \"SUM__amount____s4_factor_\"\n FROM \"main\".\"line\" AS \"t2_t0\"\nWHERE (\"t2_t0\".\"owner_id\"=\"t2\".\"id\") )  + :f3_factor ) AS \"_at_other_id_from_formula\"\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"owner\" AS \"t1\" ON ((\"t0\".\"owner_id\")=\"t1\".\"id\")\n       LEFT JOIN \"main\".\"owner\" AS \"t2\" ON ((\"t0\".\"other_id\")=\"t2\".\"id\")\nORDER BY \"t0\".\"id\"",
         "params": {
           "f1_factor": 5,
           "s2_factor": 11,
@@ -1180,18 +1180,18 @@
       "rows": [
         {
           "id": 1,
-          "_owner_id_from_formula": 148,
-          "_other_id_from_formula": 137
+          "_at_owner_id_from_formula": 148,
+          "_at_other_id_from_formula": 137
         },
         {
           "id": 2,
-          "_owner_id_from_formula": 148,
-          "_other_id_from_formula": 137
+          "_at_owner_id_from_formula": 148,
+          "_at_other_id_from_formula": 137
         },
         {
           "id": 3,
-          "_owner_id_from_formula": 137,
-          "_other_id_from_formula": 148
+          "_at_owner_id_from_formula": 137,
+          "_at_other_id_from_formula": 148
         }
       ],
       "events": [
@@ -1214,21 +1214,21 @@
         "environment": {}
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( 'owner SQL' ) AS \"_owner_id_label\"\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"owner\" AS \"t1\" ON ((\"t0\".\"owner_id\")=\"t1\".\"id\")\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( 'owner SQL' ) AS \"_at_owner_id_label\"\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"owner\" AS \"t1\" ON ((\"t0\".\"owner_id\")=\"t1\".\"id\")\nORDER BY \"t0\".\"id\"",
         "params": {}
       },
       "rows": [
         {
           "id": 1,
-          "_owner_id_label": "owner SQL"
+          "_at_owner_id_label": "owner SQL"
         },
         {
           "id": 2,
-          "_owner_id_label": "owner SQL"
+          "_at_owner_id_label": "owner SQL"
         },
         {
           "id": 3,
-          "_owner_id_label": "owner SQL"
+          "_at_owner_id_label": "owner SQL"
         }
       ],
       "events": [
@@ -1249,7 +1249,7 @@
         "environment": {}
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t1\".\"amount\" * 2 ) AS \"_owner_id_twice\",\n( \"t2\".\"amount\" + :f1_offset ) AS \"_other_id_dynamic_method\"\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"owner\" AS \"t1\" ON ((\"t0\".\"owner_id\")=\"t1\".\"id\")\n       LEFT JOIN \"main\".\"owner\" AS \"t2\" ON ((\"t0\".\"other_id\")=\"t2\".\"id\")\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t1\".\"amount\" * 2 ) AS \"_at_owner_id_twice\",\n( \"t2\".\"amount\" + :f1_offset ) AS \"_at_other_id_dynamic_method\"\n FROM \"main\".\"line\" AS \"t0\"\n       LEFT JOIN \"main\".\"owner\" AS \"t1\" ON ((\"t0\".\"owner_id\")=\"t1\".\"id\")\n       LEFT JOIN \"main\".\"owner\" AS \"t2\" ON ((\"t0\".\"other_id\")=\"t2\".\"id\")\nORDER BY \"t0\".\"id\"",
         "params": {
           "f1_offset": 4
         }
@@ -1257,18 +1257,18 @@
       "rows": [
         {
           "id": 1,
-          "_owner_id_twice": 20,
-          "_other_id_dynamic_method": 24
+          "_at_owner_id_twice": 20,
+          "_at_other_id_dynamic_method": 24
         },
         {
           "id": 2,
-          "_owner_id_twice": 20,
-          "_other_id_dynamic_method": 24
+          "_at_owner_id_twice": 20,
+          "_at_other_id_dynamic_method": 24
         },
         {
           "id": 3,
-          "_owner_id_twice": 40,
-          "_other_id_dynamic_method": 14
+          "_at_owner_id_twice": 40,
+          "_at_other_id_dynamic_method": 14
         }
       ],
       "events": [

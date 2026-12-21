@@ -714,7 +714,7 @@
         "order_by": "$id"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t1\".\"display_name\" AS \"_person_id_name\"\n FROM \"main\".\"q_memo\" AS \"t0\"\n       LEFT JOIN \"main\".\"query_people\" AS \"t1\" ON ((\"t0\".\"person_id\")=\"t1\".\"id\")\nWHERE (\"t0\".\"id\" IN (:ids0,:ids1) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t1\".\"display_name\" AS \"_at_person_id_name\"\n FROM \"main\".\"q_memo\" AS \"t0\"\n       LEFT JOIN \"main\".\"query_people\" AS \"t1\" ON ((\"t0\".\"person_id\")=\"t1\".\"id\")\nWHERE (\"t0\".\"id\" IN (:ids0,:ids1) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "ids0": 201,
           "ids1": 203
@@ -723,11 +723,11 @@
       "rows": [
         {
           "id": 201,
-          "_person_id_name": "Ada"
+          "_at_person_id_name": "Ada"
         },
         {
           "id": 203,
-          "_person_id_name": "Ada"
+          "_at_person_id_name": "Ada"
         }
       ]
     },

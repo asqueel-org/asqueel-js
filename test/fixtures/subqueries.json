@@ -1157,7 +1157,7 @@
         "columns": "$id,@invoices.aggr(sum(@vat_id.rate) AS rates)"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n ( SELECT SUM(\"t0_t1\".\"rate\") AS \"SUM___vat_id_rate_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\n       LEFT JOIN \"main\".\"sq_vat\" AS \"t0_t1\" ON ((\"t0_t0\".\"vat_id\")=\"t0_t1\".\"id\")\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"rates\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n ( SELECT SUM(\"t0_t1\".\"rate\") AS \"SUM__at_vat_id_rate_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\n       LEFT JOIN \"main\".\"sq_vat\" AS \"t0_t1\" ON ((\"t0_t0\".\"vat_id\")=\"t0_t1\".\"id\")\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"rates\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {}
       },
       "rows": [
