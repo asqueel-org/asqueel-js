@@ -6,6 +6,12 @@ All notable changes to asqueel-js are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Opt in to the shared Rust read compiler on Node and Bun with the separate
+  native compiler peer. Support CTEs on the native path and verify installed
+  packages against Python, Rust and handwritten SQL.
+
 ## [0.10.2] — 2026-12-22
 
 ### Added

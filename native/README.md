@@ -1,0 +1,32 @@
+# Native read compiler candidates
+
+Run the compiler packaging workflow on hosted runners. The compiler source
+is maintained in asqueel-rs. The Python native snapshot identifies the
+same source by SHA-256. Compile once per target, put raw.node and its
+matching shared library under native/npm/prebuilds/<platform>-<arch>/,
+then use node native/pack.mjs with an empty output directory.
+The pack step checks the ABI peer version and the tarball contents.
+Keep both tarballs and SHA256SUMS together. Promote only the exact
+archives installed by the consumer tests after approval.
+
+The optional peer is separate from the migration engine. Local compiler
+developers may point ASQUEEL_RAW_ADDON at an absolute raw.node path.
+The installed-package tests remove this override, test missing-peer
+behavior and run the same application against the packaged library.
+The platforms in this candidate are Linux x64 glibc and macOS arm64.
+The browser uses the regular JavaScript entry.
+
+## Hosted verification
+
+Dispatch **Native compiler candidates** from the JS commit under review.
+Provide the Python and Rust commit IDs containing the reviewed snapshot,
+bindings and parity corpus. The JS version input only changes the staging
+copy. The workflow never publishes a package. Its npm-candidates artifact
+expires after seven days. The native driver archives expire after one day.
+
+Use the real PostgreSQL service on the Linux runner and in-memory SQLite
+on both platforms. A successful parity run compares results against SQL,
+column metadata against Python, and statements and bound arguments
+against the native plan after applying each driver's placeholder syntax.
+PostgreSQL int8 values from pg stay strings in the application. The parity
+harness checks their exact decimal representation before comparing values.

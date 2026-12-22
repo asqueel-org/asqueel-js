@@ -63,11 +63,17 @@ export class ModelQueries {
         this.adapter = adapter;
         this.scope = scope;
         this.runtime = runtime;
+        if (runtime.readCompiler !== undefined) {
+            if (typeof runtime.readCompiler !== 'function' || runtime.methods != null)
+                throw new TypeError('Expected a compiler factory without application methods');
+            this.readCompiler = runtime.readCompiler(this.model.builder.toTytx(), this.dialect);
+            if (typeof this.readCompiler?.compile !== 'function') throw new TypeError('Invalid read compiler');
+        }
         this.compilerEnvironments = new WeakMap();
         this.defaultEnvironment = {};
         if (!scope) {
             record(runtime);
-            for (const key of Object.keys(runtime)) if (!['environment', 'hooks', 'clock', 'uuid', 'methods'].includes(key))
+            for (const key of Object.keys(runtime)) if (!['environment', 'hooks', 'clock', 'uuid', 'methods', 'readCompiler'].includes(key))
                 throw new Error(`Unknown runtime option: ${key}`);
             validateCompilerMethods(this.tables, runtime.methods ?? {});
             for (const key of ['clock', 'uuid']) if (runtime[key] != null && typeof runtime[key] !== 'function')
@@ -130,10 +136,14 @@ export class ModelQueries {
         if (!read && this.dialect === 'postgres') throw new UnsupportedFeatureError('PostgreSQL queries are read-only');
         const table = this.resolveTable(request.table, !read);
         if (!read) return compileWrite(table, request.operation, request.values, {...request, methods});
+        if (this.readCompiler) return this.readCompiler.compile(request);
         return compileSelect(this.tables, table, request, methods, this.dialect);
     }
     /** Compile a query on a query or a set operation. */
     composeSelect(query, options, count = false) {
+        if (this.readCompiler) {
+            return this.readCompiler.compose(query, options, count, this.environment());
+        }
         if (this.dialect === 'postgres') throw new UnsupportedFeatureError('Composed reads are not supported by the PostgreSQL reader');
         const {environment, methods} = this.compilerScope();
         return new SelectCompiler(this.tables, environment, methods).composeSelect(query, options, {count});
@@ -250,29 +260,47 @@ export class ModelQueries {
  * are the Python operators +, |, & and -.
  */
 class SqliteQuery {
+    #compiledQuery;
     constructor(db, table, options = {}, source = null) {
         if (typeof options === 'string') options = {columns: options};
         this.db = db; this.table = table; this.options = structuredClone(options); this.source = source;
-        this.compiledQuery = source ? null : db.compile(this.request());
+        this.#compiledQuery = source ? null : db.compile(this.request());
     }
-    request(extra = {}) { return structuredClone({...this.options, ...extra, operation: 'select', table: this.table}); }
+    request(extra = {}, count = false) {
+        const operation = count && this.db.readCompiler ? 'count' : 'select';
+        return structuredClone({...this.options, ...extra, operation, table: this.table});
+    }
     /** The compiled query, built on first access for a composed query. */
+    #plan() {
+        this.#compiledQuery ??= this.compile();
+        return this.#compiledQuery;
+    }
     get compiled() {
-        this.compiledQuery ??= this.compile();
-        return this.compiledQuery;
+        const plan = this.#plan();
+        if (!this.db.readCompiler) return plan;
+        // The native path reuses its plan for fetch(). Keep inspection side-effect free.
+        return Object.defineProperty(structuredClone(plan), 'resultColumns',
+            {value: structuredClone(plan.resultColumns)});
     }
     /** Ordered result descriptors, available without executing the SELECT. */
-    get columns() { return this.compiled.resultColumns.map(field => ({...field})); }
+    get columns() { return this.#plan().resultColumns.map(field => ({...field})); }
     compile(extra = {}, count = false) {
-        if (!this.source) return this.db.compile(this.request({...extra, ...(count ? {operation: 'count'} : {})}));
+        if (!this.source) return this.db.compile(this.request(extra, count));
         return this.db.composeSelect(this, {...this.options, ...extra}, count);
     }
     rows(extra = {}, count = false) {
-        if (!this.source) return this.db.execute(this.request({...extra, ...(count ? {operation: 'count'} : {})}));
+        // A live environment can change partition and policy clauses between calls.
+        if (this.db.readCompiler && !this.db.scope && this.db.runtime.environment == null &&
+            !count && !Object.keys(extra).length) return this.db._executeCompiled(this.#plan());
+        if (!this.source) return this.db.execute(this.request(extra, count));
         return this.db._executeCompiled(this.compile(extra, count));
     }
     /** Select from the exposed rows of this query. */
     query(options = {}) { return new SqliteQuery(this.db, this.table, options, this); }
+    cte(name, {materialized = null} = {}) {
+        if (!this.db.readCompiler) throw new UnsupportedFeatureError('CTE requires a native compiler');
+        return new SqliteQuery(this.db, this.table, {}, {cte: this, name, materialized});
+    }
     combine(other, operation) {
         if (!(other instanceof SqliteQuery)) throw new TypeError('A set operation requires a query');
         if (this.db !== other.db) throw new Error('Set operations require queries on the same session');

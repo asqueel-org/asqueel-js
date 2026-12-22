@@ -85,6 +85,21 @@ await db.migrate(structure, {expectedPlan: plan});
 The [native migration API](docs/guide/installation.md#native-migrations) requires the
 engine on Linux x64 (glibc) or macOS arm64. Browser SQLite runs without native code.
 
+### Optional Rust read compiler (candidate)
+
+Install the matching `@asqueel/asqueel-compiler` candidate alongside Asqueel JS
+on Linux x64 (glibc) or macOS arm64. Select it explicitly for Node or Bun.
+
+```js
+import {rustRaw} from '@asqueel/asqueel-js/rust';
+const db = model.queries(adapter, {readCompiler: rustRaw});
+const rows = await db.table('app.customer').query('$id,$name').fetch();
+```
+
+This path compiles reads without optimization. Missing native support raises
+an error. Omit the option for the default JavaScript compiler. Browser builds
+and the migration engine remain independent.
+
 ## What it does
 
 - **Models** with the Python grammar: packages, tables, relations, formulas, options,
