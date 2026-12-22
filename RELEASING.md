@@ -1,6 +1,6 @@
 # Releasing Asqueel JS
 
-Public npm package: `@asqueel/asqueel-js`. Current candidate: `0.10.1`
+Public npm package: `@asqueel/asqueel-js`. Current candidate: `0.10.2`
 (Python Asqueel 0.10.0 · `408f8af`). The package is experimental and does not claim
 complete parity with Python. The Python reference stays pinned in
 `test/fixtures/provenance.json`. The npm version takes the minor version of Python
@@ -34,7 +34,7 @@ Actions with these exact values:
 | Allowed actions | **Allow npm publish** |
 
 No `NPM_TOKEN` or `NODE_AUTH_TOKEN` is needed: the workflow uses OIDC on GitHub runners,
-Node.js 24 and npm 11.21.0. See the [npm documentation](https://docs.npmjs.com/trusted-publishers/).
+Node.js 26 and npm 12.2.3. See the [npm documentation](https://docs.npmjs.com/trusted-publishers/).
 
 ## One-time Read the Docs link
 
@@ -49,12 +49,14 @@ project slug `asqueel-js`. The build reads `.readthedocs.yaml`, installs
 3. Wait for the **Build and publish npm package** workflow.
 
 ```sh
-git tag -a v0.10.1 <merged-commit> -m "Asqueel JS 0.10.1"
-git push origin v0.10.1
+git tag -a v0.10.2 <merged-commit> -m "Asqueel JS 0.10.2" -m "Build-Run: <verified PR run id>
+Build-Tree: <reviewed git tree hash>
+SHA256: <tested tarball digest>"
+git push origin v0.10.2
 ```
 
-The workflow checks name, version and tag and that the commit belongs to `main`, builds
-one tarball and installs it in isolation. Before the upload it waits for the complete
+The workflow checks name, version and tag and that the commit belongs to `main`, retrieves
+the PR tarball by run ID, checks the tree and archive digest and installs it in isolation. Before the upload it waits for the complete
 Node.js/Bun/browser CI and the Python parity on the same commit. It then publishes that
 archive through OIDC, compares the integrity of the file on the registry, tests the
 downloaded package and creates the GitHub Release with the changelog section of the

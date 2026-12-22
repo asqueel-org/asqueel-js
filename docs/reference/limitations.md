@@ -5,9 +5,9 @@ ported. A declaration outside this list raises an explicit error: nothing is ign
 
 | Area | Available | Not available |
 |---|---|---|
-| PostgreSQL in Node.js | Read-only model queries, joined projections, bound filters, pagination, read-only transactions; named cached selections on a dedicated cache connection | Model writes, migration, aggregated subquery modes, a query on a query and set operations |
+| PostgreSQL in Node.js | Read-only model queries, joined projections, bound filters, pagination, read-only transactions; named cached selections on a dedicated cache connection | Model writes, aggregated subquery modes, a query on a query and set operations |
 | Model | Python grammar, contributions, composition, options and expansions, hierarchy, relations, aliases, column groups, virtualRelation declarations, source saved in TYTX | Python package folders (`package({path})`), Python callables |
-| Migration | SQLite on Node.js, Bun and the browser, with the SQLite migrator of this package (`@asqueel/asqueel-js/sqlite`). DuckDB on Node.js and Bun, with a translation of the asqueel-migration 0.4.0 engine (`@asqueel/asqueel-js/migration`) | DuckDB in the browser. PostgreSQL, MySQL and SQL Server. The service functions `plan_migration` and `apply_migration`, and the command line |
+| Migration | Native Rust engine 0.5.x on Linux x64 glibc and macOS arm64 for SQLite, PostgreSQL, DuckDB, MySQL and SQL Server. Separate SQLite migrator for browsers, Node.js and Bun. Existing DuckDB JS API retained. | Native engine in browsers. Caller-owned connections for DuckDB, MySQL and SQL Server. Python CLI. |
 | SQLite schema | New tables with PK, UNIQUE and FK, new nullable columns, non-unique indexes | Rebuilds, alter or drop, later CHECK, generated columns in the JS migrator |
 | Writes | INSERT, UPDATE, DELETE by key (also composite), SQL defaults, `sql_value`, RETURNING, transactions | Bulk writes and writes on a selection |
 | Write cycle | `sysFields`, legacy22 keys, timestamps and users, defaults, protected fields, hooks and nested writes, hierarchies, `counter`, `relidx`, `onUpdate` cascade/raise/ignore | Other options, actions on composite relations, a mutable thread-local environment |

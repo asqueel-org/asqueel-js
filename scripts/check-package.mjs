@@ -23,6 +23,12 @@ try {
   for (const runtime of ['node', 'bun']) {
     execFileSync(runtime, ['check.mjs'], {cwd: consumer, stdio: 'inherit'});
   }
+  const engine = '@asqueel/asqueel-migration-engine';
+  execFileSync('npm', ['install', '--prefix', consumer, '--ignore-scripts', '--no-audit',
+    '--no-fund', '--save-exact', `${engine}@${expected.peerDependencies[engine]}`], {stdio: 'inherit'});
+  for (const runtime of ['node', 'bun']) {
+    execFileSync(runtime, ['check.mjs', '--rust'], {cwd: consumer, stdio: 'inherit'});
+  }
   await build({
     absWorkingDir: consumer,
     stdin: {contents: `export {defineModel} from '${expected.name}';

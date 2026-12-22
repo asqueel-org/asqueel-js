@@ -52,6 +52,6 @@ Only the SQLite adapter changes. Node.js also provides a {doc}`read-only Postgre
 
 ## Status
 
-Asqueel JS 0.2.0 is experimental. It does not claim complete parity with Python.
+Asqueel JS is experimental. It does not claim complete parity with Python.
 {doc}`../reference/limitations` lists what is not ported. A declaration that the grammar
 accepts but the runtime does not execute raises an explicit error; it is never ignored.

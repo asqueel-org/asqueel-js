@@ -6,6 +6,16 @@ All notable changes to asqueel-js are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.10.2] — 2026-12-22
+
+### Added
+
+- Use `databaseFor` from `@asqueel/asqueel-js/migration` with `engine: 'rust'`
+  and the separate `@asqueel/asqueel-migration-engine` 0.5.x package on Node.js and Bun.
+  Plan, review and apply changes on SQLite, PostgreSQL, DuckDB, MySQL and SQL Server.
+- Run migrations on caller-owned SQLite and PostgreSQL sessions. Preserve caller
+  transactions, 64-bit integers and driver errors. Browser SQLite stays independent.
+
 ### Fixed
 
 - Match Python's generated names for relation projections in SQL, result

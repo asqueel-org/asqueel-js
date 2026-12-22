@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import {mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {databaseFor, SqlMigrationError} from '@asqueel/asqueel-js/migration';
 import {defineModel} from '@asqueel/asqueel-js';
 import {migrateSQLite} from '@asqueel/asqueel-js/sqlite';
 
@@ -23,4 +27,26 @@ try {
   console.log(`${process.versions.bun ? 'Bun' : 'Node'}: installed package and SQLite migration passed`);
 } finally {
   await adapter.close();
+}
+
+if (process.argv.includes('--rust')) {
+  const folder = mkdtempSync(join(tmpdir(), 'asqueel-native-'));
+  try {
+    const dbname = join(folder, 'notes.db');
+    writeFileSync(dbname, '');
+    const db = await databaseFor('sqlite', {dbname}, {engine: 'rust', applicationSchemas: ['main']});
+    const structure = model.toMigration();
+    const plan = await db.migrationPlan(structure);
+    assert.match(plan.sql, /CREATE TABLE/);
+    const result = await db.migrate(structure, {expectedPlan: plan});
+    assert.equal(result.verified, true);
+    assert.equal(result.remaining.empty, true);
+    assert.equal((await db.migrationPlan(structure)).empty, true);
+    console.log(`${process.versions.bun ? 'Bun' : 'Node'}: installed Rust migration passed`);
+  } finally {
+    rmSync(folder, {recursive: true, force: true});
+  }
+} else {
+  await assert.rejects(databaseFor('sqlite', {dbname: ':memory:'}, {engine: 'rust'}),
+    error => error instanceof SqlMigrationError && error.message.includes('@asqueel/asqueel-migration-engine'));
 }

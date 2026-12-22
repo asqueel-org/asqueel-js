@@ -7,7 +7,11 @@ import {bunSqliteSession, DatabaseError, databaseFor, nodeSqliteSession, pgSessi
     from '@asqueel/asqueel-js/migration';
 
 // The Rust engine is an optional peer dependency: the tests that run it need it installed.
-const installed = await import('@asqueel/asqueel-migration-engine').then(() => true, () => false);
+const installed = await import('@asqueel/asqueel-migration-engine').then(() => true, error => {
+    if (process.env.ASQUEEL_REQUIRE_RUST || error.code !== 'ERR_MODULE_NOT_FOUND'
+        || !error.message.includes('@asqueel/asqueel-migration-engine')) throw error;
+    return false;
+});
 const needsEngine = {skip: installed ? false : '@asqueel/asqueel-migration-engine is not installed'};
 
 const structure = {root: {entity: 'db', entity_name: 'example', extensions: {}, event_triggers: {}, schemas: {main: {
@@ -197,5 +201,32 @@ test('a database error keeps the error of the driver', needsEngine, async () => 
         assert.match(callerFailure.originalError.message, /UNIQUE constraint failed: items\.label/);
     } finally {
         await rm(folder, {recursive: true, force: true});
+    }
+});
+
+test('a Rust migration on a caller PostgreSQL session preserves rollback', {
+    skip: !process.env.ASQUEEL_TEST_POSTGRES_DATABASE || needsEngine.skip,
+}, async () => {
+    const {default: pg} = await import('pg');
+    const dbname = process.env.ASQUEEL_TEST_POSTGRES_DATABASE;
+    const client = new pg.Client({database: dbname});
+    await client.connect();
+    try {
+        await client.query('BEGIN');
+        // Refuse to touch an existing application schema in a developer database.
+        await client.query('CREATE SCHEMA main');
+        const db = await databaseFor('postgres', {dbname}, {
+            engine: 'rust', applicationSchemas: ['main'], connection: pgSession(client),
+        });
+        const plan = await db.migrationPlan(structure);
+        assert.match(plan.sql, /CREATE TABLE/);
+        const result = await db.migrate(structure, {expectedPlan: plan});
+        assert.equal(result.remaining.empty, true);
+        assert.equal((await db.migrationPlan(structure)).empty, true);
+        await client.query('INSERT INTO main.items (id, label) VALUES (1, $1)', ['città']);
+        await client.query('ROLLBACK');
+        assert.equal((await client.query("SELECT to_regclass('main.items') AS name")).rows[0].name, null);
+    } finally {
+        await client.end();
     }
 });

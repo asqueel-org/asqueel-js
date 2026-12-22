@@ -1,4 +1,4 @@
-// Translation of asqueel_migration/engine.py (asqueel-migration, branch feat/rust-engine):
+// Translation of asqueel_migration/engine.py (asqueel-migration, 0.7.1):
 // the selection of the Rust engine.
 //
 // databaseFor(..., {engine: 'rust'}) returns a RustDatabase. Its migrationPlan,

@@ -1,6 +1,6 @@
 {
   "name": "@asqueel/asqueel-js",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "type": "module",
   "description": "Run Asqueel data models on SQLite in the browser, Node.js and Bun, offline, with Python parity",
   "exports": {
@@ -42,7 +42,7 @@
     "@genrojs/builders": ">=0.7.0",
     "@genrojs/toolbox": ">=0.19.0",
     "@genrojs/tytx": ">=0.16.3",
-    "@noble/hashes": "2.5.0",
+    "@noble/hashes": "2.5.1",
     "pg": "^8.23.1",
     "wa-sqlite": "1.0.0"
   },
@@ -50,10 +50,10 @@
     "@codemirror/lang-javascript": "6.2.5",
     "@codemirror/lang-json": "6.0.2",
     "@codemirror/state": "6.7.6",
-    "@codemirror/view": "6.44.3",
+    "@codemirror/view": "6.44.4",
     "@gramlot/gramlot": "*",
     "@gramlot/gramlot-serverless": "*",
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "codemirror": "6.0.2",
     "esbuild": "^0.28.2"
   },
