@@ -68,6 +68,8 @@ export function recordPlan(db, table, operation, values, {
     const keys = [];
     if (!insert) {
         const names = keyColumns(table);
+        const collisions = names.map((_, i) => '__pkey__' + i).filter(key => own(data, key));
+        if (collisions.length) throw new Error(table.key + ': record keys named as key parameters: ' + collisions.join(', '));
         const parts = operation === 'delete' ? names.map(n => required(record(values), n))
             : old_record && Object.keys(old_record).length ? names.map(n => required(old_record, n))
             : pkey != null ? keyValues(table, pkey) : names.map(n => required(data, n));

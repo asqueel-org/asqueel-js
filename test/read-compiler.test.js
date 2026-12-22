@@ -1,4 +1,4 @@
-import {pythonPlan} from './native-plan.js';
+import {expectedPlan, pythonPlan} from './native-plan.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assertSameSource} from './source-parity.js';
@@ -15,13 +15,7 @@ test('computed read model and migrate match the independent Python recipe', () =
 });
 for (const c of oracle.cases) test(`Computed read SQL/parameters match Python: ${c.name}`, () => {
     const original = structuredClone(c.request), source = model.toTytx();
-    const expected = structuredClone(c.compiled);
-    // The Rust optimizer orders by the first projected expression's ordinal.
-    if (['repeated_formula_reuses_scope', 'formula_distinct'].includes(c.name)) {
-        const expression = '( "t0"."unit_price" * :f1_rate )';
-        assert.ok(expected.sql.startsWith('SELECT ' + (c.request.distinct ? 'DISTINCT ' : '') + expression));
-        expected.sql = expected.sql.replace('ORDER BY ' + expression, 'ORDER BY 1');
-    }
+    const expected = expectedPlan(c);
     for (let i = 0; i < 2; i++) assert.deepEqual(pythonPlan(model.queries().compile(c.request), expected), expected);
     assert.deepEqual(c.request, original);
     assert.equal(model.toTytx(), source);

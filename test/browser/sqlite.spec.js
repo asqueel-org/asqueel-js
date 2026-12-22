@@ -1,3 +1,4 @@
+import {pythonPlan} from '../native-plan.js';
 import periodOracle from '../fixtures/periods.json' with {type: 'json'};
 import {queryPeriods} from '../../examples/query-periods.js';
 import {test, expect} from '@playwright/test';
@@ -159,7 +160,7 @@ test('Gramlot query actions persist real data across pages and reload', async ({
     await expect(page.locator('#query-checks')).toContainText('23 invalid callbacks');
     await expect(page.locator('#query-checks')).toContainText('dynamic callbacks still identical to Python');
     await expect(page.locator('#query-checks')).toContainText('46 #TEMPLATE/#IN_RANGE cases');
-    await expect(page.locator('#query-checks')).toContainText('18 invalid macros');
+    await expect(page.locator('#query-checks')).toContainText('16 invalid macros rejected and 2 new template forms executed');
     await expect(page.locator('#query-checks')).toContainText('#TEMPLATE and #IN_RANGE still identical to Python');
     await expect(page.locator('#query-checks')).toContainText('131 #PERIOD cases');
     await expect(page.locator('#query-checks')).toContainText('27 invalid periods');
@@ -265,8 +266,9 @@ test('Gramlot PERIOD query preview and ordinary worker execution use the same da
     for (const c of [owner, event, query]) {
         await page.locator('#query-input').getByRole('textbox').fill(JSON.stringify(c.request, null, 2));
         await page.locator('#query-compile').getByRole('button').click();
-        expect(await page.locator('#query-sql').textContent()).toBe(c.compiled.sql);
-        expect(JSON.parse(await page.locator('#query-params').textContent())).toEqual(c.compiled.params);
+        const plan = {sql: await page.locator('#query-sql').textContent(),
+            params: JSON.parse(await page.locator('#query-params').textContent())};
+        expect(pythonPlan(plan, c.compiled)).toEqual(c.compiled);
         await page.locator('#query-run').getByRole('button').click();
         await expect.poll(async () => page.locator('#query-rows').textContent()).toBe(JSON.stringify(c.rows, null, 2));
     }

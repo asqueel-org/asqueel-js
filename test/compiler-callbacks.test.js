@@ -1,4 +1,4 @@
-import {pythonPlan} from './native-plan.js';
+import {expectedPlan, pythonPlan} from './native-plan.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assertSameSource} from './source-parity.js';
@@ -14,7 +14,8 @@ test('compiler callback model and migrate JSON match independent Python', () => 
 });
 for (const c of oracle.cases) test(`Compiler callback SQL/parameters/calls match Python: ${c.name}`, () => {
     const before = structuredClone(c.request), source = model.toTytx(), events = [];
-    assert.deepEqual(pythonPlan(model.queries(null, {methods: compilerMethods(events)}).compile(c.request), c.compiled), c.compiled);
+    const expected = expectedPlan(c);
+    assert.deepEqual(pythonPlan(model.queries(null, {methods: compilerMethods(events)}).compile(c.request), expected), expected);
     assert.deepEqual(events, c.events);
     assert.deepEqual(c.request, before);
     assert.equal(model.toTytx(), source);

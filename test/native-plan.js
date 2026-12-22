@@ -1,4 +1,3 @@
-import assert from 'node:assert/strict';
 import {substituteParameters} from '../src/parameter-tokens.js';
 
 // Python fixtures predate Rust's reserved parameter namespace. Compare all
@@ -15,20 +14,23 @@ export function pythonPlan(plan, expected) {
                 if (matches.length === 1) legacy = matches[0];
             }
             while (Object.hasOwn(plan.params, legacy)) legacy = '_' + legacy;
-            assert.ok(Object.hasOwn(expected.params, legacy), 'Unexpected native binding ' + key);
+            check(Object.hasOwn(expected.params, legacy), 'Unexpected native binding ' + key);
         }
-        assert.ok(!Object.hasOwn(params, legacy), 'Duplicate binding ' + legacy);
+        check(!Object.hasOwn(params, legacy), 'Duplicate binding ' + legacy);
         names.set(key, legacy);
         Object.defineProperty(params, legacy, {value, enumerable: true});
     }
     const sql = substituteParameters(plan.sql, m => {
-        assert.ok(names.has(m.groups.parameter));
+        check(names.has(m.groups.parameter));
         return ':' + names.get(m.groups.parameter);
     });
-    return {sql, params};
+    // A subquery's generated inner alias embeds the allocated parameter name.
+    const normalized = sql.replace(/( AS "[^"\n]+)__asq_([sf]\d+_\w+)"/g, (text, prefix, key) =>
+        names.has('__asq_' + key.slice(0, -1)) ? prefix + key + '"' : text);
+    return {sql: normalized, params};
 }
 
-// Keep the signed Python 0.10.0 fixtures intact. Apply the public syntax
+// Keep the historical Python 0.10.0 fixtures intact. Apply the public syntax
 // and projection-name migrations to both positive and negative cases.
 export function currentCorpus(legacy) {
     const data = structuredClone(legacy);
@@ -43,3 +45,26 @@ export function currentCorpus(legacy) {
     }
     return data;
 }
+
+function check(ok, message) {
+    if (!ok) throw new Error(message ?? 'Unexpected binding or projection');
+}
+
+export function expectedPlan(c) {
+    const expected = structuredClone(c.compiled);
+    const ordinal = {formula_repeat: 2, dynamic_repeat: 2, repeated_formula_reuses_scope: 1, formula_distinct: 1}[c.name];
+    if (ordinal) {
+        const expression = expected.sql.split('ORDER BY ')[1].split(',')[0];
+        const projected = expected.sql.split('\n')[ordinal - 1].replace(/^SELECT (DISTINCT )?/, '');
+        check(projected.startsWith(expression + ' AS '));
+        expected.sql = expected.sql.replace('ORDER BY ' + expression, 'ORDER BY ' + ordinal);
+    }
+    return expected;
+}
+
+// New Rust grammar permits both forms. Assert their values on a real
+// database instead of requiring a syntax error from the old parser.
+export const templateValues = new Map([
+    ['nested_template', ['Ada', 'Bob', "O'Reilly", '', '']],
+    ['macro_marker_in_literal', Array(5).fill('#tag')]
+]);

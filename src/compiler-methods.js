@@ -76,32 +76,39 @@ export function applicationInputs(host, request) {
     if (!host || !Object.keys(host.methods).length) return null;
     const columns = Object.create(null), methods = Object.create(null);
     const loaded = new Map();
+    for (const [table, handlers] of Object.entries(host.methods)) {
+        const flags = methods[table] = Object.create(null);
+        flags['@per_call'] = true;
+        if (Object.keys(handlers).some(key => key.startsWith('formulaColumn_'))) flags['@pending_columns'] = true;
+    }
     function load(table) {
         if (!table || loaded.has(table.key)) return;
         const dynamic = host.columns(table);
         loaded.set(table.key, dynamic);
-        if (dynamic.size) columns[table.key] = [...dynamic.values()].map(({label, a}) => ({...a, name: label}));
-    }
-    for (const step of request.steps ?? [request]) {
-        if (!step.table) continue;
-        const table = host.tables.get(step.table);
-        load(table);
-        const opts = step.options ?? step;
-        for (const key of ['columns','where','group_by','having','order_by']) {
-            if (typeof opts[key] !== 'string') continue;
-            for (const [, relation] of opts[key].matchAll(/@(\w+)\./g)) {
-                const join = table?.relations.get(relation)?.joiner;
-                if (join?.mode === 'O') load(host.tables.get(join.one_relation.split('.').slice(0, 2).join('.')));
-            }
+        if (methods[table.key]) delete methods[table.key]['@pending_columns'];
+        if (!dynamic.size) return;
+        const declarations = [];
+        for (const [lower, {label, a}] of dynamic) {
+            declarations.push({...a, name: label});
+            if (lower !== label && !table.columns.has(lower) && !table.virtual.has(lower))
+                declarations.push({...a, name: lower});
         }
+        columns[table.key] = declarations;
     }
+    for (const step of request.steps ?? [request]) if (step.table) load(host.tables.get(step.table));
     return {
         data: {columns, methods},
-        supply({table, method}) {
+        supply({table, method: slot}) {
+            if (slot === '@columns') {
+                if (loaded.has(table) || !host.tables.has(table)) return false;
+                load(host.tables.get(table));
+                return true;
+            }
+            const method = slot.replace(/#\d+$/, '');
             const owner = host.tables.get(table);
             if (!owner || !Object.hasOwn(host.methods[table] ?? {}, method)) return false;
             const supplied = methods[table] ??= Object.create(null);
-            if (Object.hasOwn(supplied, method)) return false;
+            if (Object.hasOwn(supplied, slot)) return false;
             if (method.startsWith('sql_formula_')) {
                 load(owner);
                 const name = method.slice('sql_formula_'.length);
@@ -109,13 +116,19 @@ export function applicationInputs(host, request) {
                 if (!column || column.a.sql_formula !== true) return false;
                 const attrs = structuredClone(column.a);
                 attrs.sql_formula = host.call(owner, method, attrs);
-                supplied[method] = attrs;
+                if (attrs.var_kwargs != null) {
+                    for (const [key, val] of Object.entries(record(attrs.var_kwargs)))
+                        if (!Object.hasOwn(attrs, 'var_' + key)) attrs['var_' + key] = val;
+                    delete attrs.var_kwargs;
+                }
+                for (const key of Object.keys(attrs)) if (key.startsWith('var_') && !/^var_[A-Za-z_]\w*$/.test(key))
+                    throw new TypeError('Invalid formula parameter name');
+                supplied[slot] = attrs;
             } else if (method.startsWith('subquery_')) {
                 const mapping = record(host.call(owner, method));
-                supplied[method] = mapping;
-                load(host.tables.get(mapping.table));
+                supplied[slot] = mapping;
             } else if (method.startsWith('env_')) {
-                supplied[method] = host.call(owner, method);
+                supplied[slot] = host.call(owner, method);
             } else return false;
             return true;
         }

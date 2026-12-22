@@ -1,4 +1,4 @@
-import {currentCorpus, pythonPlan} from './native-plan.js';
+import {currentCorpus, pythonPlan, templateValues} from './native-plan.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assertSameSource} from './source-parity.js';
@@ -20,7 +20,19 @@ for (const c of oracle.cases) test(`Macro SQL/parameters exactly match Python: $
     assert.deepEqual(c.request, before);
     assert.equal(model.toTytx(), source);
 });
-for (const c of oracle.errors) test(`Macro rejected like Python: ${c.name}`, () => {
+for (const c of oracle.errors) if (templateValues.has(c.name)) {
+    test('Rust template executes: ' + c.name, async () => {
+        const db = nativeSQLite();
+        try {
+            await migrateSQLite(db, model.toMigration());
+            const queries = model.queries(db);
+            for (const seed of oracle.cases.filter(x => x.request.operation === 'insert'))
+                await queries.execute(seed.request);
+            const rows = await queries.execute({...c.request, order_by: '$id'});
+            assert.deepEqual(rows.map(row => Object.values(row)[0]), templateValues.get(c.name));
+        } finally { await db.close(); }
+    });
+} else test(`Macro rejected like Python: ${c.name}`, () => {
     assert.throws(() => model.queries().compile(c.request));
 });
 test('TEMPLATE/IN_RANGE macros execute on real SQLite with Python results', async () => {
