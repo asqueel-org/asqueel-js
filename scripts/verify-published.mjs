@@ -1,6 +1,6 @@
-import {readFileSync} from 'node:fs';
+import {readPackReport} from './verify-archive.mjs';
 
-const [packed] = JSON.parse(readFileSync(process.argv[2] || 'pack.json'));
+const packed = readPackReport(process.argv[2] || 'pack.json');
 const endpoint = `https://registry.npmjs.org/${encodeURIComponent(packed.name)}/${packed.version}`;
 for (let attempt = 0; attempt < 20; attempt++) {
   const response = await fetch(endpoint, {signal: AbortSignal.timeout(30000)});

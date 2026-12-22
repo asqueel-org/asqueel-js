@@ -9,6 +9,7 @@ on:
       - 'scripts/check-package.mjs'
       - 'scripts/package-smoke.mjs'
       - 'scripts/verify-published.mjs'
+      - 'scripts/verify-archive.mjs'
       - 'package.json'
       - 'package-lock.json'
   workflow_dispatch:
@@ -94,7 +95,7 @@ jobs:
       - name: Verify the installed archive and its registry integrity
         run: |
           sha256sum dist/*.tgz
-          node -e 'const p=require("./pack.json")[0], pkg=require("./package.json"); if (p.name!==pkg.name || p.version!==pkg.version || p.integrity!=="sha512-"+require("node:crypto").createHash("sha512").update(require("node:fs").readFileSync(process.argv[1])).digest("base64")) process.exit(1)' dist/*.tgz
+          node --input-type=module -e 'import {readPackReport, verifyArchive} from "./scripts/verify-archive.mjs"; verifyArchive(process.argv[1], readPackReport("pack.json"))' dist/*.tgz
           node scripts/check-package.mjs dist/*.tgz
       - if: always()
         run: awk 'NR==1 {b=$1} $1>p {p=$1} END{print "Peak extra KiB",p-b}' "$RUNNER_TEMP/usage"
