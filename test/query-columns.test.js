@@ -1,8 +1,8 @@
 // Same model and expectations as Python tests/test_query_columns.py.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {defineModel} from '../src/index.js';
-import {nativeSQLite} from './native-sqlite.js';
+import {defineModel} from '@asqueel/asqueel-js';
+import {nativeSQLite, readOptions} from './native-sqlite.js';
 
 function metadata(root) {
     const pkg = root.db({name: 'metadata', implementation: 'sqlite'}).packages().package({name: 'app', sqlschema: 'main', sqlprefix: false});
@@ -18,7 +18,7 @@ function metadata(root) {
 test('query.columns describes the ordered result before fetch', async () => {
     const adapter = nativeSQLite();
     try {
-        const table = defineModel(metadata).queries(adapter).table('app.city');
+        const table = defineModel(metadata).queries(adapter, readOptions).table('app.city');
         const columns = '$id, @state.name, @state.name AS StateName, $id AS "City ID", $id + 1 AS next_id';
         const query = table.query({columns, order_by: '$id'});
         const identifier = {name: 'id', dtype: 'I', source: 'app.city.id', name_long: 'Identifier', name_short: null};
@@ -60,7 +60,7 @@ test('relation names distinguish each hop, explicit aliases and physical fields'
             customer.column({name: 'state', dtype: 'T'}).relation({related_column: 'invc.state.code'});
             customer.column({name: '_state_name', dtype: 'T'});
         });
-        const table = model.queries(adapter).table('invc.customer');
+        const table = model.queries(adapter, readOptions).table('invc.customer');
         const query = table.query({columns: '$_state_name,@state.name,@state.name AS state_name,@state.@parent.name', order_by: '$id'});
         const names = ['_state_name', '_at_state_name', 'state_name', '_at_state_at_parent_name'];
         assert.deepEqual(query.columns.map(c => c.name), names);
@@ -75,4 +75,20 @@ test('relation names distinguish each hop, explicit aliases and physical fields'
         assert.deepEqual(rows.map(Object.values), [['local', 'Victoria', 'Victoria', 'Australia'], ['unknown', null, null, null]]);
         assert.deepEqual((await query.query('$_at_state_name').fetch()).map(Object.values), [['Victoria'], [null]]);
     } finally { await adapter.close(); }
+});
+
+test('inspecting SQL and parameters cannot redirect a subsequent fetch', async () => {
+    const adapter = nativeSQLite();
+    try {
+        await adapter.execute('CREATE TABLE city(id integer)');
+        await adapter.execute('INSERT INTO city VALUES (1), (2)');
+        const table = defineModel(metadata).queries(adapter, readOptions).table('app.city');
+        const q = table.query({columns: '$id', where: '$id=:v', sqlparams: {v: 1}});
+        const visible = q.compiled;
+        visible.params.v = 2;
+        visible.sql = 'SELECT 3 AS id';
+        assert.deepEqual((await q.fetch()).map(row => row.id), [1]);
+    } finally {
+        await adapter.close();
+    }
 });
