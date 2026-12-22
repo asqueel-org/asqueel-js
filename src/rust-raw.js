@@ -1,9 +1,7 @@
-/** Native Node entry. The browser build never imports this module. */
-import {createRequire} from 'node:module';
+/** Protocol shared by Rust compiler bindings. */
+import {openCompiler} from '#compiler';
 import {prepareParameters, preparePostgresParameters} from './sql-parameters.js';
-import {withFields} from './query-composition.js';
 
-const require = createRequire(import.meta.url);
 
 function checkedValue(key, value) {
     if (typeof value === 'number' && (!Number.isFinite(value) ||
@@ -19,17 +17,7 @@ function checkedValue(key, value) {
 }
 
 export function rustRaw(source, dialect) {
-    let entry = process.env.ASQUEEL_RAW_ADDON;
-    if (!entry) {
-        try {
-            entry = require.resolve('@asqueel/asqueel-compiler');
-        } catch (cause) {
-            throw new Error('Rust reads require the optional @asqueel/asqueel-compiler package', {cause});
-        }
-    }
-    const create = require(entry);
-    if (typeof create !== 'function') throw new TypeError('Invalid native Asqueel compiler');
-    const compile = create(source);
+    const compile = openCompiler(source);
     let nativeCalls = 0;
     return {
         get nativeCalls() { return nativeCalls; },
@@ -65,7 +53,7 @@ export function rustRaw(source, dialect) {
             const columns = raw.columns.map(({name, dtype, source, ui}) => ({
                 name, dtype, source, name_long: ui.name_long ?? null, name_short: ui.name_short ?? null
             }));
-            return withFields(compiled, columns);
+            return Object.defineProperty(compiled, 'resultColumns', {value: columns});
         }
     };
 }

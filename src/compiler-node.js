@@ -1,0 +1,17 @@
+import {createRequire} from 'node:module';
+
+const require = createRequire(import.meta.url);
+
+export function openCompiler(source) {
+    let entry = process.env.ASQUEEL_RAW_ADDON;
+    if (!entry) {
+        try {
+            entry = require.resolve('@asqueel/asqueel-compiler');
+        } catch (cause) {
+            throw new Error('Missing required Rust compiler @asqueel/asqueel-compiler', {cause});
+        }
+    }
+    const create = require(entry);
+    if (typeof create !== 'function') throw new TypeError('Invalid native Asqueel compiler');
+    return create(source);
+}

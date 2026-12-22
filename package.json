@@ -108,9 +108,13 @@
   "peerDependenciesMeta": {
     "@asqueel/asqueel-migration-engine": {
       "optional": true
-    },
-    "@asqueel/asqueel-compiler": {
-      "optional": true
+    }
+  },
+  "imports": {
+    "#compiler": {
+      "node": "./src/compiler-node.js",
+      "bun": "./src/compiler-node.js",
+      "default": "./src/compiler-browser.js"
     }
   }
 }
