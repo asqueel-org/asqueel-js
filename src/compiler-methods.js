@@ -68,3 +68,56 @@ export class CompilerMethods {
             {tag: 'formulaColumn', label: name, a: attrs, children: []}]));
     }
 }
+
+/** One trusted model snapshot per compilation. Only Rust decides which
+ * formula, environment or subquery method is required. Never copy method
+ * definitions or a previous tenant's values into user options. */
+export function applicationInputs(host, request) {
+    if (!host || !Object.keys(host.methods).length) return null;
+    const columns = Object.create(null), methods = Object.create(null);
+    const loaded = new Map();
+    function load(table) {
+        if (!table || loaded.has(table.key)) return;
+        const dynamic = host.columns(table);
+        loaded.set(table.key, dynamic);
+        if (dynamic.size) columns[table.key] = [...dynamic.values()].map(({label, a}) => ({...a, name: label}));
+    }
+    for (const step of request.steps ?? [request]) {
+        if (!step.table) continue;
+        const table = host.tables.get(step.table);
+        load(table);
+        const opts = step.options ?? step;
+        for (const key of ['columns','where','group_by','having','order_by']) {
+            if (typeof opts[key] !== 'string') continue;
+            for (const [, relation] of opts[key].matchAll(/@(\w+)\./g)) {
+                const join = table?.relations.get(relation)?.joiner;
+                if (join?.mode === 'O') load(host.tables.get(join.one_relation.split('.').slice(0, 2).join('.')));
+            }
+        }
+    }
+    return {
+        data: {columns, methods},
+        supply({table, method}) {
+            const owner = host.tables.get(table);
+            if (!owner || !Object.hasOwn(host.methods[table] ?? {}, method)) return false;
+            const supplied = methods[table] ??= Object.create(null);
+            if (Object.hasOwn(supplied, method)) return false;
+            if (method.startsWith('sql_formula_')) {
+                load(owner);
+                const name = method.slice('sql_formula_'.length);
+                const column = owner.virtual.get(name) ?? loaded.get(table).get(name.toLowerCase());
+                if (!column || column.a.sql_formula !== true) return false;
+                const attrs = structuredClone(column.a);
+                attrs.sql_formula = host.call(owner, method, attrs);
+                supplied[method] = attrs;
+            } else if (method.startsWith('subquery_')) {
+                const mapping = record(host.call(owner, method));
+                supplied[method] = mapping;
+                load(host.tables.get(mapping.table));
+            } else if (method.startsWith('env_')) {
+                supplied[method] = host.call(owner, method);
+            } else return false;
+            return true;
+        }
+    };
+}

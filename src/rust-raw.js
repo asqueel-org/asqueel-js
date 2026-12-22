@@ -1,7 +1,8 @@
 /** Protocol shared by Rust compiler bindings. */
+import {applicationInputs} from './compiler-methods.js';
+import {record} from './sql-expressions.js';
 import {openCompiler} from '#compiler';
 import {prepareParameters, preparePostgresParameters} from './sql-parameters.js';
-
 
 function checkedValue(key, value) {
     if (typeof value === 'number' && (!Number.isFinite(value) ||
@@ -16,12 +17,46 @@ function checkedValue(key, value) {
     return value;
 }
 
+// The TYTX grammar permits a parameter map and individual var_* attributes.
+// Normalize the model at the boundary, before Rust allocates scoped names.
+function compilerSource(source) {
+    if (!source.includes('"var_kwargs"') || !source.endsWith('::X')) return source;
+    const bag = JSON.parse(source.slice(0, -3));
+    for (const [, , tag, , attrs] of bag.rows) {
+        if (tag !== 'formulaColumn' || !attrs || !Object.hasOwn(attrs, 'var_kwargs')) continue;
+        const values = record(attrs.var_kwargs ?? {});
+        delete attrs.var_kwargs;
+        for (const [key, value] of Object.entries(values)) {
+            if (!/^[a-zA-Z_]\w*$/.test(key)) throw new Error('Invalid formula parameter name');
+            if (!Object.hasOwn(attrs, 'var_' + key)) attrs['var_' + key] = value;
+        }
+    }
+    return JSON.stringify(bag) + '::X';
+}
+
+// SQLite lacks ILIKE. Only adapt standalone operators outside quoted data.
+// An adapter may execute one statement per request.
+function sqliteStatement(sql) {
+    return sql.replace(/'(?:''|[^'])*(?:'|$)|"(?:""|[^"])*(?:"|$)|`(?:``|[^`])*(?:`|$)|\[[^\]]*(?:\]|$)|--[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$)|;|(?<![:$@.])\bILIKE\b/gi, token => {
+        if (token === ';') throw new Error('Expected a single statement');
+        return token.toUpperCase() === 'ILIKE' ? 'LIKE' : token;
+    });
+}
+
 export function rustRaw(source, dialect) {
-    const compile = openCompiler(source);
+    const compile = openCompiler(compilerSource(source));
     let nativeCalls = 0;
     return {
         get nativeCalls() { return nativeCalls; },
-        compose(query, options, count, environment) {
+        record(plan, environment) {
+            const raw = JSON.parse(compile(JSON.stringify({record_plan: plan}, checkedValue)));
+            if (raw.error != null) throw new Error(raw.error);
+            if (raw.compiler !== 'asqueel-rust-record/1' || raw.dialect !== dialect)
+                throw new Error('Unexpected Rust record compiler response');
+            nativeCalls++;
+            return prepareParameters(raw.sql, raw.params, environment);
+        },
+        compose(query, options, count, environment, methods) {
             const steps = [], ctes = new Map();
             function visit(q) {
                 if (ctes.has(q)) return ctes.get(q);
@@ -40,16 +75,23 @@ export function rustRaw(source, dialect) {
                 return steps.length - 1;
             }
             visit(query);
-            return this.compile({operation: count ? 'count' : 'select', steps, environment});
+            return this.compile({operation: count ? 'count' : 'select', steps, environment}, methods);
         },
-        compile(request) {
-            const raw = JSON.parse(compile(JSON.stringify({...request, dialect}, checkedValue)));
+        compile(request, methods) {
+            const inputs = applicationInputs(methods, request);
+            const payload = {...request, dialect};
+            if (inputs) payload.application_inputs = inputs.data;
+            let raw;
+            do {
+                raw = JSON.parse(compile(JSON.stringify(payload, checkedValue)));
+            } while (raw.missing_input && inputs?.supply(raw.missing_input));
             if (raw.error != null) throw new Error(raw.error);
             if (raw.compiler !== 'asqueel-rust-raw/1' || raw.dialect !== dialect)
                 throw new Error('Unexpected Rust compiler response');
             nativeCalls++;
             const prepare = dialect === 'postgres' ? preparePostgresParameters : prepareParameters;
-            const compiled = prepare(raw.sql, raw.params, request.environment);
+            if (raw.for_update) throw new Error('Locking reads require an explicit transactional cycle');
+            const compiled = prepare(dialect === 'sqlite' ? sqliteStatement(raw.sql) : raw.sql, raw.params, request.environment);
             const columns = raw.columns.map(({name, dtype, source, ui}) => ({
                 name, dtype, source, name_long: ui.name_long ?? null, name_short: ui.name_short ?? null
             }));

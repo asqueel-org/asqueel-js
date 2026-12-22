@@ -103,7 +103,7 @@
   },
   "peerDependencies": {
     "@asqueel/asqueel-migration-engine": "0.5.x",
-    "@asqueel/asqueel-compiler": "0.1.0-rc.1"
+    "@asqueel/asqueel-compiler": "0.1.0-rc.2"
   },
   "peerDependenciesMeta": {
     "@asqueel/asqueel-migration-engine": {

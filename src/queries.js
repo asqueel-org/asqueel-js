@@ -4,7 +4,7 @@ import {CompilerMethods, validateCompilerMethods} from './compiler-methods.js';
 import {projectApplication} from './application.js';
 import {own, record} from './sql-expressions.js';
 import {rustRaw} from './rust-raw.js';
-import {compileWrite} from './write-compiler.js';
+import {recordPlan} from './record-input.js';
 import {writeRecord} from './write-runtime.js';
 import {driverParameters} from './sql-parameters.js';
 import {RecordNotFoundError, RecordMultipleRowsError, TransactionStateError, UnsupportedFeatureError} from './query-errors.js';
@@ -134,13 +134,15 @@ export class ModelQueries {
         const allowed = read ? ['operation', 'table', ...READ_OPTIONS, 'environment']
             : ['operation', 'table', 'values', 'pkey', 'old_record', 'ignore_partition', 'environment'];
         for (const name of Object.keys(request)) if (!allowed.includes(name)) throw new Error(`Unsupported query option: ${name}`);
+        if (read && request.for_update) throw new UnsupportedFeatureError('Locking reads require an explicit transactional cycle');
         if (!read && this.dialect === 'postgres') throw new UnsupportedFeatureError('PostgreSQL queries are read-only');
         const table = this.resolveTable(request.table, !read);
-        if (!read) return compileWrite(table, request.operation, request.values, {...request, methods});
-        return this.readCompiler.compile(request);
+        if (!read) return recordPlan(this, table, request.operation, request.values, {...request, methods});
+        return this.readCompiler.compile({...request, table: table.key}, methods);
     }
     composeSelect(query, options, count = false) {
-        return this.readCompiler.compose(query, options, count, this.environment());
+        const {environment, methods} = this.compilerScope();
+        return this.readCompiler.compose(query, options, count, environment, methods);
     }
     async execute(request) {
         const compiled = this.compile(request);

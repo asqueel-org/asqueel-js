@@ -1,6 +1,6 @@
 // Python hierarchical.py / table_behaviors.py, inside the write transaction.
 import {equal, quote} from './sqlite.js';
-import {compileWrite, keyColumns} from './write-compiler.js';
+import {recordPlan, keyColumns} from './record-input.js';
 import {names} from './structures.js';
 
 export const behavior = (table, name) => {
@@ -163,7 +163,7 @@ export async function completeLinkedInsert(db, table, record, before, options) {
         if (get(record, name) != null) { await updateLinked(db, table, record, name, before); continue; }
         await insertLinked(db, table, record, name);
         if (get(record, name) == null) throw new Error('The database did not return the linked hierarchy master key');
-        await db._executeCompiled(compileWrite(table, 'update', {[table.a.pkey]: record[table.a.pkey], [name]: record[name]},
+        await db._executeCompiled(recordPlan(db, table, 'update', {[table.a.pkey]: record[table.a.pkey], [name]: record[name]},
             {environment: db.environment(), ignore_partition: options.ignore_partition ?? false}));
     }
 }

@@ -1,3 +1,4 @@
+import {pythonPlan} from './native-plan.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assertSameSource} from './source-parity.js';
@@ -13,8 +14,8 @@ test('PERIOD model/migrate match independent Python', () => {
 });
 for (const c of oracle.cases) test(`Period SQL/parameters exactly match Python: ${c.name}`, () => {
     const before = structuredClone(c.request), source = model.toTytx();
-    assert.deepEqual(model.queries().compile(c.request), c.compiled);
-    assert.deepEqual(model.queries().compile(c.request), c.compiled);
+    assert.deepEqual(pythonPlan(model.queries().compile(c.request), c.compiled), c.compiled);
+    assert.deepEqual(pythonPlan(model.queries().compile(c.request), c.compiled), c.compiled);
     assert.deepEqual(c.request, before);
     assert.equal(model.toTytx(), source);
 });
@@ -36,9 +37,9 @@ test('PERIOD decodes with the toolbox parser and refreshes each compilation', ()
     const query = model.queries(null, {environment});
     const {environment: ignored, ...request} = relative.request;
     request.where += ' OR #PERIOD($issued,period)';
-    assert.equal(query.compile(request).params.period_from, '2026-10-21');
+    assert.equal(query.compile(request).params.__asq_p0_period_from, '2026-10-21');
     environment.workdate = '2026-10-22';
-    assert.equal(query.compile(request).params.period_from, '2026-10-22');
+    assert.equal(query.compile(request).params.__asq_p0_period_from, '2026-10-22');
 });
 test('PERIOD has no runtime parser option', () => {
     assert.doesNotThrow(() => model.queries().compile({operation: 'select', table: 'period.event', columns: '$id'}));

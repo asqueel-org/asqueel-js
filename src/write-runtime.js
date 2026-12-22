@@ -1,6 +1,6 @@
 // SQLite application write cycle, ported from Python db_write/table_crud/table_triggers.
 import {own, record as requireRecord} from './sql-expressions.js';
-import {compileWrite, keyColumns, keyValues, partition, guardPartition} from './write-compiler.js';
+import {recordPlan, keyColumns, keyValues, partition, guardPartition} from './record-input.js';
 import {behavior, lockBehaviors, behaviorTrigger, finishBehaviors, completeLinkedInsert} from './table-behaviors.js';
 import {checkRelatedCapabilities, deleteRelated, archiveRelated, updateRelated} from './related-writes.js';
 import {RecordNotFoundError, UnsupportedFeatureError} from './query-errors.js';
@@ -197,7 +197,7 @@ export async function writeRecord(db, table, operation, input, options) {
         await fieldTriggers(db, table, 'onDeleting', values);
         await hook(context, 'trigger_onDeleting', values);
         await deleteRelated(db, table, original);
-        await db._executeCompiled(compileWrite(table, operation, original, {...options, environment}));
+        await db._executeCompiled(recordPlan(db, table, operation, original, {...options, environment}));
         const count = await db._executeCompiled({sql: 'SELECT changes() AS n', params: {}});
         if (count[0].n !== 1) throw new RecordNotFoundError(`${table.key}: DELETE removed ${count[0].n} rows instead of 1`);
         await fieldTriggers(db, table, 'onDeleted', values);
@@ -207,7 +207,7 @@ export async function writeRecord(db, table, operation, input, options) {
     }
     const sqlRecord = operation === 'update' ? Object.fromEntries(Object.entries(values).filter(([name]) => !own(table.columns.get(name)?.a ?? {}, 'sql_generatedExpression'))) : values;
     const beforeSql = structuredClone(values);
-    const rows = await db._executeCompiled(compileWrite(table, operation, sqlRecord, {...options, environment}));
+    const rows = await db._executeCompiled(recordPlan(db, table, operation, sqlRecord, {...options, environment}));
     Object.assign(values, rows[0] ?? {});
     if (operation === 'insert') await completeLinkedInsert(db, table, values, beforeSql, options);
     else await updateRelated(db, table, values, old);

@@ -1,5 +1,5 @@
 import {record} from './sql-expressions.js';
-import {compileWrite} from './write-compiler.js';
+import {recordPlan} from './record-input.js';
 import {assignImportKeys} from './write-runtime.js';
 import {readRecords, isFileSource} from './table-io.js';
 import {adaptRecord, sqliteImportRecord} from './import-values.js';
@@ -23,7 +23,7 @@ export async function sqlInsert(db, table, source, options) {
     async function batch(rows) {
         await assignImportKeys(db, table, rows);
         // Python builds the entire block before executing its consecutive SQL groups.
-        const compiled = rows.map(row => compileWrite(table, 'insert', sqliteImportRecord(row), settings));
+        const compiled = rows.map(row => recordPlan(db, table, 'insert', sqliteImportRecord(row), settings));
         for (const query of compiled) await db._executeCompiled(query);
     }
     if (file) {
@@ -43,7 +43,7 @@ export async function sqlInsert(db, table, source, options) {
     }
     const values = await adapted(source, 1);
     await assignImportKeys(db, table, [values]);
-    const rows = await db._executeCompiled(compileWrite(table, 'insert', sqliteImportRecord(values), {...settings, returningRows: true}));
+    const rows = await db._executeCompiled(recordPlan(db, table, 'insert', sqliteImportRecord(values), {...settings, returningRows: true}));
     Object.assign(values, rows[0] ?? {});
     return values;
 }
