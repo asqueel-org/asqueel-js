@@ -9,6 +9,7 @@ on:
       - 'scripts/check-package.mjs'
       - 'scripts/package-smoke.mjs'
       - 'scripts/verify-published.mjs'
+      - 'scripts/verify-archive.mjs'
       - 'package.json'
       - 'package-lock.json'
   workflow_dispatch:
@@ -28,13 +29,17 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24'
+          node-version: '26.15.1'
           package-manager-cache: false
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: '1.3.14'
+          bun-version: '1.5.0'
+      - run: npm install --global npm@12.2.3
+      - name: Monitor package disk use
+        run: |
+          (while true; do df -k / | tail -1 | awk '{print $3}' >> "$RUNNER_TEMP/usage"; sleep 2; done) </dev/null >/dev/null 2>&1 &
       - name: Verify release metadata
         run: |
           node --input-type=module <<'JS'
@@ -64,14 +69,40 @@ jobs:
           test -s release-notes.md || { echo "CHANGELOG.md has no section for $version"; exit 1; }
       - run: npm ci
       - run: npm run update:tools
-      - name: Pack once and verify the installed archive
+      - name: Pack the candidate once
+        if: github.ref_type != 'tag'
         run: |
           mkdir dist
           npm pack --ignore-scripts --json --pack-destination dist > pack.json
+      - name: Retrieve the exact archive from the reviewed build
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          metadata=$(git for-each-ref --format='%(contents)' "$GITHUB_REF")
+          run=$(echo "$metadata" | sed -n 's/^Build-Run: //p')
+          tree=$(echo "$metadata" | sed -n 's/^Build-Tree: //p')
+          digest=$(echo "$metadata" | sed -n 's/^SHA256: //p')
+          [[ "$run" =~ ^[0-9]+$ && "$tree" == "$(git rev-parse HEAD^{tree})" && "$digest" =~ ^[a-f0-9]{64}$ ]]
+          gh run download "$run" -n npm-package -D "$RUNNER_TEMP/approved"
+          cd "$RUNNER_TEMP/approved"
+          files=(dist/*.tgz)
+          [[ ${#files[@]} == 1 && -f "${files[0]}" && ! -L "${files[0]}" ]]
+          echo "$digest  ${files[0]}" | sha256sum --check
+          mkdir "$GITHUB_WORKSPACE/dist"
+          cp "${files[0]}" "$GITHUB_WORKSPACE/dist/"
+          cp pack.json "$GITHUB_WORKSPACE/"
+      - name: Verify the installed archive and its registry integrity
+        run: |
+          sha256sum dist/*.tgz
+          node --input-type=module -e 'import {readPackReport, verifyArchive} from "./scripts/verify-archive.mjs"; verifyArchive(process.argv[1], readPackReport("pack.json"))' dist/*.tgz
           node scripts/check-package.mjs dist/*.tgz
+      - if: always()
+        run: awk 'NR==1 {b=$1} $1>p {p=$1} END{print "Peak extra KiB",p-b}' "$RUNNER_TEMP/usage"
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: npm-package
+          retention-days: 7
           path: |
             dist/*.tgz
             pack.json
@@ -114,15 +145,15 @@ jobs:
               await new Promise(resolve => setTimeout(resolve, 10000));
             }
             throw new Error('Main CI did not succeed within 15 minutes');
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24'
+          node-version: '26.15.1'
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: '1.3.14'
-      - run: npm install --global npm@11.21.0
+          bun-version: '1.5.0'
+      - run: npm install --global npm@12.2.3
       - uses: actions/download-artifact@v8.0.2
         with:
           name: npm-package

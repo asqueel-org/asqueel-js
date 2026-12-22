@@ -59,6 +59,32 @@ the key is `StateName` instead. Use distinct aliases for unambiguous row access.
 `await query.fetch()` returns a list of row objects, or `[]`.
 A null value keeps its key.
 
+## Schema migrations with Rust
+
+On Node.js and Bun, install the engine alongside the JS package.
+
+```sh
+npm install @asqueel/asqueel-js @asqueel/asqueel-migration-engine@0.5
+```
+
+With the model from the example above and an existing SQLite file:
+
+```js
+import {databaseFor} from '@asqueel/asqueel-js/migration';
+
+const db = await databaseFor('sqlite', {dbname: 'notes.db'}, {
+  engine: 'rust', applicationSchemas: ['main']
+});
+const structure = model.toMigration();
+const plan = await db.migrationPlan(structure);
+console.log(plan.sql);
+// After reviewing the SQL, apply the same plan.
+await db.migrate(structure, {expectedPlan: plan});
+```
+
+The [native migration API](docs/guide/installation.md#native-migrations) requires the
+engine on Linux x64 (glibc) or macOS arm64. Browser SQLite runs without native code.
+
 ## What it does
 
 - **Models** with the Python grammar: packages, tables, relations, formulas, options,
@@ -71,7 +97,7 @@ A null value keeps its key.
 - **Offline**: CSV/JSON/TYTX imports, Python → browser → Python snapshots, a single
   HTML file that works from `file://`.
 
-Asqueel JS 0.2.0 is experimental: see
+Asqueel JS is experimental: see
 [status and limitations](https://asqueel-js.readthedocs.io/en/latest/reference/limitations.html).
 
 ## Documentation

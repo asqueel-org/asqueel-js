@@ -2,8 +2,8 @@
   "projectionCommit": "b1f38a065044c069c33625835387be3ea6d00369",
   "coreCommit": "408f8afa7f2647cb11f54413d178b146a6a5b5b6",
   "coreVersion": "0.10.0",
-  "migrationVersion": "0.4.0",
-  "buildersVersion": "0.30.0",
-  "bagVersion": "0.28.0",
-  "tytxVersion": "0.16.4"
+  "migrationVersion": "0.7.1",
+  "buildersVersion": "0.32.0",
+  "bagVersion": "0.33.0",
+  "tytxVersion": "0.16.5"
 }

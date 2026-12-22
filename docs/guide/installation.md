@@ -8,6 +8,46 @@ The package is plain ES modules. It contains the model, the compiler, the SQLite
 migrator, the runtime adapters and the grammar exported from Python. It does not
 need Python and has no build step.
 
+## Native migrations
+
+```sh
+npm install @asqueel/asqueel-js @asqueel/asqueel-migration-engine@0.5
+```
+
+Use the `@asqueel/asqueel-js/migration` entry point on Node.js or Bun.
+The native engine supports Linux x64 with glibc and macOS arm64. It accepts
+`sqlite`, `postgres`, `duckdb`, `mysql` and `mssql`. Install the matching native
+optional dependencies of the engine. A missing or incompatible binding raises
+`SqlMigrationError`. The built-in browser SQLite path remains available separately.
+
+This example uses a connection owned by the caller and an existing Asqueel model.
+
+```js
+import {DatabaseSync} from 'node:sqlite';
+import {databaseFor, nodeSqliteSession} from '@asqueel/asqueel-js/migration';
+
+const connection = new DatabaseSync('notes.db');
+try {
+  const db = await databaseFor('sqlite', {dbname: 'notes.db'}, {
+    engine: 'rust', applicationSchemas: ['main'],
+    connection: nodeSqliteSession(connection)
+  });
+  const structure = model.toMigration();
+  const plan = await db.migrationPlan(structure, {analyze: true});
+  console.log(plan.sql);
+  // After review, a changed plan raises StaleMigrationPlan.
+  const result = await db.migrate(structure, {expectedPlan: plan});
+  console.log(result.remaining.empty);
+} finally {
+  connection.close();
+}
+```
+
+Use `bunSqliteSession(database)` for Bun SQLite or `pgSession(client)` for
+a dedicated PostgreSQL client. Keep that connection for the whole call.
+If a transaction is already open, its commit or rollback remains the caller's
+responsibility. Omit `connection` for engine-owned connections.
+
 ## Requirements
 
 - Node.js 22.13 or later (`node:sqlite`), or Bun.

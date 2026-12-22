@@ -7,10 +7,10 @@ The test suite compares Asqueel JS with a pinned Python reference.
 |---|---|
 | asqueel | 0.10.0, commit `408f8af` (release tag `v0.10.0`) |
 | Public projection names | 0.10.13, commit `b1f38a0` (release tag `v0.10.13`) |
-| asqueel-migration | 0.4.0 |
-| genro-builders | 0.30.0 |
-| genro-bag | 0.28.0 |
-| genro-tytx | 0.16.4 |
+| asqueel-migration | 0.7.1 |
+| genro-builders | 0.32.0 |
+| genro-bag | 0.33.0 |
+| genro-tytx | 0.16.5 |
 | genro-toolbox (Python) / `@genrojs/toolbox` (JS) | 0.18.0 / 0.19.0 |
 
 CI checks out both Asqueel commits and installs the exact releases of
