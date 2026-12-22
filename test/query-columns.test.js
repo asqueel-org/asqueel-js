@@ -107,3 +107,21 @@ test('Rust is mandatory for normal queries and cannot be replaced by a JS factor
     assert.throws(() => db.table('app.city').query('$missing'), /missing/i);
     assert.equal(db.readCompiler.nativeCalls, 3);
 });
+
+test('SQLite inserts, updates and deletes must each use Rust', () => {
+    const db = defineModel(metadata).queries();
+    for (const [i, operation] of ['insert', 'update', 'delete'].entries()) {
+        const {sql} = db.compile({table: 'app.city', operation, values: {id: 3}});
+        assert.ok(sql.startsWith(operation.toUpperCase()));
+        assert.equal(db.readCompiler.nativeCalls, i + 1);
+    }
+});
+
+test('reject multiple statements and preserve quoted ILIKE and semicolons', () => {
+    const db = defineModel(metadata).queries();
+    const table = db.table('app.city');
+    assert.throws(() => table.query({columns:'$id',where:'$id=1; SELECT 1'}), /single statement/);
+    const q = table.query({columns:"'ILIKE; test' AS example", where:"'A' ILIKE 'a'"});
+    assert.match(q.compiled.sql, /'ILIKE; test'/);
+    assert.match(q.compiled.sql, /'A' LIKE 'a'/);
+});

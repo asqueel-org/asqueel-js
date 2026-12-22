@@ -13,9 +13,10 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const expected = JSON.parse(readFileSync(join(root, 'package.json')));
 const consumer = mkdtempSync(join(tmpdir(), 'asqueel-package-'));
 try {
+  const compiler = process.argv[3] ? [resolve(process.argv[3])] : [];
   const target = spec.endsWith('.tgz') ? resolve(spec) : spec;
   execFileSync('npm', ['install', '--prefix', consumer, '--ignore-scripts', '--no-audit',
-    '--no-fund', '--save-exact', '--registry=https://registry.npmjs.org', target], {stdio: 'inherit'});
+    '--no-fund', '--save-exact', '--registry=https://registry.npmjs.org', target, ...compiler], {stdio: 'inherit'});
   const installed = JSON.parse(readFileSync(join(consumer, 'node_modules', expected.name, 'package.json')));
   assert.equal(installed.name, expected.name);
   assert.equal(installed.version, expected.version);

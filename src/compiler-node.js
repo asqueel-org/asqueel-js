@@ -1,9 +1,11 @@
 import {createRequire} from 'node:module';
+import {isAbsolute} from 'node:path';
 
 const require = createRequire(import.meta.url);
 
 export function openCompiler(source) {
     let entry = process.env.ASQUEEL_RAW_ADDON;
+    if (entry && (!isAbsolute(entry) || !entry.endsWith('.node'))) throw new TypeError('Expected a native .node addon');
     if (!entry) {
         try {
             entry = require.resolve('@asqueel/asqueel-compiler');

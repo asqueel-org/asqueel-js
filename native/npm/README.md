@@ -1,17 +1,8 @@
-# Asqueel native read compiler
+# Asqueel Rust compiler
 
-Optional peer for the Rust read path in Asqueel JS. This candidate contains
-the Node-API adapter and the matching Rust shared library for Linux x64
-(glibc, built on Ubuntu 22.04) and macOS arm64 (deployment target macOS 15).
-Install both candidate tarballs together. No install script, compiler,
-Python runtime or network download is required by the native binding.
+Required by Asqueel JS for query compilation. Node and Bun use the Node-API
+adapter for Linux x64 (glibc) or macOS arm64. Browser bundles use the
+embedded WebAssembly module built from the same source revision.
 
-```js
-import {rustRaw} from '@asqueel/asqueel-js/rust';
-const db = model.queries(adapter, {readCompiler: rustRaw});
-const rows = await db.table('app.customer').query('$id,$name').fetch();
-```
-
-The native entry uses the asqueel-rust-raw/1 ABI. It is for Node and Bun.
-Use the normal JS entry in a browser. Missing or incompatible native code
-raises an error when the application requests Rust reads.
+Install both candidate archives together. Create a query session with
+`model.queries(adapter)`. A missing or incompatible compiler raises an error.

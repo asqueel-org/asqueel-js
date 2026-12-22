@@ -1,15 +1,16 @@
-# Native read compiler candidates
+# Rust compiler candidates
 
 Run the compiler packaging workflow on hosted runners. The compiler source
 is maintained in asqueel-rs. The Python native snapshot identifies the
 same source by SHA-256. Compile once per target, put raw.node and its
 matching shared library under native/npm/prebuilds/<platform>-<arch>/,
+embed the matching wasm32-wasip1 build using node native/embed-wasm.mjs PATH,
 then use node native/pack.mjs with an empty output directory.
 The pack step checks the ABI peer version and the tarball contents.
 Keep both tarballs and SHA256SUMS together. Promote only the exact
 archives installed by the consumer tests after approval.
 
-The optional peer is separate from the migration engine. Local compiler
+The required compiler peer is separate from the migration engine. Local compiler
 developers may point ASQUEEL_RAW_ADDON at an absolute raw.node path.
 The installed-package tests remove this override, test missing-peer
 behavior and run the same application against the packaged library.

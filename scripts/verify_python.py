@@ -72,6 +72,10 @@ assert behaviors == json.loads((ROOT / 'test/fixtures/behaviors.json').read_text
 assert hooks == json.loads((ROOT / 'test/fixtures/hooks.json').read_text()), 'Hook fixtures differ from live Python'
 for name, filename in [('base', 'queries.json'), ('features', 'query-features.json'), ('reads', 'reads.json'), ('subqueries', 'subqueries.json'), ('callbacks', 'callbacks.json'), ('macros', 'macros.json'), ('periods', 'periods.json')]:
     assert queries[name] == json.loads((ROOT / 'test/fixtures' / filename).read_text()), f'{filename} differs from live Python'
+# Keep the independent Python 0.10.0 fixtures and their provenance above.
+# Apply only the documented changes to the query contract before comparison.
+current_queries = json.loads(subprocess.check_output(
+    ['node', str(ROOT/'scripts/current_query_contract.js')], cwd=ROOT, text=True, input=json.dumps(queries)))
 for runtime in ('node','bun'):
     rendered=json.loads(subprocess.check_output([runtime,str(ROOT/'scripts/render_models.js')],cwd=ROOT,text=True))
     assert comparable(rendered['cases'])==comparable(expected), f'{runtime}: composed source or migration differs from live Python'
@@ -86,8 +90,8 @@ for runtime in ('node','bun'):
     assert actual=={n:{k:s[k] for k in ('desired','actual')} for n,s in sqlite.items()},f'{runtime}: SQLite migration/catalog differs'
     print(f'{runtime}: {len(expected)} source/migrate cases, {len(models)} independently authored examples, 2 real SQLite migrations match Python; every JavaScript source loads in Python')
     actual=json.loads(subprocess.check_output([runtime,str(ROOT/'scripts/render_queries.js')],cwd=ROOT,text=True))
-    assert comparable(actual) == comparable(queries), f'{runtime}: query source, SQL, parameters or SQLite results differ from live Python'
-    print(f'{runtime}: {sum(len(q["cases"]) for q in queries.values())} query/CRUD cases match live Python SQL, parameters and SQLite results')
+    assert comparable(actual) == comparable(current_queries), f'{runtime}: query source, SQL, parameters or SQLite results differ from live Python'
+    print(f'{runtime}: {sum(len(q["cases"]) for q in queries.values())} query/CRUD cases match the migrated Python contract and SQLite results')
     actual=json.loads(subprocess.check_output([runtime,str(ROOT/'scripts/render_hooks.js')],cwd=ROOT,text=True))
     assert comparable(actual) == comparable(hooks), f'{runtime}: application write cycle differs from live Python'
     print(f'{runtime}: {len(hooks["cases"])} sys_fields/hook cycles match live Python records, events, DML, rollback and stored rows')

@@ -85,20 +85,22 @@ await db.migrate(structure, {expectedPlan: plan});
 The [native migration API](docs/guide/installation.md#native-migrations) requires the
 engine on Linux x64 (glibc) or macOS arm64. Browser SQLite runs without native code.
 
-### Optional Rust read compiler (candidate)
+### Required Rust compiler
 
-Install the matching `@asqueel/asqueel-compiler` candidate alongside Asqueel JS
-on Linux x64 (glibc) or macOS arm64. Select it explicitly for Node or Bun.
+Install the matching `@asqueel/asqueel-compiler` and Asqueel JS candidate
+tarballs together. The standard query API uses the shared Rust compiler
+for reads, counts, composition and SQLite record writes.
 
 ```js
-import {rustRaw} from '@asqueel/asqueel-js/rust';
-const db = model.queries(adapter, {readCompiler: rustRaw});
+const db = model.queries(adapter);
 const rows = await db.table('app.customer').query('$id,$name').fetch();
 ```
 
-This path compiles reads without optimization. Missing native support raises
-an error. Omit the option for the default JavaScript compiler. Browser builds
-and the migration engine remain independent.
+Node.js and Bun use Node-API on Linux x64 (glibc) and macOS arm64.
+Browser workers use the same Rust sources compiled to WebAssembly.
+Compilation fails explicitly when the binding is missing or incompatible.
+There is no JavaScript compiler or runtime compiler selector. PostgreSQL
+remains read-only in JS. Migration has its own engine.
 
 ## What it does
 
