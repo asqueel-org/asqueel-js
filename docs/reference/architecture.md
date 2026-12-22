@@ -1,7 +1,8 @@
 # Architecture
 
-One ES module package with separate entry points per runtime. The boundaries are
-modules and contracts, not separate packages.
+The JavaScript package selects a runtime entry point for the required
+`@asqueel/asqueel-compiler` peer. This package contains the native Rust
+bindings and an offline WebAssembly build.
 
 ## Data path
 
@@ -13,8 +14,9 @@ flowchart TD
     P --> M[DbModel]
     P --> J[migration.js<br/>structure-1.0]
     J --> S[sqlite.js<br/>plan and apply]
-    M --> Q[queries.js<br/>select and write compilers]
-    Q --> A[adapter]
+    M --> Q[queries.js and record-input.js]
+    Q --> R[Rust compiler via Node-API or WebAssembly]
+    R --> A[adapter]
     S --> A
 ```
 
