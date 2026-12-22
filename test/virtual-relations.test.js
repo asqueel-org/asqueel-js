@@ -30,5 +30,9 @@ test('virtual navigation cannot execute an ordinary join with the same column na
     const b=defineModel(virtualRelations),t=b.node('db.packages.app.tables.item');
     b.node('db.packages.app.tables.item.columns.customer_id.relation_0').setAttr({name:'owner'});
     t.virtualRelation({name:'customer_id',table:'app.customer',condition:'$id=:var_id',var_id:'$id'});
-    const queries=b.queries();for(const p of ['@customer_id.name','@selected.name'])assert.throws(()=>queries.compile({operation:'select',table:'app.item',columns:p}),/virtualRelation/);
+    const queries=b.queries();
+    for (const name of ['customer_id', 'selected']) {
+        assert.throws(() => queries.compile({operation:'select',table:'app.item',columns:'@'+name+'.name'}),
+            {message: 'Relation @'+name+' not found'});
+    }
 });

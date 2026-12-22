@@ -22,7 +22,7 @@ for (const cwd of [dir, root]) {
         '--pack-destination', out], {cwd, encoding: 'utf8'}));
     const files = tar.files.map(f => f.path);
     if (cwd === dir) {
-        assert.deepEqual(files.sort(), [...binaries, 'index.cjs', 'package.json', 'LICENSE',
+        assert.deepEqual(files.sort(), [...binaries, 'wasm.mjs', 'index.cjs', 'package.json', 'LICENSE',
             'NOTICE', 'README.md'].sort());
     } else {
         assert(files.includes('src/rust-raw.js'));

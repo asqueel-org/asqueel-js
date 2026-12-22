@@ -1,6 +1,6 @@
 // Physical incoming relations: application update/delete cascades and archiving.
 import {behaviorRows} from './table-behaviors.js';
-import {keyColumns} from './write-compiler.js';
+import {keyColumns} from './record-input.js';
 import {UnsupportedFeatureError} from './query-errors.js';
 
 function referenceValue(record, field) {
@@ -59,7 +59,7 @@ export async function archiveRelated(db, table, record, timestamp) {
         if (!deletion) continue;
         // Python's query.update keeps partition filtering and the table's default ordering.
         const rows = await behaviorRows(db, related, {where: `$${field} = :pid`,
-            sqlparams: {pid: referenceValue(record, j.one_relation.split('.')[2])}, ignore_partition: false, order_by: undefined});
+            sqlparams: {pid: referenceValue(record, j.one_relation.split('.')[2])}, ignore_partition: false});
         for (const old of rows) await db.table(related.key).update({...old, [deletion]: timestamp}, {old_record: old});
     }
 }

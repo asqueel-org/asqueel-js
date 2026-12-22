@@ -1,7 +1,8 @@
 # Architecture
 
-One ES module package with separate entry points per runtime. The boundaries are
-modules and contracts, not separate packages.
+The JavaScript package selects a runtime entry point for the required
+`@asqueel/asqueel-compiler` peer. This package contains the native Rust
+bindings and an offline WebAssembly build.
 
 ## Data path
 
@@ -13,8 +14,9 @@ flowchart TD
     P --> M[DbModel]
     P --> J[migration.js<br/>structure-1.0]
     J --> S[sqlite.js<br/>plan and apply]
-    M --> Q[queries.js<br/>select and write compilers]
-    Q --> A[adapter]
+    M --> Q[queries.js and record-input.js]
+    Q --> R[Rust compiler via Node-API or WebAssembly]
+    R --> A[adapter]
     S --> A
 ```
 
@@ -27,8 +29,9 @@ flowchart TD
 4. `migration.js` renders the same prepared source as `structure-1.0`, as the Python
    `SqlMigrationRenderer` does; `structures.js` ports the asqueel-migration factories.
 5. `sqlite.js` reads the real catalog and plans and applies the supported differences.
-6. `queries.js`, `select-compiler.js` and `write-compiler.js` compile requests;
-   `write-runtime.js` and `table-behaviors.js` run the application write cycle.
+6. `queries.js` and `record-input.js` prepare requests for Rust. The compiler
+   runs via Node-API in Node and Bun and via WebAssembly in browsers.
+   The modules `write-runtime.js` and `table-behaviors.js` run the application write cycle.
 7. An adapter runs the SQL on the SQLite engine of the runtime.
 
 Name resolution is shared by queries and migrations. The authored source is never

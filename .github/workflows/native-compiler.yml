@@ -74,6 +74,19 @@ jobs:
           path: '*.tar.gz'
           retention-days: 1
       - if: runner.os == 'Linux'
+        name: Build the offline compiler from the same Rust sources
+        run: |
+          rustup target add wasm32-wasip1
+          cargo build --locked --release --target wasm32-wasip1 --manifest-path asqueel-rs/bindings/Cargo.toml --lib
+          cp "$CARGO_TARGET_DIR/wasm32-wasip1/release/asqueel_raw.wasm" .
+          sha256sum asqueel_raw.wasm
+      - uses: actions/upload-artifact@v7.0.2
+        if: runner.os == 'Linux'
+        with:
+          name: drivers-wasm
+          path: asqueel_raw.wasm
+          retention-days: 1
+      - if: runner.os == 'Linux'
         run: |
           python -m pip install pytest
           (cd asqueel && python -m pytest --noconftest -o addopts= -q tests/test_compiler_snapshot.py)
@@ -102,6 +115,7 @@ jobs:
           for f in linux-x64 darwin-arm64; do
             tar -xzf "$f.tar.gz" -C asqueel-js/native/npm prebuilds
           done
+          node asqueel-js/native/embed-wasm.mjs asqueel_raw.wasm
           cd asqueel-js
           [[ "$JS_CANDIDATE" =~ ^[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]]
           npm pkg set version="$JS_CANDIDATE"

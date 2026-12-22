@@ -1,3 +1,4 @@
+import {expectedPlan, pythonPlan} from './native-plan.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assertSameSource} from './source-parity.js';
@@ -13,7 +14,8 @@ test('compiler callback model and migrate JSON match independent Python', () => 
 });
 for (const c of oracle.cases) test(`Compiler callback SQL/parameters/calls match Python: ${c.name}`, () => {
     const before = structuredClone(c.request), source = model.toTytx(), events = [];
-    assert.deepEqual(model.queries(null, {methods: compilerMethods(events)}).compile(c.request), c.compiled);
+    const expected = expectedPlan(c);
+    assert.deepEqual(pythonPlan(model.queries(null, {methods: compilerMethods(events)}).compile(c.request), expected), expected);
     assert.deepEqual(events, c.events);
     assert.deepEqual(c.request, before);
     assert.equal(model.toTytx(), source);
@@ -43,7 +45,7 @@ test('dynamic columns cache belongs to the environment, definitions to the compi
     events.length = 0; environment.factor = 5;
     const second = query.compile(request);
     assert.equal(second.sql, first.sql); // dynamic declaration still uses factor 3
-    assert.equal(second.params.f1_factor, 5); // formula callback runs on every compile
+    assert.equal(second.params.__asq_f1_factor, 5); // formula callback runs on every compile
     assert.deepEqual(events, ['app.owner.scaled', 'app.owner.dynamic_method']);
     const third = query.compile({...request, environment: {factor: 7}});
     assert.match(third.sql, /\* 7/);
@@ -55,4 +57,8 @@ test('runtime compiler methods validate table and handler registration', () => {
     assert.throws(() => model.queries(null, {methods: {'app.owner': {env_x: 2}}}));
 });
 
-test('dynamic cache lifecycle and callbacks match live Python contract', () => assert.deepEqual(callbackCacheProbe(model), oracle.cache));
+test('dynamic cache lifecycle and callbacks match live Python contract', () => {
+    const cases = callbackCacheProbe(model);
+    for (const [i, c] of cases.entries()) c.compiled = pythonPlan(c.compiled, oracle.cache[i].compiled);
+    assert.deepEqual(cases, oracle.cache);
+});

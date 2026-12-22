@@ -103,14 +103,18 @@
   },
   "peerDependencies": {
     "@asqueel/asqueel-migration-engine": "0.5.x",
-    "@asqueel/asqueel-compiler": "0.1.0-rc.1"
+    "@asqueel/asqueel-compiler": "0.1.0-rc.2"
   },
   "peerDependenciesMeta": {
     "@asqueel/asqueel-migration-engine": {
       "optional": true
-    },
-    "@asqueel/asqueel-compiler": {
-      "optional": true
+    }
+  },
+  "imports": {
+    "#compiler": {
+      "node": "./src/compiler-node.js",
+      "bun": "./src/compiler-node.js",
+      "default": "./src/compiler-browser.js"
     }
   }
 }

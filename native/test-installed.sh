@@ -5,17 +5,15 @@ set -euo pipefail
 unset ASQUEEL_RAW_ADDON NODE_PATH
 (cd "$DIST" && shasum -a 256 -c SHA256SUMS)
 echo '{"name":"asqueel-consumer","private":true,"type":"module"}' > package.json
-npm install --ignore-scripts --no-audit --no-fund "$DIST"/asqueel-asqueel-js-*.tgz
+npm install --ignore-scripts --no-audit --no-fund "$DIST"/asqueel-asqueel-js-*.tgz "$DIST"/asqueel-asqueel-compiler-*.tgz
+npm ls --depth=0
+mv node_modules/@asqueel/asqueel-compiler ./unavailable
 node --input-type=module <<'JS'
 import assert from 'node:assert/strict';
 import {rustRaw} from '@asqueel/asqueel-js/rust';
-assert.throws(() => rustRaw('', 'sqlite'), /optional @asqueel\/asqueel-compiler/);
+assert.throws(() => rustRaw('', 'sqlite'), /Missing required Rust compiler/);
 JS
-node --test test/query-columns.test.js test/composed-reads.test.js
-bun test test/query-columns.test.js test/composed-reads.test.js
-npm install --ignore-scripts --no-audit --no-fund "$DIST"/asqueel-asqueel-compiler-*.tgz
-npm ls --depth=0
-export ASQUEEL_TEST_READ_COMPILER=rust_raw
+mv ./unavailable node_modules/@asqueel/asqueel-compiler
 node --test test/query-columns.test.js test/composed-reads.test.js
 bun test test/query-columns.test.js test/composed-reads.test.js
 target=$(node -p "process.platform + '-' + process.arch")

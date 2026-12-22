@@ -1,3 +1,4 @@
+import {pythonPlan, expectedPlan} from '../test/native-plan.js';
 import {openBrowserSQLite} from '../src/adapters/browser-sqlite.js';
 import {defineModel} from '../src/index.js';
 import {equal, migrateSQLite} from '../src/sqlite.js';
@@ -15,7 +16,7 @@ export async function readChecks() {
         checks.push('Read model and migration JSON identical to the independent Python recipe');
         const query = model.queries(db);
         for (const c of oracle.cases) {
-            if (!equal(query.compile(c.request), c.compiled)) throw new Error(`Read SQL/parameters differ: ${c.name}`);
+            if (!equal(pythonPlan(query.compile(c.request), c.compiled), expectedPlan(c))) throw new Error(`Read SQL/parameters differ: ${c.name}`);
             if (!equal(await query.execute(c.request), c.rows)) throw new Error(`Read results differ: ${c.name}`);
         }
         checks.push(`${oracle.cases.length} read cases: SQL, parameters and Python results identical on WASM (var_*, #THIS, #ENV, composite keys)`);

@@ -1,10 +1,12 @@
+import {pythonPlan, expectedPlan, currentCorpus} from '../test/native-plan.js';
 import {openBrowserSQLite} from '../src/adapters/browser-sqlite.js';
 import {defineModel} from '../src/index.js';
 import {equal, migrateSQLite} from '../src/sqlite.js';
 import {sourceRows} from '../src/source-bag.js';
 import {subqueries} from '../examples/subqueries.js';
-import oracle from '../test/fixtures/subqueries.json' with {type: 'json'};
+import legacy from '../test/fixtures/subqueries.json' with {type: 'json'};
 
+const oracle = currentCorpus(legacy);
 export async function subqueryChecks() {
     const id = `asqueel-subquery-test-${crypto.randomUUID()}`, checks = [];
     const model = defineModel(subqueries);
@@ -15,10 +17,10 @@ export async function subqueryChecks() {
         checks.push('Subquery model, inverse/virtual relations and migration JSON identical to Python');
         const query = model.queries(db);
         for (const c of oracle.cases) {
-            if (!equal(query.compile(c.request), c.compiled)) throw new Error(`Subquery SQL/parameters differ: ${c.name}`);
+            if (!equal(pythonPlan(query.compile(c.request), c.compiled), expectedPlan(c))) throw new Error(`Subquery SQL/parameters differ: ${c.name}`);
             if (!equal(await query.execute(c.request), c.rows)) throw new Error(`Subquery results differ: ${c.name}`);
         }
-        checks.push(`${oracle.cases.length} subqueries/aggregations: SQL, parameters and results identical to Python (EXISTS, scalar, aggr, join, JSON, virtualRelation)`);
+        checks.push(`${oracle.cases.length} subqueries/aggregations: SQL, parameters and results identical to Python (EXISTS, scalar, aggregate, join, JSON, virtualRelation)`);
         for (const c of oracle.errors) {
             let rejected = false;
             try { query.compile(c.request); } catch { rejected = true; }

@@ -1,3 +1,4 @@
+import {pythonPlan, expectedPlan} from '../test/native-plan.js';
 import {openBrowserSQLite} from '../src/adapters/browser-sqlite.js';
 import {defineModel} from '../src/index.js';
 import {equal, migrateSQLite} from '../src/sqlite.js';
@@ -15,7 +16,7 @@ export async function periodChecks() {
         checks.push('Period model and migration JSON identical to Python');
         const query = model.queries(db);
         for (const c of oracle.cases) {
-            if (!equal(query.compile(c.request), c.compiled)) throw new Error(`Period SQL/parameters differ: ${c.name}`);
+            if (!equal(pythonPlan(query.compile(c.request), c.compiled), expectedPlan(c))) throw new Error(`Period SQL/parameters differ: ${c.name}`);
             if (!equal(await query.execute(c.request), c.rows)) throw new Error(`Period results differ: ${c.name}`);
         }
         checks.push(`${oracle.cases.length} #PERIOD cases: SQL, parameters and results identical to Python (@genrojs/toolbox parser, Italian/English, relative dates, open ranges, formulas and subqueries)`);

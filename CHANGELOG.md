@@ -8,9 +8,11 @@ All notable changes to asqueel-js are recorded here. The format follows
 
 ### Added
 
-- Opt in to the shared Rust read compiler on Node and Bun with the separate
-  native compiler peer. Support CTEs on the native path and verify installed
-  packages against Python, Rust and handwritten SQL.
+- Require the shared Rust compiler for queries and SQLite record statements.
+  Node and Bun use Node-API. Browser workers use WebAssembly offline.
+  Remove the JavaScript compiler and the readCompiler option.
+- Support CTEs and composed PostgreSQL reads. Use aggregate() for inverse
+  aggregates and reserve the __asq_ prefix for generated parameters.
 
 ## [0.10.2] — 2026-12-22
 

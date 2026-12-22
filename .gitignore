@@ -16,3 +16,4 @@ docs/_build/
 
 # Private working documents
 temp/
+native/npm/wasm.mjs

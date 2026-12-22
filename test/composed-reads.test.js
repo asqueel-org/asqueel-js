@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {defineModel} from '@asqueel/asqueel-js';
-import {nativeSQLite, readOptions} from './native-sqlite.js';
+import {nativeSQLite} from './native-sqlite.js';
 
 const SET_OPERATIONS = [['union', 'UNION'], ['unionAll', 'UNION ALL'], ['intersect', 'INTERSECT'], ['except', 'EXCEPT']];
 const TABLES = {
@@ -57,7 +57,7 @@ async function session() {
         await adapter.execute(`CREATE TABLE ${name}(${columns})`);
         await adapter.execute(`INSERT INTO ${name} VALUES ${ROWS[name]}`);
     }
-    return {adapter, db: defineModel(composed).queries(adapter, readOptions)};
+    return {adapter, db: defineModel(composed).queries(adapter)};
 }
 
 const values = rows => rows.map(row => Object.values(row));

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {defineModel} from '@asqueel/asqueel-js';
-import {nativeSQLite, readOptions} from './native-sqlite.js';
+import {nativeSQLite} from './native-sqlite.js';
 
 function metadata(root) {
     const pkg = root.db({name: 'metadata', implementation: 'sqlite'}).packages().package({name: 'app', sqlschema: 'main', sqlprefix: false});
@@ -18,7 +18,7 @@ function metadata(root) {
 test('query.columns describes the ordered result before fetch', async () => {
     const adapter = nativeSQLite();
     try {
-        const table = defineModel(metadata).queries(adapter, readOptions).table('app.city');
+        const table = defineModel(metadata).queries(adapter).table('app.city');
         const columns = '$id, @state.name, @state.name AS StateName, $id AS "City ID", $id + 1 AS next_id';
         const query = table.query({columns, order_by: '$id'});
         const identifier = {name: 'id', dtype: 'I', source: 'app.city.id', name_long: 'Identifier', name_short: null};
@@ -60,7 +60,7 @@ test('relation names distinguish each hop, explicit aliases and physical fields'
             customer.column({name: 'state', dtype: 'T'}).relation({related_column: 'invc.state.code'});
             customer.column({name: '_state_name', dtype: 'T'});
         });
-        const table = model.queries(adapter, readOptions).table('invc.customer');
+        const table = model.queries(adapter).table('invc.customer');
         const query = table.query({columns: '$_state_name,@state.name,@state.name AS state_name,@state.@parent.name', order_by: '$id'});
         const names = ['_state_name', '_at_state_name', 'state_name', '_at_state_at_parent_name'];
         assert.deepEqual(query.columns.map(c => c.name), names);
@@ -82,7 +82,7 @@ test('inspecting SQL and parameters cannot redirect a subsequent fetch', async (
     try {
         await adapter.execute('CREATE TABLE city(id integer)');
         await adapter.execute('INSERT INTO city VALUES (1), (2)');
-        const table = defineModel(metadata).queries(adapter, readOptions).table('app.city');
+        const table = defineModel(metadata).queries(adapter).table('app.city');
         const q = table.query({columns: '$id', where: '$id=:v', sqlparams: {v: 1}});
         const visible = q.compiled;
         visible.params.v = 2;
@@ -91,4 +91,37 @@ test('inspecting SQL and parameters cannot redirect a subsequent fetch', async (
     } finally {
         await adapter.close();
     }
+});
+
+test('Rust is mandatory for normal queries and cannot be replaced by a JS factory', () => {
+    const model = defineModel(metadata);
+    const db = model.queries();
+    assert.throws(() => model.queries(null, {readCompiler: () => ({compile() {}})}), /cannot be replaced/);
+    assert.throws(() => { db.readCompiler = null; }, TypeError);
+    assert.throws(() => { db.readCompiler.compile = () => {}; }, TypeError);
+    const q = db.table('app.city').query('$id');
+    assert.equal(db.readCompiler.nativeCalls, 1);
+    q.compile({}, true);
+    q.cte('cities').query({columns: '$id'}).compile();
+    assert.equal(db.readCompiler.nativeCalls, 3);
+    assert.throws(() => db.table('app.city').query('$missing'), /missing/i);
+    assert.equal(db.readCompiler.nativeCalls, 3);
+});
+
+test('SQLite inserts, updates and deletes must each use Rust', () => {
+    const db = defineModel(metadata).queries();
+    for (const [i, operation] of ['insert', 'update', 'delete'].entries()) {
+        const {sql} = db.compile({table: 'app.city', operation, values: {id: 3}});
+        assert.ok(sql.startsWith(operation.toUpperCase()));
+        assert.equal(db.readCompiler.nativeCalls, i + 1);
+    }
+});
+
+test('reject multiple statements and preserve quoted ILIKE and semicolons', () => {
+    const db = defineModel(metadata).queries();
+    const table = db.table('app.city');
+    assert.throws(() => table.query({columns:'$id',where:'$id=1; SELECT 1'}), /single statement/);
+    const q = table.query({columns:"'ILIKE; test' AS example", where:"'A' ILIKE 'a'"});
+    assert.match(q.compiled.sql, /'ILIKE; test'/);
+    assert.match(q.compiled.sql, /'A' LIKE 'a'/);
 });

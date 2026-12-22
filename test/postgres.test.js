@@ -39,8 +39,8 @@ test('PostgreSQL projects native selectors and binds each named value once', () 
     assert.throws(() => model.queries({dialect: 'sqlite'}), /cannot execute/);
     assert.throws(() => db.compile({table: 'catalog.relation', operation: 'delete', pkey: 1}), /read-only/);
     const relations = db.table('catalog.relation').query({columns: '$name'});
-    assert.throws(() => relations.query({columns: '$name'}).compiled, /Composed reads/);
-    assert.throws(() => relations.union(relations).compiled, /Composed reads/);
+    assert.match(relations.query({columns: '$name'}).compiled.sql, /FROM\s*\(SELECT/i);
+    assert.match(relations.union(relations).compiled.sql, /\bUNION\b/);
 });
 
 test('PostgreSQL reads from real catalogs and recovers after an aborted transaction', {
@@ -58,6 +58,9 @@ test('PostgreSQL reads from real catalogs and recovers after an aborted transact
         };
         assert.deepEqual(await table.query(query).fetch(), [{name: 'pg_class', schema: 'pg_catalog'}]);
         assert.equal(await table.query(query).count(), 1);
+        const hit = table.query(query);
+        assert.deepEqual(await hit.query({columns: '$name'}).fetch(), [{name: 'pg_class'}]);
+        assert.deepEqual(await hit.union(hit).fetch(), [{name: 'pg_class', schema: 'pg_catalog'}]);
         assert.deepEqual(await table.query({...query, sqlparams: {term: '%', names: []}}).fetch(), []);
         assert.equal(await table.query({columns: '$id', where: '$id IN (:ids)', sqlparams: {ids: []}}).exists(), false);
         assert.equal(await table.query({columns: '$id', where: '$id NOT IN :ids', sqlparams: {ids: []}}).exists(), true);

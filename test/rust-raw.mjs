@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {defineModel} from '@asqueel/asqueel-js';
 import {nativeSQLite} from './native-sqlite.js';
-import {rustRaw} from '@asqueel/asqueel-js/rust';
 
 const pg = process.env.PARITY_BACKEND === 'postgres';
 const model = defineModel(root => {
@@ -28,7 +27,7 @@ const adapter = pg
 const fixture = new URL('../../asqueel-rs/bindings/parity/fixture.sql', import.meta.url);
 try {
     if (!pg) await adapter.execute(fs.readFileSync(fixture, 'utf8'));
-    const db = model.queries(adapter, {readCompiler: rustRaw});
+    const db = model.queries(adapter);
     const cases = JSON.parse(fs.readFileSync(0, 'utf8'));
     const results = [];
     for (const {table, ...options} of cases) {
@@ -49,14 +48,14 @@ try {
     assert.deepEqual((await both.fetch()).map(r => r.id), [2, 2, 3, 3]);
     assert.equal(await both.count(), 4);
     assert.equal(calls, cases.length);
-    assert.throws(() => model.queries(adapter, {readCompiler: null}), /compiler factory/);
+    assert.throws(() => model.queries(adapter, {readCompiler: null}), /cannot be replaced/);
     const all = db.table('app.customer').query('$id');
     assert.match(all.compile({}, true).sql, /COUNT\s*\(/i);
     assert.equal(await all.count(), 3);
     const originalAddon = process.env.ASQUEEL_RAW_ADDON;
     try {
         process.env.ASQUEEL_RAW_ADDON = '/missing/asqueel/raw.node';
-        assert.throws(() => model.queries(adapter, {readCompiler: rustRaw}), /Cannot find module/);
+        assert.throws(() => model.queries(adapter), /Cannot find module/);
     } finally {
         if (originalAddon == null) delete process.env.ASQUEEL_RAW_ADDON;
         else process.env.ASQUEEL_RAW_ADDON = originalAddon;

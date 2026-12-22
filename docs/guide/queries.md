@@ -6,8 +6,10 @@ aliases, aggregations and macros. See the Python pages
 [Formulas](https://asqueel.readthedocs.io/en/latest/guide/formulas.html),
 [Environment](https://asqueel.readthedocs.io/en/latest/guide/environment.html) and
 [Row policies](https://asqueel.readthedocs.io/en/latest/guide/row-policies.html).
-The JavaScript compiler produces the SQL text and parameters of the Python compiler
-on SQLite. This page describes the JavaScript API.
+The JavaScript API requires the shared Rust compiler. Node and Bun load a
+Node-API binding. Browsers run the WebAssembly build offline. The adapter
+binds driver parameters after compilation. Generated names beginning with
+`__asq_` are private to the compiler.
 
 ## The query API
 
@@ -40,7 +42,7 @@ const rows = await query.fetch();
   ignored. The check also applies during compilation, including `table.query()`.
 
 As in Python, a missing parameter becomes NULL and `limit: 0` adds no LIMIT. Python
-replaces `$field` references also inside SQL string literals; the JavaScript
+replaces `$field` references also inside SQL string literals; the Rust
 compiler does the same. Pass user text as parameters, not as expression fragments.
 
 ## Formulas and relations
@@ -54,19 +56,19 @@ Composite columns can be read and filtered, and are added as `pkey` when needed.
 
 `formulaColumn(select=...)`, `exists=...`, the named `select_*`/`exists_*`
 placeholders and `subQueryColumn(query=..., aggr=...)` compile to correlated
-subqueries. Aggregations over inverse relations and virtualRelation use `aggr()`:
+subqueries. Aggregations over inverse relations and virtualRelation use `aggregate()`:
 
 ```js
 await db.table('sq.customer').query({
-    columns: "$id,@invoices.aggr(count() AS n,sum($amount) AS total)",
+    columns: "$id,@invoices.aggregate(count() AS n,sum($amount) AS total)",
     order_by: '$id',
 }).fetch();
 
 // join and to_json follow the child table order or an explicit one
-const columns = "$id,@invoices.order_by('$id DESC').aggr(join($code, ',', '-') AS codes)";
+const columns = "$id,@invoices.order_by('$id DESC').aggregate(join($code, ',', '-') AS codes)";
 ```
 
-`aggr()` supports `count()`, `sum`/`avg`/`min`/`max` over expressions, `join` with
+`aggregate()` supports `count()`, `sum`/`avg`/`min`/`max` over expressions, `join` with
 separator and placeholder, and `to_json`. Several children never duplicate the main
 record. Children include draft and logically deleted rows and ignore the partition,
 unless the declaration says otherwise, as in Python.
@@ -123,8 +125,8 @@ const rows = await db.table('app.person').query({
 
 ### Natural-language dates
 
-`#PERIOD` decodes the text with `parseDateExpression` of `@genrojs/toolbox`, the
-JavaScript port of `genro_toolbox.dates` used by Python. There is nothing to register:
+The Rust compiler decodes `#PERIOD` with `genro-toolbox`. Set the locale and
+work date on the session.
 
 ```js
 const db = model.queries(adapter, {environment: {locale: 'it-IT', workdate: '2026-10-21'}});
