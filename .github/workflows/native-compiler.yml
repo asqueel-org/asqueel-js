@@ -4,7 +4,7 @@ on:
     inputs:
       js_candidate:
         description: Unpublished JS candidate version
-        default: '0.10.3-rc.1'
+        default: '0.12.0'
         required: true
       python_sha:
         description: Reviewed asqueel commit with pinned native sources
@@ -21,7 +21,7 @@ jobs:
       matrix:
         include:
           - {os: ubuntu-22.04, target: linux-x64}
-          - {os: macos-26, target: darwin-arm64}
+          - {os: macos-15, target: darwin-arm64}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
@@ -60,10 +60,11 @@ jobs:
           cargo --version && node -v && npm -v
           test "$(node -p "process.platform + '-' + process.arch")" = "${{ matrix.target }}"
           cargo build --locked --release --manifest-path asqueel-rs/bindings/Cargo.toml --lib --bins --example sqlite --example postgres
+          cargo build --locked --release --manifest-path asqueel-rs/inspect/Cargo.toml
           sh asqueel-js/native/build.sh "$CARGO_TARGET_DIR/release"
           mkdir -p staging/prebuilds/${{ matrix.target }} staging/release/examples
           cp asqueel-js/native/build/* staging/prebuilds/${{ matrix.target }}/
-          cp "$CARGO_TARGET_DIR/release/asqueel-raw" staging/release/
+          cp "$CARGO_TARGET_DIR/release/asqueel-inspect" "$CARGO_TARGET_DIR/release/asqueel-raw" staging/release/
           cp "$CARGO_TARGET_DIR/release/examples/"{sqlite,postgres} staging/release/examples/
           cp -R asqueel-rs/bindings/parity staging/
           shasum -a 256 staging/prebuilds/*/* staging/release/examples/*
@@ -72,7 +73,7 @@ jobs:
         with:
           name: drivers-${{ matrix.target }}
           path: '*.tar.gz'
-          retention-days: 1
+          retention-days: 7
       - if: runner.os == 'Linux'
         name: Build the offline compiler from the same Rust sources
         run: |
@@ -85,7 +86,7 @@ jobs:
         with:
           name: drivers-wasm
           path: asqueel_raw.wasm
-          retention-days: 1
+          retention-days: 7
       - if: runner.os == 'Linux'
         run: |
           python -m pip install pytest
@@ -117,8 +118,8 @@ jobs:
           done
           node asqueel-js/native/embed-wasm.mjs asqueel_raw.wasm
           cd asqueel-js
-          [[ "$JS_CANDIDATE" =~ ^[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]]
-          npm pkg set version="$JS_CANDIDATE"
+          [[ "$JS_CANDIDATE" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]]
+          test "$JS_CANDIDATE" = "$(node -p "require('./package.json').version")"
           node native/pack.mjs "$GITHUB_WORKSPACE/dist"
       - uses: actions/upload-artifact@v7.0.2
         with:
@@ -133,7 +134,7 @@ jobs:
       matrix:
         include:
           - {os: ubuntu-22.04, target: linux-x64}
-          - {os: macos-26, target: darwin-arm64}
+          - {os: macos-15, target: darwin-arm64}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     services:
@@ -167,6 +168,12 @@ jobs:
         with:
           name: npm-candidates
           path: dist
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: asqueel-org/asqueel
+          ref: ${{ inputs.python_sha }}
+          path: asqueel
+          persist-credentials: false
       - name: Exercise tarballs outside both source trees
         env:
           PARITY_DSN: postgresql://postgres:parity@127.0.0.1:5432/compiler_parity
@@ -175,7 +182,7 @@ jobs:
           PGUSER: postgres
           PGPASSWORD: parity
         run: |
-          python -m pip install asqueel==0.11.1 "psycopg[binary]==3.3.10"
+          python -m pip install ./asqueel "psycopg[binary]==3.3.10"
           python -V && node -v && bun -v && npm -v
           export DIST="$PWD/dist" CARGO_TARGET_DIR="$RUNNER_TEMP"
           tar -xzf "${{ matrix.target }}.tar.gz" -C "$RUNNER_TEMP" release parity

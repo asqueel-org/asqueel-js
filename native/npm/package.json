@@ -1,6 +1,6 @@
 {
   "name": "@asqueel/asqueel-compiler",
-  "version": "0.1.0-rc.2",
+  "version": "0.1.0",
   "description": "Asqueel Rust compiler for Node.js, Bun and browsers",
   "license": "Apache-2.0",
   "main": "./index.cjs",

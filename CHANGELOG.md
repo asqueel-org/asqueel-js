@@ -6,6 +6,8 @@ All notable changes to asqueel-js are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.12.0] — Release candidate
+
 ### Added
 
 - Require the shared Rust compiler for queries and SQLite record statements.

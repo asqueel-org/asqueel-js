@@ -1,6 +1,6 @@
 # Releasing Asqueel JS
 
-Public npm package: `@asqueel/asqueel-js`. Current candidate: `0.10.2`
+Public npm package: `@asqueel/asqueel-js`. Current candidate: `0.12.0`
 (Python Asqueel 0.10.0 · `408f8af`). The package is experimental and does not claim
 complete parity with Python. The Python reference stays pinned in
 `test/fixtures/provenance.json`. The npm version takes the minor version of Python
@@ -49,10 +49,10 @@ project slug `asqueel-js`. The build reads `.readthedocs.yaml`, installs
 3. Wait for the **Build and publish npm package** workflow.
 
 ```sh
-git tag -a v0.10.2 <merged-commit> -m "Asqueel JS 0.10.2" -m "Build-Run: <verified PR run id>
+git tag -a v0.12.0 <merged-commit> -m "Asqueel JS 0.12.0" -m "Build-Run: <verified PR run id>
 Build-Tree: <reviewed git tree hash>
 SHA256: <tested tarball digest>"
-git push origin v0.10.2
+git push origin v0.12.0
 ```
 
 The workflow checks name, version and tag and that the commit belongs to `main`, retrieves

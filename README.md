@@ -88,7 +88,7 @@ engine on Linux x64 (glibc) or macOS arm64. Browser SQLite runs without native c
 ### Required Rust compiler
 
 Run `npm ci` in this checkout to install the required peer
-`@asqueel/asqueel-compiler@0.1.0-rc.2` from the lockfile. The standard query API uses the shared Rust compiler
+`@asqueel/asqueel-compiler@0.1.0` from the lockfile. The standard query API uses the shared Rust compiler
 for reads, counts, composition and SQLite record writes.
 
 ```js
