@@ -14,6 +14,10 @@ All notable changes to asqueel-js are recorded here. The format follows
 
 ### Added
 
+- Query PostgreSQL cached selections with the shared Rust compiler. Persist
+  projected origins and aliases, follow relations, and count filtered groups
+  before pagination. Generate the catalog with db.options().cachedFetch().
+
 - Require the shared Rust compiler for queries and SQLite record statements.
   Node and Bun use Node-API. Browser workers use WebAssembly offline.
   Remove the JavaScript compiler and the readCompiler option.

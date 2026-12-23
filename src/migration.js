@@ -316,6 +316,17 @@ export function renderMigration(db, {foreignKeys = true} = {}) {
     const root = {entity: 'db', entity_name: db.attributes.name ?? db.name, schemas: {}, extensions: {}, event_triggers: {}};
     const schemaItem = name => own(root.schemas, name) ? root.schemas[name]
         : put(root.schemas, name, {entity: 'schema', entity_name: name, tables: {}, schema_name: name});
+    const cache = db.children.find(c => c.tag === 'options')?.children.find(c => c.tag === 'cachedFetch');
+    if (cache && cache.attributes.enabled !== false) {
+        const name = '_asql_cached_fetch';
+        const columns = ['id','owner','name','tablename','sqlschema','sqltable','rowcount','created','user',
+            'sort_sqltable','sort_order_by','search_seed','projection'].map(name => ({
+            name, tag: 'column', attributes: {dtype: ({rowcount: 'L', created: 'DHZ', sort_order_by: 'T', search_seed: 'T', projection: 'T'})[name] ?? 'A', indexed: name === 'owner' || undefined}, children: []
+        }));
+        const registry = renderTable({name: '_asql_', attributes: {sqlprefix: false, sqlschema: '_asql_'}},
+            {name, attributes: {pkey: 'id'}, children: [{tag: 'columns', children: columns}]}, implementation);
+        put(schemaItem('_asql_').tables, name, registry.item);
+    }
     const packages = db.children.filter(c => c.tag === 'packages').flatMap(c => c.children);
     for (const pkg of packages) schemaItem(packageSqlschema(pkg.attributes, implementation));
     const tables = new Map();

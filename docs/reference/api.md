@@ -97,7 +97,7 @@ Every adapter exposes `query(sql, params)`, `execute(sql, params)` and `close()`
 
 Use a dedicated `openNodePostgres(config, {readOnly: false})` connection for cache
 operations; the adapter remains read-only by default. Provision the shared
-`_asql_._asql_cached_fetch` catalog (Python cachedFetch migration or Rust install)
+`_asql_._asql_cached_fetch` catalog (declare `db.options().cachedFetch()` before migration or use Rust install)
 and permit cache DDL in that schema. Business tables can remain SELECT-only.
 
 ```javascript
@@ -119,3 +119,41 @@ preserves the other; pass `null` to clear search or sorting. The original snapsh
 stays intact. Cleanup is owner-scoped. Generate owner IDs on the server, keep them
 private to the page, and clean up when its lifecycle ends. Use a separate adapter
 outside application transactions; cache operations on that adapter are serialized.
+
+
+### Query a snapshot as a read-only table
+
+The PostgreSQL cache adapter must also have read access to any related tables.
+Apply the catalog migration before using this API. Existing snapshots without
+projection metadata can still be filtered, but must be recreated to follow joins.
+
+```javascript
+const invoices = queries.table('app.invoice');
+await invoices.query({columns: '$id,$cid AS client,@cid.state AS state,$amount,$label'})
+    .fetch({destinationName: 'page1:invoices', cacheAdapter});
+const cached = invoices.cached('page1:invoices', cacheAdapter);
+const fields = await cached.metadata;
+await cached.search('yes');
+const filter = {where: '$amount >= :minimum', sqlparams: {minimum: 10}};
+const groups = cached.query({
+    ...filter, columns: '$state, COUNT(*) AS n, SUM($amount) AS total',
+    group_by: '$state', having: 'SUM($amount) >= 17',
+    order_by: 'total DESC, $state', limit: 50, offset: 0
+});
+const totalGroups = await groups.count();
+const page = await groups.fetch();
+const detail = await cached.query({
+    ...filter, columns: '$id,$state,@client.state AS current_state',
+    where: filter.where + ' AND $state IS NULL'
+}).fetch();
+```
+
+Search and WHERE apply before grouping. COUNT includes HAVING and ignores the
+outer page. Use either limit/offset or count/start. Rebuild the query after
+changing search, sort or the snapshot. A nested query retains its inner page.
+
+Each metadata entry describes name, dtype, UI labels, source, origin, kind and
+relation. The stored state is frozen. The path through client reads the current
+customer. A calculated value cannot stand in for a projected key. Inverse
+relations need every primary key component. The result of `await groups.columns`
+describes the output of the grouped query. Cached reads reject locking and writes.

@@ -120,7 +120,7 @@ test('SQLite inserts, updates and deletes must each use Rust', () => {
 test('reject multiple statements and preserve quoted ILIKE and semicolons', () => {
     const db = defineModel(metadata).queries();
     const table = db.table('app.city');
-    assert.throws(() => table.query({columns:'$id',where:'$id=1; SELECT 1'}), /single statement/);
+    assert.throws(() => table.query({columns:'$id',where:'$id=1; SELECT 1'}), /^Error: query: statement separator in where$/);
     const q = table.query({columns:"'ILIKE; test' AS example", where:"'A' ILIKE 'a'"});
     assert.match(q.compiled.sql, /'ILIKE; test'/);
     assert.match(q.compiled.sql, /'A' LIKE 'a'/);
