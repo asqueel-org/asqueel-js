@@ -1,3 +1,4 @@
+import {CachedQuery, describe, restore} from './cache-query.js';
 /** PostgreSQL materialized selections on a dedicated cache connection. */
 const queues=new WeakMap();
 const ident=value=>'"'+String(value).replaceAll('"','""')+'"';
@@ -22,13 +23,20 @@ async function transaction(adapter,work) {
     queues.set(adapter,next.catch(()=>{}));return next;
 }
 async function locked(db,table,key,mode='UPDATE') {
-    const [row]=await db.query(`SELECT * FROM _asql_._asql_cached_fetch WHERE id=$1 FOR ${mode}`,[key]);
-    if(!row||row.tablename!==table)throw new Error('Unknown cache or wrong table');return row;
+    const [row]=await db.query(`SELECT *,created::text AS cache_version FROM _asql_._asql_cached_fetch WHERE id=$1 FOR ${mode}`,[key]);
+    if(!row||row.tablename!==table)throw new Error('Unknown cache or wrong table');
+    const {owner,name} = destination(key);
+    if(row.sqltable !== await physical('p',owner,name) ||
+        row.sort_sqltable && row.sort_sqltable !== await physical('s',owner,name))
+        throw new Error('Unexpected cache table');
+    return row;
 }
 async function columns(db,name) {
     return db.query(`SELECT a.attname AS name,t.typcategory='S' AS text FROM pg_attribute a JOIN pg_class c ON c.oid=a.attrelid JOIN pg_namespace n ON n.oid=c.relnamespace JOIN pg_type t ON t.oid=a.atttypid WHERE n.nspname='_asql_' AND c.relname=$1 AND a.attnum>0 AND NOT a.attisdropped ORDER BY a.attnum`,[name]);
 }
-export async function materialize(adapter,table,compiled,key) {
+export async function materialize(adapter,table,compiled,key,expressions,dialect) {
+    if (dialect !== 'postgres') throw new Error('Cached selections require PostgreSQL');
+    const projection = describe(compiled,expressions);
     const dest=destination(key),name=await physical('p',dest.owner,dest.name),sort=await physical('s',dest.owner,dest.name);
     return transaction(adapter,async db=>{
         await db.query('SELECT pg_advisory_xact_lock(hashtext($1))',[key]);await db.query('SELECT pg_advisory_xact_lock(187232,hashtext($1))',[name]);
@@ -36,13 +44,35 @@ export async function materialize(adapter,table,compiled,key) {
         const [old]=await db.query('DELETE FROM _asql_._asql_cached_fetch WHERE id=$1 RETURNING sort_sqltable',[key]);
         if(old?.sort_sqltable){if(old.sort_sqltable!==sort)throw new Error('Unexpected sort table');await db.execute('DROP TABLE IF EXISTS '+qualified(sort));}
         await db.execute('DROP TABLE IF EXISTS '+qualified(name));
-        await db.execute(`CREATE UNLOGGED TABLE ${qualified(name)} AS SELECT row_number() OVER () - 1 AS _rowidx, result.* FROM (${compiled.sql}) result`,compiled.params);
+        await db.execute(`CREATE UNLOGGED TABLE ${qualified(name)} AS SELECT result.*, row_number() OVER () - 1 AS _rowidx FROM (${compiled.sql}) result`,compiled.params);
         await db.execute(`CREATE UNIQUE INDEX ON ${qualified(name)} (_rowidx)`);
-        const [row]=await db.query(`INSERT INTO _asql_._asql_cached_fetch (id,owner,name,tablename,sqlschema,sqltable,rowcount,created) SELECT $1,$2,$3,$4,'_asql_',$5,count(*),CURRENT_TIMESTAMP FROM ${qualified(name)} RETURNING rowcount`,[key,dest.owner,dest.name,table,name]);return Number(row.rowcount);
+        const [row]=await db.query(`INSERT INTO _asql_._asql_cached_fetch (id,owner,name,tablename,sqlschema,sqltable,rowcount,created,projection) SELECT $1,$2,$3,$4,'_asql_',$5,count(*),CURRENT_TIMESTAMP,$6 FROM ${qualified(name)} RETURNING rowcount`,[key,dest.owner,dest.name,table,name,projection]);return Number(row.rowcount);
     });
 }
 export class CachedSelection {
-    constructor(adapter,table,key){destination(key);this.adapter=adapter;this.table=table;this.key=key;}
+    constructor(adapter,table,key,db) {
+        destination(key);
+        this.adapter=adapter;
+        this.table=table;
+        this.key=key;
+        this.#db=db;
+    }
+    #db;
+    #read(work) {
+        return transaction(this.adapter,async adapter => {
+            const row = await locked(adapter,this.table,this.key,'SHARE');
+            const fields = restore(row,await columns(adapter,row.sqltable),this.#db);
+            return work(adapter,this.#db,row,fields);
+        });
+    }
+    get metadata() { return this.#read((adapter,db,row,fields) => fields); }
+    query(options = {}) {
+        // Queue the revision check now, even when the first fetch is deferred.
+        const revision = () => transaction(this.adapter,async adapter =>
+            locked(adapter,this.table,this.key,'SHARE'));
+        return new CachedQuery(work => this.#read(work),options,revision);
+    }
+    count() { return this.query().count(); }
     async sort(orderBy){if(orderBy!==null&&(typeof orderBy!=='string'||!orderBy.trim()))throw new Error('Use null to clear sorting');return this.rebuild({sort_order_by:orderBy});}
     async search(seed){if(seed!==null&&(typeof seed!=='string'||!seed.trim()))throw new Error('Use null to clear searching');return this.rebuild({search_seed:seed});}
     async rebuild(change){

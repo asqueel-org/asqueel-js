@@ -239,7 +239,7 @@ export class ModelQueries {
         this.resolveTable(name, false);
         const query = (options = {}) => new SqliteQuery(this, name, options);
         return {
-            cached: (key, cacheAdapter) => new CachedSelection(cacheAdapter,name,key),
+            cached: (key, cacheAdapter) => new CachedSelection(cacheAdapter,name,key,this),
             sql_insert: (source, options) => this._sqlInsert(name, source, options),
             adaptRecord: values => adaptImportRecord(this, this.resolveTable(name, false), values),
             insert: (values, options) => this._writeRecord(name, 'insert', values, options),
@@ -308,7 +308,7 @@ class SqliteQuery {
         const {destinationName, cacheAdapter} = options;
         if (Object.keys(options).some(k=>!['destinationName','cacheAdapter'].includes(k))) throw new Error('Unknown fetch option');
         if (destinationName===undefined) return this.rows();
-        return materialize(cacheAdapter, this.table, this.compiled, destinationName);
+        return materialize(cacheAdapter, this.table, this.compile(), destinationName, this.options.columns, this.db.dialect);
     }
     async fetchRecord(ignoreMissing = false) {
         const rows = await this.rows(this.options.order_by ? {limit: 1} : {});

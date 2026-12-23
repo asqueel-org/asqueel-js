@@ -190,6 +190,90 @@ function renderTable(pkg, node, implementation) {
         composites: new Map([...composites].map(([k, c]) => [k, physical(c.attributes.columns)])), relations};
 }
 
+// Logical keys are checks on physical columns, never additional DDL.
+function markRelationKeys(tables, foreignKeys) {
+    const keys = new Map();
+    const paths = new Map(), aliases = new Map();
+    const membersOf = table => table.node.children.flatMap(n =>
+        COLLECTIONS.has(n.tag) || n.tag === 'virtual_columns' ? n.children : [n]);
+    for (const table of tables.values()) {
+        for (const member of membersOf(table)) {
+            if (member.tag === 'aliasColumn')
+                aliases.set(table.key + '.' + member.name, member.attributes.relation_path);
+            for (const edge of member.children.filter(n => n.tag === 'relation')) {
+                const [pkg, target] = edge.attributes.related_column.split('.');
+                const remote = tables.get(pkg + '.' + target);
+                if (!remote) continue;
+                paths.set(table.key + '.' + member.name, remote);
+                if (edge.attributes.name) paths.set(table.key + '.' + edge.attributes.name, remote);
+                const reverse = edge.attributes.relation_name || table.key.replace('.', '_') + '_' + member.name;
+                paths.set(remote.key + '.' + reverse, table);
+            }
+        }
+    }
+    function add(table, path, seen = new Set()) {
+        if (!table || !path) return;
+        const parts = path.split('.');
+        const name = parts.pop().replace(/^\$/, '');
+        for (const part of parts) {
+            table = paths.get(table.key + '.' + part.replace(/^@/, ''));
+            if (!table) return;
+        }
+        const field = table.key + '.' + name;
+        if (seen.has(field)) return;
+        seen.add(field);
+        if (aliases.has(field)) add(table, aliases.get(field), seen);
+        const columns = table.composites.get(name) || [table.names.get(name)];
+        for (const column of columns) {
+            if (!column || table.pkey.includes(column)) continue;
+            if (!keys.has(table)) keys.set(table, new Set());
+            keys.get(table).add(column);
+        }
+    }
+    for (const table of tables.values()) {
+        const pair = /(\$\w+|(?:@\w+\.)+\w+|#THIS\.\w+|:var_\w+)\s*=\s*(\$\w+|(?:@\w+\.)+\w+|#THIS\.\w+|:var_\w+)\b/gi;
+        const strip = sql => sql.replace(/'(?:''|[^'])*'|--[^\n]*|\/\*[\s\S]*?\*\//g, ' ');
+        for (const member of membersOf(table)) {
+            for (const edge of member.children.filter(n => n.tag === 'relation')) {
+                for (const clause of [edge.attributes.join_on, edge.attributes.cnd]) {
+                    if (typeof clause !== 'string') continue;
+                    for (const [, left, right] of strip(clause).matchAll(pair)) {
+                        if (left.startsWith('@') || right.startsWith('@')) {
+                            add(table, left);
+                            add(table, right);
+                        }
+                    }
+                }
+                if (foreignKeys && edge.attributes.foreign_key &&
+                    ['column', 'compositeColumn'].includes(member.tag)) continue;
+                add(table, member.name);
+                const [pkg, target, key] = edge.attributes.related_column.split('.');
+                add(tables.get(`${pkg}.${target}`), key);
+            }
+            if (!['virtualRelation', 'formulaColumn', 'subQueryColumn'].includes(member.tag)) continue;
+            const attrs = member.attributes, q = attrs.query || attrs.select || attrs;
+            const target = tables.get(q.table);
+            if (!target) continue;
+            for (const clause of [attrs.condition, q.where]) {
+                if (typeof clause !== 'string') continue;
+                const sql = strip(clause);
+                for (const match of sql.matchAll(pair)) {
+                    let [, left, right] = match;
+                    if (/^[$@]/.test(right)) [left, right] = [right, left];
+                    if (!/^[$@]/.test(left) || /^[$@]/.test(right)) continue;
+                    const local = right.startsWith('#') ? '$' + right.slice(6)
+                        : attrs[right.slice(1)] ?? attrs.var_kwargs?.[right.slice(5)];
+                    if (typeof local === 'string' && /^(?:\$\w+|(?:@\w+\.)+\w+)$/.test(local)) {
+                        add(table, local);
+                        add(target, left);
+                    }
+                }
+            }
+        }
+    }
+    for (const [table, columns] of keys) table.item.attributes.relation_keys = [...columns].sort();
+}
+
 function validateStructure(root) {
     const errors = [];
     for (const [schemaName, schema] of Object.entries(root.schemas))
@@ -232,6 +316,17 @@ export function renderMigration(db, {foreignKeys = true} = {}) {
     const root = {entity: 'db', entity_name: db.attributes.name ?? db.name, schemas: {}, extensions: {}, event_triggers: {}};
     const schemaItem = name => own(root.schemas, name) ? root.schemas[name]
         : put(root.schemas, name, {entity: 'schema', entity_name: name, tables: {}, schema_name: name});
+    const cache = db.children.find(c => c.tag === 'options')?.children.find(c => c.tag === 'cachedFetch');
+    if (cache && cache.attributes.enabled !== false) {
+        const name = '_asql_cached_fetch';
+        const columns = ['id','owner','name','tablename','sqlschema','sqltable','rowcount','created','user',
+            'sort_sqltable','sort_order_by','search_seed','projection'].map(name => ({
+            name, tag: 'column', attributes: {dtype: ({rowcount: 'L', created: 'DHZ', sort_order_by: 'T', search_seed: 'T', projection: 'T'})[name] ?? 'A', indexed: name === 'owner' || undefined}, children: []
+        }));
+        const registry = renderTable({name: '_asql_', attributes: {sqlprefix: false, sqlschema: '_asql_'}},
+            {name, attributes: {pkey: 'id'}, children: [{tag: 'columns', children: columns}]}, implementation);
+        put(schemaItem('_asql_').tables, name, registry.item);
+    }
     const packages = db.children.filter(c => c.tag === 'packages').flatMap(c => c.children);
     for (const pkg of packages) schemaItem(packageSqlschema(pkg.attributes, implementation));
     const tables = new Map();
@@ -239,8 +334,9 @@ export function renderMigration(db, {foreignKeys = true} = {}) {
         for (const node of pkg.children.filter(c => c.tag === 'tables').flatMap(c => c.children)) {
             const table = renderTable(pkg, node, implementation);
             put(schemaItem(table.schema).tables, table.name, table.item);
-            tables.set(table.key, table);
+            tables.set(table.key, {...table, node});
         }
+    if (['postgres', 'postgres3'].includes(implementation)) markRelationKeys(tables, foreignKeys);
     const targetIndexes = [];
     const onUpdateDefault = adapterClass(implementation).onUpdateSqlDefault;
     for (const table of tables.values())

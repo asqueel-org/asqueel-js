@@ -1,6 +1,6 @@
 {
   "name": "@asqueel/asqueel-js",
-  "version": "0.10.2",
+  "version": "0.12.0",
   "type": "module",
   "description": "Run Asqueel data models on SQLite in the browser, Node.js and Bun, offline, with Python parity",
   "exports": {
@@ -102,8 +102,8 @@
     "@duckdb/node-api": "2.0.1-r.1"
   },
   "peerDependencies": {
-    "@asqueel/asqueel-migration-engine": "0.5.x",
-    "@asqueel/asqueel-compiler": "0.1.0-rc.2"
+    "@asqueel/asqueel-migration-engine": "~0.5.1",
+    "@asqueel/asqueel-compiler": "0.1.0"
   },
   "peerDependenciesMeta": {
     "@asqueel/asqueel-migration-engine": {

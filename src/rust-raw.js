@@ -95,6 +95,7 @@ export function rustRaw(source, dialect) {
             const columns = raw.columns.map(({name, dtype, source, ui}) => ({
                 name, dtype, source, name_long: ui.name_long ?? null, name_short: ui.name_short ?? null
             }));
+            Object.defineProperty(compiled, 'projection', {value: raw.columns.map((field,i) => ({...field, origin: raw.origins?.[i] ?? null}))});
             return Object.defineProperty(compiled, 'resultColumns', {value: columns});
         }
     };

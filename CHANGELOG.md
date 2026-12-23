@@ -6,7 +6,17 @@ All notable changes to asqueel-js are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.12.0] — 2026-12-23
+
+### Model validation
+
+- Reject explicit PostgreSQL `citext` primary keys and relation keys, including virtual relations.
+
 ### Added
+
+- Query PostgreSQL cached selections with the shared Rust compiler. Persist
+  projected origins and aliases, follow relations, and count filtered groups
+  before pagination. Generate the catalog with db.options().cachedFetch().
 
 - Require the shared Rust compiler for queries and SQLite record statements.
   Node and Bun use Node-API. Browser workers use WebAssembly offline.

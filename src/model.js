@@ -140,6 +140,8 @@ function prepare(builder, { checkConnection = false } = {}) {
       for (const c of family(t)) {
         const dtype = c.attributes.dtype;
         if (dtype == null || contract.dtypeCodes.includes(dtype)) continue;
+        if (/(?:^|\.)"?citext"?$/i.test(dtype.trim()))
+          fail(`${key}.${c.name}: citext is forbidden in primary keys and relation keys, including virtual relations. Use T for descriptive text`);
         const alias = aliases.find(
           (n) => n.tag === "type" && n.attributes.name === dtype,
         );
