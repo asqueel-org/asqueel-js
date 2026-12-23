@@ -4,6 +4,6 @@
   "coreVersion": "0.10.0",
   "migrationVersion": "0.7.1",
   "buildersVersion": "0.32.0",
-  "bagVersion": "0.33.0",
+  "bagVersion": "0.34.0",
   "tytxVersion": "0.16.5"
 }

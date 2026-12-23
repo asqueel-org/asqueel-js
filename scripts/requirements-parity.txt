@@ -4,6 +4,6 @@ asqueel-migration[validation,duckdb]==0.7.1
 duckdb==2.0.1
 dictdiffer==0.10.0
 genro-builders==0.32.0
-genro-bag==0.33.0
+genro-bag==0.34.0
 genro-tytx==0.16.5
 genro-toolbox==0.22.1
