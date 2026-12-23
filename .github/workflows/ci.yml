@@ -63,7 +63,7 @@ jobs:
         with:
           bun-version: '1.5.0'
       - run: npm ci
-      - run: npm install --ignore-scripts --save-dev @asqueel/asqueel-migration-engine@0.5.0
+      - run: npm install --ignore-scripts --save-dev @asqueel/asqueel-migration-engine@0.5.1
       - run: node --test test/migration-engine.test.js
       - run: bun test ./test/migration-engine.test.js
   docs:

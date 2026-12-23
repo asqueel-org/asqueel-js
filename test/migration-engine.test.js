@@ -45,11 +45,14 @@ test('the engine must be named', async () => {
 test('a missing or incompatible engine gives a clear error', async () => {
     await assert.rejects(databaseFor('sqlite', {dbname: 'x.db'}, {engine: 'rust', importEngine: async () => {
         throw new Error('Cannot find package');
-    }}), /engine 'rust' needs the package @asqueel\/asqueel-migration-engine 0\.5\.x; install it with: npm install/);
+    }}), /engine 'rust' needs the package @asqueel\/asqueel-migration-engine ~0\.5\.1; install it with: npm install/);
     await assert.rejects(databaseFor('sqlite', {dbname: 'x.db'}, {engine: 'rust',
         importEngine: async () => ({VERSION: '0.4.2', CONTRACT: 'asqueel-migration/1'})}),
     {message: '@asqueel/asqueel-migration-engine 0.4.2 (contract asqueel-migration/1) does not match: '
-        + 'asqueel-js needs 0.5.x with contract asqueel-migration/1'});
+        + 'asqueel-js needs ~0.5.1 with contract asqueel-migration/1'});
+    await assert.rejects(databaseFor('sqlite', {dbname: 'x.db'}, {engine: 'rust',
+        importEngine: async () => ({VERSION: '0.5.0', CONTRACT: 'asqueel-migration/1'})}),
+    /needs ~0\.5\.1/);
     await assert.rejects(databaseFor('duckdb', {dbname: 'x.duckdb'}, {engine: 'rust', connection: {}}),
         {message: 'Only SQLite and PostgreSQL migrate through a caller connection, not duckdb'});
 });
@@ -113,7 +116,7 @@ test('a changed plan is refused with StaleMigrationPlan', needsEngine, async () 
 // A stand-in engine: one query step with 64-bit values, then the reply as the result.
 const MAX_INT8 = '9223372036854775807';
 const int8Engine = async () => ({
-    VERSION: '0.5.0', CONTRACT: 'asqueel-migration/1',
+    VERSION: '0.5.1', CONTRACT: 'asqueel-migration/1',
     MigrationRun: class {
         constructor() {
             this.calls = 0;

@@ -86,15 +86,17 @@ export async function loadRustEngine(importEngine = () => import(RUST_ENGINE_PAC
         engine = module.default ?? module;
     } catch (error) {
         throw new SqlMigrationError(
-            `engine 'rust' needs the package ${RUST_ENGINE_PACKAGE} ${RUST_ENGINE_SERIES}.x; `
-            + `install it with: npm install ${RUST_ENGINE_PACKAGE}@${RUST_ENGINE_SERIES} (${error.message})`);
+            `engine 'rust' needs the package ${RUST_ENGINE_PACKAGE} ~${RUST_ENGINE_SERIES}.1; `
+            + `install it with: npm install ${RUST_ENGINE_PACKAGE}@~${RUST_ENGINE_SERIES}.1 (${error.message})`);
     }
     const version = engine.VERSION ?? '';
     const contract = engine.CONTRACT ?? '';
-    if (version.split('.').slice(0, 2).join('.') !== RUST_ENGINE_SERIES || contract !== CONTRACT) {
+    const patch = version.split('.')[2];
+    if (version.split('.').length !== 3 || version.split('.').slice(0, 2).join('.') !== RUST_ENGINE_SERIES
+        || !/^[1-9]\d*$/.test(patch) || contract !== CONTRACT) {
         throw new SqlMigrationError(
             `${RUST_ENGINE_PACKAGE} ${version} (contract ${contract}) does not match: `
-            + `asqueel-js needs ${RUST_ENGINE_SERIES}.x with contract ${CONTRACT}`);
+            + `asqueel-js needs ~${RUST_ENGINE_SERIES}.1 with contract ${CONTRACT}`);
     }
     return engine;
 }
