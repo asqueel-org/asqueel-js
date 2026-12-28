@@ -4,7 +4,7 @@ on:
     inputs:
       js_candidate:
         description: Unpublished JS candidate version
-        default: '0.12.0'
+        default: '0.12.1'
         required: true
       python_sha:
         description: Reviewed asqueel commit with pinned native sources
@@ -59,7 +59,13 @@ jobs:
           shasum -a 256 asqueel/native/compiler.sha256.json
           cargo --version && node -v && npm -v
           test "$(node -p "process.platform + '-' + process.arch")" = "${{ matrix.target }}"
-          cargo build --locked --release --manifest-path asqueel-rs/bindings/Cargo.toml --lib --bins --example sqlite --example postgres
+          # Build the SQLite parity driver with the locked amalgamation, independent of the runner's SQLite.
+          cargo build --locked --release --manifest-path asqueel-rs/bindings/Cargo.toml --features rusqlite/bundled --lib --bins --example sqlite --example postgres
+          sqlite_lib=$(find "$CARGO_TARGET_DIR/release" -name libsqlite3.a -print -quit)
+          test -s "$sqlite_lib"
+          echo "SQLITE3_LIB_DIR=$(dirname "$sqlite_lib")" >> "$GITHUB_ENV"
+          echo "SQLITE3_STATIC=1" >> "$GITHUB_ENV"
+          shasum -a 256 "$sqlite_lib"
           cargo build --locked --release --manifest-path asqueel-rs/inspect/Cargo.toml
           sh asqueel-js/native/build.sh "$CARGO_TARGET_DIR/release"
           mkdir -p staging/prebuilds/${{ matrix.target }} staging/release/examples

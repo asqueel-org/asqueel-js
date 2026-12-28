@@ -36,6 +36,8 @@ try {
         assert.equal(db.readCompiler.nativeCalls, before + 1);
         const rows = await q.fetch();
         assert.equal(db.readCompiler.nativeCalls, before + 1);
+        if (pg) assert.ok(q.compiled.optimization);
+        else assert.equal(q.compiled.optimization, undefined);
         const names = Object.keys(rows[0]);
         results.push({sql: q.compiled.sql, params: q.compiled.params,
             names, rows: rows.map(row => names.map(k => row[k])), columns: q.columns});

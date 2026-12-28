@@ -87,9 +87,15 @@ engine on Linux x64 (glibc) or macOS arm64. Browser SQLite runs without native c
 
 ### Required Rust compiler
 
-Run `npm ci` in this checkout to install the required peer
-`@asqueel/asqueel-compiler@0.1.0` from the lockfile. The standard query API uses the shared Rust compiler
-for reads, counts, composition and SQLite record writes.
+The standard query API uses the shared Rust compiler for reads, counts, composition and SQLite record writes.
+On Node.js, PostgreSQL reads and counts automatically use the Rust optimizer before parameter binding.
+Inspect `query.compiled.optimization` for the applied rule, `unchanged` for an unchanged plan or
+`unparsed` when the optimizer cannot parse the SQL and keeps the compiler output.
+Other dialects and browser WebAssembly keep their existing compilation path.
+
+Run `npm ci` to install the pinned `@asqueel/asqueel-compiler@0.1.2` peer.
+PostgreSQL requires an optimizer-enabled binding. Incompatible bindings fail explicitly.
+See [native/README.md](native/README.md) for local compiler development.
 
 ```js
 const db = model.queries(adapter);

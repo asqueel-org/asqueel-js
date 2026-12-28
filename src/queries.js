@@ -274,7 +274,9 @@ class SqliteQuery {
     get compiled() {
         const plan = this.#plan();
         // The native path reuses its plan for fetch(). Keep inspection side-effect free.
-        return Object.defineProperty(structuredClone(plan), 'resultColumns',
+        const copy = structuredClone(plan);
+        if (plan.optimization) Object.defineProperty(copy, 'optimization', {value: plan.optimization});
+        return Object.defineProperty(copy, 'resultColumns',
             {value: structuredClone(plan.resultColumns)});
     }
     /** Ordered result descriptors, available without executing the SELECT. */

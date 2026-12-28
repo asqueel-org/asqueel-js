@@ -31,3 +31,8 @@ column metadata against Python, and statements and bound arguments
 against the native plan after applying each driver's placeholder syntax.
 PostgreSQL int8 values from pg stay strings in the application. The parity
 harness checks their exact decimal representation before comparing values.
+
+For PostgreSQL development, run `sh native/build.sh /path/to/matching/release` with the shared
+library from the same Asqueel Rust revision. Set `ASQUEEL_RAW_ADDON="$PWD/native/build/raw.node"`
+in the environment of the test process. The optional second argument of the native compile
+function selects the optimized Rust entry point. Record plans omit this flag.
