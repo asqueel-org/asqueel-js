@@ -93,8 +93,9 @@ Inspect `query.compiled.optimization` for the applied rule, `unchanged` for an u
 `unparsed` when the optimizer cannot parse the SQL and keeps the compiler output.
 Other dialects and browser WebAssembly keep their existing compilation path.
 
-For this development branch use the matching native build described in [native/README.md](native/README.md).
-The published 0.1.0 compiler lacks the optimizer switch. A missing optimization decision raises an error.
+Run `npm ci` to install the pinned `@asqueel/asqueel-compiler@0.1.1` peer.
+PostgreSQL requires an optimizer-enabled binding. Incompatible bindings fail explicitly.
+See [native/README.md](native/README.md) for local compiler development.
 
 ```js
 const db = model.queries(adapter);
