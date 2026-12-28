@@ -6,6 +6,8 @@ All notable changes to asqueel-js are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.12.1] — 2026-12-28
+
 - Use the Rust optimizer automatically for native PostgreSQL reads and counts.
   The compiled query exposes the optimizer decision as `optimization`.
   Requires `@asqueel/asqueel-compiler` 0.1.2. Browser WebAssembly continues
