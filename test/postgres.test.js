@@ -104,8 +104,7 @@ test('PostgreSQL optimizes a joined pivot before binding and keeps count on the 
     const query = pairs.query({columns:'$product_id, $buyer, $sales_2024, $sales_2025',
         where:'$sales_2025 > :minimum', sqlparams:{minimum:10}});
     const plan = query.compiled;
-    // The installed 0.1.1 predates the shared filtered-measure rule.
-    assert.equal(plan.optimization, process.env.ASQUEEL_EXPECT_PIVOT_RULE ?? 'pair_pivot');
+    assert.equal(plan.optimization, 'filtered_measures');
     assert.equal(plan.sql.split('FROM "pairs"."line"').length, 2);
     assert.equal(plan.sql.match(/FILTER \(WHERE/g).length, 2);
     assert.match(plan.sql, /\$1/);
