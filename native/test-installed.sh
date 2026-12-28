@@ -41,3 +41,10 @@ for backend in sqlite postgres; do
     cmp "$RUNNER_TEMP/$backend-node.json" "$RUNNER_TEMP/$backend-bun.json"
     shasum -a 256 "$RUNNER_TEMP/$backend-node.json"
 done
+
+if [[ $target == linux-x64 ]]; then
+    export ASQUEEL_BUILD_LIBRARY="$ASQUEEL_RAW_LIBRARY"
+    for case in threshold formula_key nested_pivot pair_pivot; do
+        python "../asqueel-rs/bindings/parity/$case.py"
+    done
+fi
