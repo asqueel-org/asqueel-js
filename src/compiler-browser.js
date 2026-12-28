@@ -50,6 +50,8 @@ function input(wasm, text, action) {
 
 const handles = new FinalizationRegistry(({wasm, handle}) => wasm.asql_v1_close(handle));
 
+export const supportsOptimization = false;
+
 export function openCompiler(source) {
     const wasm = shared ??= instantiate();
     const handle = input(wasm, source, ptr => wasm.asql_v1_open(ptr));

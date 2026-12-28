@@ -1,7 +1,7 @@
 /** Protocol shared by Rust compiler bindings. */
 import {applicationInputs} from './compiler-methods.js';
 import {record} from './sql-expressions.js';
-import {openCompiler} from '#compiler';
+import {openCompiler, supportsOptimization} from '#compiler';
 import {prepareParameters, preparePostgresParameters} from './sql-parameters.js';
 
 function checkedValue(key, value) {
@@ -45,6 +45,7 @@ function sqliteStatement(sql) {
 
 export function rustRaw(source, dialect) {
     const compile = openCompiler(compilerSource(source));
+    const optimize = supportsOptimization && dialect === 'postgres';
     let nativeCalls = 0;
     return {
         get nativeCalls() { return nativeCalls; },
@@ -83,18 +84,21 @@ export function rustRaw(source, dialect) {
             if (inputs) payload.application_inputs = inputs.data;
             let raw;
             do {
-                raw = JSON.parse(compile(JSON.stringify(payload, checkedValue)));
+                raw = JSON.parse(compile(JSON.stringify(payload, checkedValue), optimize));
             } while (raw.missing_input && inputs?.supply(raw.missing_input));
             if (raw.error != null) throw new Error(raw.error);
             if (raw.compiler !== 'asqueel-rust-raw/1' || raw.dialect !== dialect)
                 throw new Error('Unexpected Rust compiler response');
             nativeCalls++;
+            if (optimize && (typeof raw.optimization !== 'string' || !raw.optimization))
+                throw new Error('Missing PostgreSQL optimization decision. Update @asqueel/asqueel-compiler');
             const prepare = dialect === 'postgres' ? preparePostgresParameters : prepareParameters;
             if (raw.for_update) throw new Error('Locking reads require an explicit transactional cycle');
             const compiled = prepare(dialect === 'sqlite' ? sqliteStatement(raw.sql) : raw.sql, raw.params, request.environment);
             const columns = raw.columns.map(({name, dtype, source, ui}) => ({
                 name, dtype, source, name_long: ui.name_long ?? null, name_short: ui.name_short ?? null
             }));
+            if (optimize) Object.defineProperty(compiled, 'optimization', {value: raw.optimization});
             Object.defineProperty(compiled, 'projection', {value: raw.columns.map((field,i) => ({...field, origin: raw.origins?.[i] ?? null}))});
             return Object.defineProperty(compiled, 'resultColumns', {value: columns});
         }

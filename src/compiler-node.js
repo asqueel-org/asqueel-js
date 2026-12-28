@@ -3,6 +3,8 @@ import {isAbsolute} from 'node:path';
 
 const require = createRequire(import.meta.url);
 
+export const supportsOptimization = true;
+
 export function openCompiler(source) {
     let entry = process.env.ASQUEEL_RAW_ADDON;
     if (entry && (!isAbsolute(entry) || !entry.endsWith('.node'))) throw new TypeError('Expected a native .node addon');

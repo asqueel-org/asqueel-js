@@ -29,6 +29,8 @@ test('PostgreSQL projects native selectors and binds each named value once', () 
         {name: 'schema', dtype: 'T', source: 'catalog.schema.name', name_long: null, name_short: null},
     ]);
     const compiled = query.compiled;
+    // IN :names is expanded by the driver after the optimizer has inspected the SQL.
+    assert.equal(compiled.optimization, 'unparsed');
     assert.deepEqual(compiled.params, ['Pg_%', ['pg_catalog', 'public'], true]);
     assert.match(compiled.sql, /LEFT JOIN "pg_catalog"\."pg_namespace"/);
     assert.match(compiled.sql, /ILIKE \$1/);
@@ -39,6 +41,7 @@ test('PostgreSQL projects native selectors and binds each named value once', () 
     assert.throws(() => model.queries({dialect: 'sqlite'}), /cannot execute/);
     assert.throws(() => db.compile({table: 'catalog.relation', operation: 'delete', pkey: 1}), /read-only/);
     const relations = db.table('catalog.relation').query({columns: '$name'});
+    assert.equal(relations.compiled.optimization, 'unchanged');
     assert.match(relations.query({columns: '$name'}).compiled.sql, /FROM\s*\(SELECT/i);
     assert.match(relations.union(relations).compiled.sql, /\bUNION\b/);
 });
@@ -72,4 +75,41 @@ test('PostgreSQL reads from real catalogs and recovers after an aborted transact
     } finally {
         await adapter.close();
     }
+});
+
+test('PostgreSQL optimizes a joined pivot before binding and keeps count on the native path', () => {
+    const model = defineModel(root => {
+        const pkg = root.db({name:'sales', implementation:'postgres'}).packages()
+            .package({name:'pairs', sqlschema:'pairs', sqlprefix:false});
+        const invoice = pkg.table({name:'invoice', pkey:'id'});
+        invoice.column({name:'id', dtype:'I'});
+        invoice.column({name:'customer_id', dtype:'I'});
+        invoice.column({name:'date', dtype:'D'});
+        invoice.formulaColumn({name:'year', sql_formula:'EXTRACT(YEAR FROM $date)', dtype:'I'});
+        const line = pkg.table({name:'line', pkey:'id'});
+        for (const name of ['id','product_id','tot_price']) line.column({name, dtype:'I'});
+        line.column({name:'invoice_id',dtype:'I'}).relation({related_column:'pairs.invoice.id',relation_name:'lines'});
+        line.aliasColumn({name:'buyer',relation_path:'@invoice_id.customer_id'});
+        line.aliasColumn({name:'year',relation_path:'@invoice_id.year'});
+        line.formulaColumn({name:'amount',sql_formula:'COALESCE($tot_price,0)',dtype:'N'});
+        line.virtualRelation({name:'purchases',table:'pairs.line',condition:'$product_id=:var_product AND $buyer=:var_buyer',
+            var_product:'$product_id',var_buyer:'$buyer'});
+    });
+    const db = model.queries();
+    const pairs = db.table('pairs.line').query({
+        columns: '$product_id, $buyer, @purchases.aggregate(sum($amount) AS sales, pivot=($year,[2024,2025]))',
+        where: '$product_id IS NOT NULL AND $buyer IS NOT NULL AND $year IN (2024,2025)',
+        distinct: true,
+    });
+    const query = pairs.query({columns:'$product_id, $buyer, $sales_2024, $sales_2025',
+        where:'$sales_2025 > :minimum', sqlparams:{minimum:10}});
+    const plan = query.compiled;
+    assert.equal(plan.optimization, 'pair_pivot');
+    assert.equal(plan.sql.split('FROM "pairs"."line"').length, 2);
+    assert.equal(plan.sql.match(/FILTER \(WHERE/g).length, 2);
+    assert.match(plan.sql, /\$1/);
+    assert.deepEqual(plan.params, [10]);
+    const count = query.compile({}, true);
+    assert.ok(count.optimization);
+    assert.deepEqual(count.params, [10]);
 });
