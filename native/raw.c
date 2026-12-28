@@ -14,7 +14,7 @@ static char *argument(napi_env env, napi_callback_info info, void **context, boo
     napi_value args[2];
     size_t count = optimize ? 2 : 1, bytes;
     if (napi_get_cb_info(env, info, &count, args, NULL, context) != napi_ok ||
-        count < 1 || napi_get_value_string_utf8(env, args[0], NULL, 0, &bytes) != napi_ok) {
+        count < 1 || count > (optimize ? 2u : 1u) || napi_get_value_string_utf8(env, args[0], NULL, 0, &bytes) != napi_ok) {
         napi_throw_type_error(env, NULL, "Expected a serialized string");
         return NULL;
     }
@@ -73,8 +73,10 @@ static napi_value create(napi_env env, napi_callback_info info) {
 
 NAPI_MODULE_INIT() {
     (void)exports;
-    napi_value factory;
-    if (napi_create_function(env, "create", NAPI_AUTO_LENGTH, create, NULL, &factory) != napi_ok) {
+    napi_value factory, supported;
+    if (napi_create_function(env, "create", NAPI_AUTO_LENGTH, create, NULL, &factory) != napi_ok ||
+        napi_get_boolean(env, true, &supported) != napi_ok ||
+        napi_set_named_property(env, factory, "supportsOptimization", supported) != napi_ok) {
         napi_throw_error(env, NULL, "Cannot load Rust binding");
         return NULL;
     }

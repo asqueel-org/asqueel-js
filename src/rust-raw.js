@@ -44,8 +44,8 @@ function sqliteStatement(sql) {
 }
 
 export function rustRaw(source, dialect) {
-    const compile = openCompiler(compilerSource(source));
     const optimize = supportsOptimization && dialect === 'postgres';
+    const compile = openCompiler(compilerSource(source), optimize);
     let nativeCalls = 0;
     return {
         get nativeCalls() { return nativeCalls; },
@@ -84,7 +84,8 @@ export function rustRaw(source, dialect) {
             if (inputs) payload.application_inputs = inputs.data;
             let raw;
             do {
-                raw = JSON.parse(compile(JSON.stringify(payload, checkedValue), optimize));
+                const requestText = JSON.stringify(payload, checkedValue);
+                raw = JSON.parse(optimize ? compile(requestText, true) : compile(requestText));
             } while (raw.missing_input && inputs?.supply(raw.missing_input));
             if (raw.error != null) throw new Error(raw.error);
             if (raw.compiler !== 'asqueel-rust-raw/1' || raw.dialect !== dialect)
