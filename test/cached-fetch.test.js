@@ -111,3 +111,22 @@ test('composite owner needs every key in the projection', {skip:!database}, asyn
     await save('$num AS number');
     await assert.rejects(read().query('@sales.count() AS n').fetch(),/primary key/i);
 });
+
+test('cached computed columns read frozen inputs with live callbacks', {skip:!database}, async t=>{
+    const {adapter,owner}=await fixtureDatabase(t);
+    const key=owner+':computed';
+    let factor=2;
+    const db=model.queries(adapter,{computed:{'app.invoice':{
+        computedColumn_score(row,{field}){assert.equal(field,'score');return Number(row.amount)*factor;}
+    }}});
+    const invoice=db.table('app.invoice');
+    await invoice.query({columns:'$id,$score AS points',order_by:'$id'}).fetch({destinationName:key,cacheAdapter:adapter});
+    await adapter.execute('UPDATE invoice SET amount=99');
+    const cache=invoice.cached(key,adapter);
+    assert.deepEqual(await cache.query({columns:'$points',limit:1}).fetch(),[{points:20}]);
+    factor=3;
+    const rows=await invoice.cached(key,adapter).fetch({count:1});
+    assert.equal(rows[0].points,30);
+    assert.equal(Object.hasOwn(rows[0],'amount'),false);
+    await assert.rejects(cache.sort('points'),/sort column/);
+});

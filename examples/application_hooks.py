@@ -18,10 +18,6 @@ def declare(pkg):
     simple = pkg.table('simple')
     simple.options().sysFields()
     simple.column('title', dtype='T')
-    unsupported = pkg.table('unsupported')
-    unsupported.options().sysFields()
-    unsupported.options().fullUpd()
-    unsupported.column('title', dtype='T')
 
 
 def handlers(events):

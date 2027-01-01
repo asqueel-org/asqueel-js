@@ -21,16 +21,11 @@ function sourceData(value, path) {
     error(path, 'options require source data, not callbacks or live objects');
 }
 
-export function readOptions(node, {allowDeferred = false} = {}) {
+export function readOptions(node) {
     const result = new Map();
     const container = node.children.find(n => n.tag === 'options');
     for (const option of container?.children || []) {
         const {tag, a} = option, path = `${node.a.name || node.tag}.${tag}`;
-        if (tag === 'reset') {
-            if (!contract.optionLevels[a.name]?.includes(node.tag)) error(path, 'invalid option reset');
-            for (const [key, value] of result) if (value.tag === a.name) result.delete(key);
-            continue;
-        }
         if (!contract.optionLevels[tag]?.includes(node.tag)) error(path, 'option is not available at this level');
         const spec = {...defaults(tag), ...a};
         sourceData(spec, path);
@@ -40,10 +35,8 @@ export function readOptions(node, {allowDeferred = false} = {}) {
                     error(path, `${key} is required when enabled`);
                 }
             }
-            if (!allowDeferred && ['sysrecords', 'release'].includes(tag)) error(path, `${tag} is deferred in Python`);
         }
-        for (const key of ['master', 'linked_to', 'preference', 'field', 'parent', 'version_field',
-            'relation', 'source', 'caption_field', 'masterfield']) {
+        for (const key of ['linked_to', 'field', 'parent', 'relation', 'caption_field']) {
             if (spec[key] != null && !nonempty(spec[key])) error(path, `${key} must be a nonempty string`);
         }
         for (const key of ['columns', 'scope']) {
@@ -71,13 +64,6 @@ export function readOptions(node, {allowDeferred = false} = {}) {
                     if (typeof v !== (key === 'indexed' ? 'boolean' : 'string')) error(path, `invalid ${field}.${key}`);
                 }
                 if (field === 'id' && own(value, 'type') && value.type !== 'uuid') error(path, 'id.type must be uuid');
-            }
-        }
-        if (tag === 'df' && spec.source != null) error(path, 'table df accepts templates, not source');
-        if (spec.rules?.some(rule => !nonempty(rule))) error(path, 'rules must contain nonempty references');
-        if (spec.handlers) {
-            for (const [version, handler] of Object.entries(spec.handlers)) {
-                if (!/^\d+$/.test(version) || !nonempty(handler)) error(path, 'invalid release handler');
             }
         }
         result.set(optionKey(tag, spec), {tag, spec});

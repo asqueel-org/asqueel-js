@@ -1466,11 +1466,11 @@
       "request": {
         "operation": "select",
         "table": "macro.person",
-        "columns": "$id,@lines.aggr(join($label,';'))",
+        "columns": "$id,@lines.aggregate(sum($label,';') AS _at_lines_label_join)",
         "order_by": "$id"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(SELECT COALESCE(group_concat(\"t0_t0_rows\".value, \"t0_t0_rows\".separator), '') FROM (SELECT COALESCE(NULLIF(CAST(( (COALESCE(CAST((\"t0_t0\".\"amount\") AS TEXT), '') || '!') ) AS text), ''), '') AS value,\n';' AS separator\n FROM \"main\".\"macro_line\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"person_id\"=\"t0\".\"id\")) AS \"t0_t0_rows\") AS \"_lines_label_join\"\n FROM \"main\".\"macro_person\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(SELECT COALESCE(group_concat(\"t0_t0_rows\".value, \"t0_t0_rows\".asq_separator), '') FROM (SELECT COALESCE(NULLIF(CAST(( (COALESCE(CAST((\"t0_t0\".\"amount\") AS TEXT), '') || '!') ) AS text), ''), '') AS value,\n';' AS asq_separator\n FROM \"main\".\"macro_line\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"person_id\"=\"t0\".\"id\")) AS \"t0_t0_rows\") AS \"_lines_label_join\"\n FROM \"main\".\"macro_person\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {}
       },
       "rows": [

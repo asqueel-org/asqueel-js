@@ -1,3 +1,4 @@
+import {storedValue} from './bag-column.js';
 import {names} from './structures.js';
 import {record, columnName, own} from './sql-expressions.js';
 
@@ -30,7 +31,7 @@ export function prepareRecord(table, values, methods = null) {
         if (column && own(column.a, 'sql_generatedExpression')) throw new Error(`Generated column cannot be assigned: ${table.key}.${name}`);
         if (name.startsWith('@') || name === 'pkey' || table.virtual.has(name) || dynamic.has(name.toLowerCase())
             || table.composites.has(name)) continue;
-        data[name] = value;
+        data[name] = storedValue(value, column?.a.dtype);
     }
     for (const [name, column] of table.columns) if (own(column.a, 'sql_value') && !own(data, name)) data[name] = null;
     return data;
@@ -59,14 +60,14 @@ export function guardPartition(table, data, policy, insert) {
 }
 
 export function recordPlan(db, table, operation, values, {
-    pkey, old_record, environment = {}, ignore_partition = false, returningRows = true, methods = null
+    pkey, old_record, environment = {}, ignore_partition = false, returningRows = true, methods = null, selection = null
 } = {}) {
     const policy = partition(table, environment, ignore_partition);
     const insert = operation === 'insert';
     const data = operation === 'delete' ? Object.create(null) : prepareRecord(table, values, methods);
     if (operation !== 'delete') guardPartition(table, data, policy, insert);
     const keys = [];
-    if (!insert) {
+    if (!insert && !selection) {
         const names = keyColumns(table);
         const collisions = names.map((_, i) => '__pkey__' + i).filter(key => own(data, key));
         if (collisions.length) throw new Error(table.key + ': record keys named as key parameters: ' + collisions.join(', '));
@@ -84,5 +85,5 @@ export function recordPlan(db, table, operation, values, {
     const guard = policy && {column: columnName(table.columns.get(policy.field)),
         current: policy.current ?? null, allowed: policy.allowed ?? null};
     return db.readCompiler.record({operation, schema: table.sqlschema, table: table.sqlname,
-        fields, data, keys, partition: guard}, environment);
+        fields, data, keys, partition: guard, ...(selection ? {selection} : {})}, environment);
 }

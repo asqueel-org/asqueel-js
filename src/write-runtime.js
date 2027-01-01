@@ -87,7 +87,7 @@ async function reread(db, table, pkey) {
 function hookContext(db, table) {
     return Object.assign(Object.create(null), db.runtime.hooks?.[table.key] ?? {}, {
         db, fullname: table.key, currentUser: db.environment().user ?? null,
-        currentTrigger: db.scope.trigger, model: db.model.table(table.key),
+        currentTrigger: db.scope?.trigger, model: db.model.table(table.key),
     });
 }
 async function hook(context, name, values, kwargs = {}, required = false) {
@@ -113,11 +113,18 @@ async function fieldTriggers(db, table, event, values, kwargs = {}) {
     }
 }
 
-async function checkPkey(db, table, values, context) {
+export async function checkPkey(db, table, values, context = hookContext(db, table)) {
     const pkey = table.a.pkey;
-    if (values[pkey] != null && values[pkey] !== '') return;
+    if (values[pkey] != null && values[pkey] !== '') return false;
     const col = table.columns.get(pkey);
-    if (col && (own(col.a, 'sql_default') || ['serial', 'serial4'].includes(col.a.dtype))) return;
+    if (col && (own(col.a, 'sql_default') || ['serial', 'serial4'].includes(col.a.dtype))) return true;
+    const value = await pkeyValue(db, table, values, context);
+    if (value != null) values[pkey] = value;
+    return true;
+}
+
+export async function pkeyValue(db, table, values = {}, context = {}) {
+    const pkey = table.a.pkey, col = table.columns.get(pkey);
     let value;
     if (context.newPkeyValue) value = await hook(context, 'newPkeyValue', values);
     else if (keyColumns(table).length > 1) value = recordKey(table, Object.fromEntries(Object.entries(values).filter(([k]) => k !== pkey)));
@@ -129,11 +136,29 @@ async function checkPkey(db, table, values, context) {
         .map(v => typeof v === 'boolean' ? v ? 'True' : 'False' : String(v)).join(table.a.pkey_columns_joiner || '_');
     else if (values.__syscode) value = col.a.size && !col.a.size.includes(':') ? values.__syscode.padEnd(Number(col.a.size), '_') : values.__syscode;
     else if (['T', 'A', 'C'].includes(col.a.dtype) && ['22', ':22', undefined, null].includes(col.a.size)) value = (db.runtime.uuid ?? legacy22)();
-    if (value != null) values[pkey] = value;
+    return value ?? null;
+}
+
+export function newPkeyValue(db, table, values = {}) {
+    return pkeyValue(db, table, values, hookContext(db, table));
 }
 
 /** Run on an operation-local child queue within a reserved write transaction. */
 export async function writeRecord(db, table, operation, input, options) {
+    if (operation === 'insertOrUpdate') {
+        requireRecord(input);
+        const key = input[table.a.pkey];
+        if (key != null && key !== '') {
+            const keys = keyColumns(table), values = keyValues(table, key);
+            const old = await db.table(table.key).query({
+                where: keys.map((k, i) => `$${k}=:key${i}`).join(' AND '),
+                sqlparams: Object.fromEntries(values.map((v, i) => ['key' + i, v])),
+                for_update: true
+            }).fetchRecord(true);
+            if (old) return writeRecord(db, table, 'update', input, {...options, old_record: old});
+        }
+        return writeRecord(db, table, 'insert', input, options);
+    }
     capabilities(db, table, operation);
     let values = input;
     if (operation === 'delete' && (typeof values === 'string' || typeof values === 'number')) {
@@ -197,9 +222,10 @@ export async function writeRecord(db, table, operation, input, options) {
         await fieldTriggers(db, table, 'onDeleting', values);
         await hook(context, 'trigger_onDeleting', values);
         await deleteRelated(db, table, original);
-        await db._executeCompiled(recordPlan(db, table, operation, original, {...options, environment}));
-        const count = await db._executeCompiled({sql: 'SELECT changes() AS n', params: {}});
-        if (count[0].n !== 1) throw new RecordNotFoundError(`${table.key}: DELETE removed ${count[0].n} rows instead of 1`);
+        const deleted = await db._executeCompiled(recordPlan(db, table, operation, original, {...options, environment}));
+        const count = db.dialect === 'postgres' ? deleted.length :
+            (await db._executeCompiled({sql:'SELECT changes() AS n',params:{}}))[0].n;
+        if (count !== 1) throw new RecordNotFoundError(`${table.key}: DELETE removed ${count} rows instead of 1`);
         await fieldTriggers(db, table, 'onDeleted', values);
         await hook(context, 'trigger_onDeleted', values);
         await hook(context, 'trigger_releaseCounters', values);

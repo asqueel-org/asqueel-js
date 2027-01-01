@@ -232,18 +232,6 @@ class Expansion {
   }
   local() {
     let s;
-    if ((s = this.spec("fullUpd")))
-      this.add(s.field, "DHZ", {
-        indexed: true,
-        group: this.group,
-        name_long: "!![en]Full Update TS",
-      });
-    if ((s = this.spec("df"))) {
-      this.add("df_fields", "X", { group: "_" });
-      this.add("df_fbcolumns", "L", { group: "_" });
-      this.add("df_custom_templates", "X", { group: "_" });
-      this.add("df_colswidth", "T", { group: "_" });
-    }
     if ((s = this.spec("counter"))) {
       this.add(s.field, "L", {
         group: this.group,

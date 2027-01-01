@@ -101,3 +101,35 @@ async function* tytxRecords(source) {
 export function readRecords(source, format) {
     return {csv: csvRecords, json: jsonRecords, tytx: tytxRecords}[fileFormat(source, format)](source);
 }
+
+import {toTytx} from '@genrojs/tytx';
+
+export async function writeRows(destination, chunks, format) {
+    const kind = fileFormat(destination, format);
+    if (typeof destination.write !== 'function') throw new TypeError('Expected writable destination');
+    const text = v => v == null ? '' : v instanceof Date ? v.toISOString() : String(v);
+    const csv = fields => fields.map(text).map(s => /[",\r\n]/.test(s) ? '"' + s.replaceAll('"','""') + '"' : s).join(',')+'\r\n';
+    const emit = async s => {
+        if (await destination.write(s) === false && destination.once) {
+            await new Promise((ok,fail)=>{
+                const done=()=>{destination.off('error',error);ok();};
+                const error=e=>{destination.off('drain',done);fail(e);};
+                destination.once('drain',done);
+                destination.once('error',error);
+            });
+        }
+    };
+    let count=0;
+    if (kind==='json') await emit('[');
+    for await (const chunk of chunks) for (const row of chunk) {
+        if (kind==='csv') {
+            if (!count) await emit(csv(Object.keys(row)));
+            await emit(csv(Object.values(row)));
+        } else if (kind==='json') {
+            await emit((count?',':'')+JSON.stringify(row,(_,v)=>typeof v==='bigint'?String(v):v));
+        } else await emit(toTytx(row)+'\n');
+        count++;
+    }
+    if (kind==='json') await emit(']');
+    return count;
+}

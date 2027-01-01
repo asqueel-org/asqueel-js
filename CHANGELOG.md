@@ -6,6 +6,14 @@ All notable changes to asqueel-js are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.13.1] — 2027-01-01
+
+- Reuse eligible compiled read plans on the same model with fresh scalar bindings.
+  Counts and reads use separate keys. Every fetch still queries the database.
+- Reuse PostgreSQL optimizer rewrites for identical SQL without constant slots.
+- Support computed columns, recursive relations, grouped reads, cursors and deferred commit callbacks.
+- Use the shared Rust compiler 0.1.3 for native and browser builds. Add record resolvers, filtered aggregates and search.
+
 ## [0.12.1] — 2026-12-28
 
 - Use the Rust optimizer automatically for native PostgreSQL reads and counts.

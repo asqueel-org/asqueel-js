@@ -21,7 +21,9 @@ export function projectApplication(
     for (const [name, relation] of t.relations.entries())
       relations.set(name.replace(/^@/, ''), {kind: 'ordinary', joiner: relation.attributes.joiner});
     for (const n of t.values())
-      if (n.tag === "virtualRelation")
+      if (n.tag === "recursiveRelation")
+        relations.set(n.attributes.name, { kind: "recursive", a: n.attributes });
+      else if (n.tag === "virtualRelation")
         relations.set(n.attributes.name, { kind: "virtual", a: n.attributes });
     const columns = map(t.columns);
     tables.set(t.fullname, {
@@ -43,7 +45,7 @@ export function projectApplication(
       ),
       declarations: t
         .values()
-        .filter((n) => ["colgroup", "virtualRelation"].includes(n.tag))
+        .filter((n) => ["colgroup", "virtualRelation", "recursiveRelation"].includes(n.tag))
         .map((n) => ({
           kind: n.tag,
           name: n.name,

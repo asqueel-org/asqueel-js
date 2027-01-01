@@ -27,7 +27,7 @@ export function subqueries(root) {
     customer.subQueryColumn({name: 'method_query', query: 'unregistered'});
     const source = {table: 'sq.invoice', where: '$customer_id=#THIS.id'};
     customer.subQueryColumn({name: 'sub_count', dtype: 'L', query: source, aggr: 'count()'});
-    customer.subQueryColumn({name: 'sub_codes', dtype: 'T', query: {...source, order_by: '$id DESC'}, aggr: "join($code, ',', '-')"});
+    customer.subQueryColumn({name: 'sub_codes', dtype: 'T', query: {...source, order_by: '$id DESC'}, aggr: "sum(COALESCE(NULLIF($code,''),'-'), ',')"});
     customer.subQueryColumn({name: 'sub_json', dtype: 'T', query: {...source, order_by: '$id'}, aggr: 'to_json($id,$amount)'});
     customer.subQueryColumn({name: 'scalar_max', dtype: 'R', query: {...source, columns: 'MAX($amount)'}});
     customer.virtualRelation({name: 'large', relation: '@invoices', condition: '$amount>:var_limit', var_limit: '$threshold'});

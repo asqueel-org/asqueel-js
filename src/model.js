@@ -446,7 +446,7 @@ export class ModelNode {
         "aliasColumn",
         "subQueryColumn",
         "bagItemColumn",
-        "pyColumn",
+        "computedColumn",
         "compositeColumn",
       ].includes(this.tag) &&
       this.values().some((c) => c.tag === "relation")

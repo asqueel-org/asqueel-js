@@ -56,7 +56,7 @@ def run_case(case, declaration=declare, callbacks_factory=handlers, tables=('not
         root = config.source.db(dbname, implementation='sqlite')
         root.connection('main', database=path)
         declaration(root.packages().package('app', sqlschema='main', sqlprefix=False))
-        db = AsqueelDb(config).session()
+        db = AsqueelDb(config).open()
         bind_table_classes(db, classes)
         try:
             db.migrate()

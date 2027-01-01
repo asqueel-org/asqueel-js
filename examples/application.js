@@ -26,9 +26,6 @@ export function application(root) {
     cols.column({name: 'document', dtype: 'X'});
     const options = invoice.options();
     options.sysFields({draft: true});
-    options.fullUpd();
-    options.df();
-    options.broadcast({columns: 'amount'});
 
     const row = salesTables.table({name: 'invoice_row'});
     cols = row.columns();

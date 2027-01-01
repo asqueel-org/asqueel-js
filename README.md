@@ -123,6 +123,26 @@ remains read-only in JS. Migration has its own engine.
 Asqueel JS is experimental: see
 [status and limitations](https://asqueel-js.readthedocs.io/en/latest/reference/limitations.html).
 
+## Application values after fetch (0.13 candidate)
+
+During model declaration, add the field to the invoice table. Then register its method when opening the model.
+
+```js
+invoice.computedColumn({name: 'display', dtype: 'T', depends_on: '$number'});
+const db = model.queries(adapter, {
+    computed: {'sales.invoice': {
+        computedColumn_display(row, {field}) {
+            return 'Invoice ' + row.number;
+        }
+    }}
+});
+const rows = await db.table('sales.invoice').query({columns: '$display AS label'}).fetch();
+```
+
+Register a batch hook with `hooks: {'sales.invoice': {onFetch(rows) { /* ... */ }}}` alongside `computed`.
+
+The result exposes only `label`. The current session computes `display` before the batch hook runs. Select computed fields explicitly. Filters, sorting and grouping require SQL expressions. Use `formulaColumn` for calculations the database must perform. To migrate, replace `pyColumn` with `computedColumn`, `required_columns` with `depends_on`, and `py_method` with `method`.
+
 ## Documentation
 
 The manual is on [Read the Docs](https://asqueel-js.readthedocs.io/en/latest/):

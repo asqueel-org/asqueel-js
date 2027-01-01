@@ -6,6 +6,9 @@
   "physical_virtual_collision_rejected": {
     "composition": "_root_.db.packages.app.tables.item.name: conflicting element kinds 'column' and 'formulaColumn'"
   },
+  "virtual_relation_both_targets": {
+    "composition": "virtualRelation: choose either relation or table"
+  },
   "virtual_relation_condition_required": {
     "composition": "virtualRelation: table requires a nonempty condition"
   },

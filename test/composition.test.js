@@ -32,7 +32,7 @@ test('container and declaration identity, input ownership and restored contribut
     });
 });
 
-test('semantic reset and disabled-field metadata survive worker serialization', () => {
+test('disabled-field metadata survive worker serialization', () => {
     const model = defineModel(root => {
         const opts = root.db({name: 'test'}).packages().package({name: 'app'}).table({name: 'item'}).options();
         opts.sysFields({ins: {name_long: 'Created'}});
@@ -43,9 +43,6 @@ test('semantic reset and disabled-field metadata survive worker serialization', 
     assert.deepEqual(restored.toSource(), model.toSource());
     restored.contribution('enable', () => restored.node('db.packages.app.tables.item.options').sysFields({ins: true}));
     assert.deepEqual(restored.node('db.packages.app.tables.item.options.sysFields').getAttr('ins'), {name_long: 'Created'});
-    const reset = defineModel(root => root.db({name: 'test'}).packages().package({name: 'app'}).table({name: 'item'}).options().reset({name: 'sysFields'}));
-    const serialized = modelFromQuerySource(querySource(reset), SqlBuilder);
-    assert.deepEqual(composeModels(model, serialized).toSource(), composeModels(model, reset).toSource());
 });
 
 test('group declarations and explicit formulas survive worker serialization', () => {

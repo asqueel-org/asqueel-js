@@ -168,7 +168,16 @@ export async function completeLinkedInsert(db, table, record, before, options) {
     }
 }
 
-async function lockTable(db, table) {
+const lockModes = new Set(['ACCESS SHARE','ROW SHARE','ROW EXCLUSIVE','SHARE UPDATE EXCLUSIVE',
+    'SHARE','SHARE ROW EXCLUSIVE','EXCLUSIVE','ACCESS EXCLUSIVE']);
+export async function lockTable(db, table, {mode='ACCESS EXCLUSIVE', nowait=false} = {}) {
+    if (!lockModes.has(mode) || typeof nowait !== 'boolean') throw new TypeError('Invalid lock options');
+    if (!db.scope) throw new Error('Table locks require a transaction');
+    if (db.dialect === 'postgres') {
+        const target = quote(table.sqlschema) + '.' + quote(table.sqlname);
+        return db._inScope(() => db.adapter.execute('LOCK TABLE ' + target + ' IN ' + mode + ' MODE' + (nowait ? ' NOWAIT' : '')));
+    }
+    if (db.dialect !== 'sqlite') throw new Error('Table lock unavailable for ' + db.dialect);
     const key = table.mapColumns(keyColumns(table))[0];
     await db._executeCompiled({sql: `UPDATE ${quote(table.sqlschema)}.${quote(table.sqlname)} SET ${quote(key)}=${quote(key)} WHERE 0`, params: {}});
 }

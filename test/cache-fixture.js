@@ -12,6 +12,7 @@ export const fixture = sqlschema => defineModel(root => {
     invoice.column({name:'cid',dtype:'L'}).relation({related_column:'app.customer.id'});
     invoice.column({name:'amount',dtype:'L',name_long:'Total'});
     invoice.column({name:'label',dtype:'T'});
+    invoice.computedColumn({name:'score',dtype:'L',depends_on:'$amount'});
 });
 export const columns = '$id, $cid AS client, @cid.state AS state, $amount, $label, $amount * 2 AS doubled';
 export const grouped = {columns:'$state, COUNT(*) AS n, SUM($amount) AS total',where:'$amount >= :minimum',

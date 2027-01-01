@@ -56,12 +56,9 @@ test('missing dependencies are kept and schemas are outside the grammar', () => 
     assert.throws(() => model(({db}) => db.schemas()), TypeError);
 });
 
-test('enabled options retain Python preconditions and deferred features', () => {
+test('enabled options retain Python preconditions', () => {
     assert.throws(() => model(({table}) => table.options().relidx()).toMigration(), /relation is required/);
     assert.throws(() => model(({table}) => table.options().hierarchical()).toMigration(), /requires id/);
-    assert.throws(() => model(({table}) => table.options().sysrecords({records: {a: {}}})).toMigration(), /deferred in Python/);
-    assert.throws(() => model(({table}) => table.options().release({handlers: {'1': 'upgrade'}})).toMigration(), /deferred in Python/);
-    assert.throws(() => model(({table}) => table.options().retention({field: 'date', days: -1})).toMigration(), /invalid value for attribute 'days'/);
     assert.throws(() => model(({pkg}) => pkg.options().sysFields()).toMigration(), /not available/);
     const cache = model(({db}) => db.options().cachedFetch()).toMigration().root.schemas._asql_.tables._asql_cached_fetch;
     assert.equal(cache.columns.projection.attributes.dtype, 'T');

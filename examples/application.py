@@ -27,9 +27,6 @@ class Application(SqlBuilder):
         cols.column("document", dtype="X")
         opts = invoice.options()
         opts.sysFields(draft=True)
-        opts.fullUpd()
-        opts.df()
-        opts.broadcast("amount")
 
         row = sales.tables().table("invoice_row")
         cols = row.columns()
