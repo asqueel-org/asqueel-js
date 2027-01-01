@@ -21,7 +21,7 @@ test('virtual relation identity and nested ask ownership survive composition and
     assert.deepEqual(b.toSource(),before);
 });
 test('unsupported imported virtual relation attributes fail validation',()=>{
-    for(const attribute of ['order_by','limit','inverse','var_','var_bad-name','x_ui_color']){
+    for(const attribute of ['inverse','var_','var_bad-name','x_ui_color']){
         const b=defineModel(virtualRelations);b.node('db.packages.app.tables.item.virtualRelation_selected').setAttr({[attribute]:null},false,true,false);
         assert.throws(()=>b.validateSource(),/virtualRelation: unsupported/);assert.throws(()=>b.toMigration(),/virtualRelation: unsupported/);
     }
@@ -35,4 +35,13 @@ test('virtual navigation cannot execute an ordinary join with the same column na
         assert.throws(() => queries.compile({operation:'select',table:'app.item',columns:'@'+name+'.name'}),
             {message: 'Relation @'+name+' not found'});
     }
+});
+
+test('virtual relation ordering and limit are accepted by the portable grammar',()=>{
+ const b=defineModel(virtualRelations);
+ b.node('db.packages.app.tables.item.virtualRelation_selected').setAttr({order_by:'$id',limit:1},false,true,false);
+ b.validateSource();
+ const table=b.resolve().table('app.item');
+ assert.equal(table.get('virtualRelation_selected').attributes.limit,1);
+ assert.equal(table.get('virtualRelation_selected').attributes.order_by,'$id');
 });

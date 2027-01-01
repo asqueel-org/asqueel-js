@@ -827,315 +827,6 @@
     ]
   },
   {
-    "name": "reset_clears_configuration",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "composition",
-            "implementation": "sqlite"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app",
-            "sqlschema": "main"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "id",
-            "dtype": "I"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "name",
-            "dtype": "T"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "sysFields",
-          "attributes": {
-            "id": false,
-            "draft": true
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "reset",
-          "attributes": {
-            "name": "sysFields"
-          },
-          "contribution": "later",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "sysFields",
-          "attributes": {
-            "id": false
-          },
-          "contribution": "later",
-          "reject": false,
-          "knownPythonMutation": false
-        }
-      ]
-    ]
-  },
-  {
-    "name": "reset_without_reactivation",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "composition",
-            "implementation": "sqlite"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app",
-            "sqlschema": "main"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "id",
-            "dtype": "I"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "name",
-            "dtype": "T"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "sysFields",
-          "attributes": {
-            "id": false,
-            "draft": true
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "reset",
-          "attributes": {
-            "name": "sysFields"
-          },
-          "contribution": "later",
-          "reject": false,
-          "knownPythonMutation": false
-        }
-      ]
-    ]
-  },
-  {
-    "name": "invalid_reset_keeps_source",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "composition",
-            "implementation": "sqlite"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app",
-            "sqlschema": "main"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "id",
-            "dtype": "I"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "name",
-            "dtype": "T"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "reset",
-          "attributes": {
-            "name": "missing"
-          },
-          "contribution": "main",
-          "reject": true,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "reset",
-          "attributes": {
-            "name": "requires"
-          },
-          "contribution": "main",
-          "reject": true,
-          "knownPythonMutation": false
-        }
-      ]
-    ]
-  },
-  {
     "name": "numbering_dictionary_merges_one_level",
     "mode": "inline",
     "layers": [
@@ -1264,134 +955,6 @@
               "nested": {
                 "b": 2
               }
-            }
-          },
-          "contribution": "later",
-          "reject": false,
-          "knownPythonMutation": false
-        }
-      ]
-    ]
-  },
-  {
-    "name": "named_option_reset_removes_all_instances",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "composition",
-            "implementation": "sqlite"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app",
-            "sqlschema": "main"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "id",
-            "dtype": "I"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "name",
-            "dtype": "T"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "numbering",
-          "attributes": {
-            "field": "name",
-            "parameters": {
-              "prefix": "N"
-            }
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "numbering",
-          "attributes": {
-            "field": "id",
-            "parameters": {
-              "prefix": "I"
-            }
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "reset",
-          "attributes": {
-            "name": "numbering"
-          },
-          "contribution": "later",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "numbering",
-          "attributes": {
-            "field": "name",
-            "parameters": {
-              "padding": 2
             }
           },
           "contribution": "later",
@@ -2393,127 +1956,6 @@
     ]
   },
   {
-    "name": "dictionary_attribute_is_copied",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "composition",
-            "implementation": "sqlite"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app",
-            "sqlschema": "main"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "id",
-            "dtype": "I"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "name",
-            "dtype": "T"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "df",
-          "attributes": {
-            "templates": {
-              "one": {
-                "label": "One"
-              }
-            }
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "df",
-          "attributes": {
-            "templates": {
-              "two": {
-                "label": "Two"
-              }
-            }
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "df",
-          "attributes": {
-            "templates": {
-              "one": {
-                "label": "New"
-              }
-            }
-          },
-          "contribution": "later",
-          "reject": false,
-          "knownPythonMutation": false
-        }
-      ]
-    ]
-  },
-  {
     "name": "anonymous_index_repeated_by_columns",
     "mode": "inline",
     "layers": [
@@ -2615,276 +2057,6 @@
           "attributes": {
             "columns": "name",
             "method": "btree"
-          },
-          "contribution": "later",
-          "reject": false,
-          "knownPythonMutation": false
-        }
-      ]
-    ]
-  },
-  {
-    "name": "records_merge_whole_record_values",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "composition",
-            "implementation": "sqlite"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app",
-            "sqlschema": "main"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "id",
-            "dtype": "I"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "name",
-            "dtype": "T"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "sysrecords",
-          "attributes": {
-            "enabled": false,
-            "records": {
-              "one": {
-                "value": 1
-              }
-            }
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "sysrecords",
-          "attributes": {
-            "enabled": false,
-            "records": {
-              "two": {
-                "value": 2
-              }
-            }
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "sysrecords",
-          "attributes": {
-            "enabled": false,
-            "records": {
-              "one": {
-                "other": 3
-              }
-            }
-          },
-          "contribution": "main",
-          "reject": true,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "sysrecords",
-          "attributes": {
-            "enabled": false,
-            "records": {
-              "one": {
-                "other": 3
-              }
-            }
-          },
-          "contribution": "later",
-          "reject": false,
-          "knownPythonMutation": false
-        }
-      ]
-    ]
-  },
-  {
-    "name": "handlers_merge_and_conflict",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "composition",
-            "implementation": "sqlite"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app",
-            "sqlschema": "main"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "id",
-            "dtype": "I"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "name",
-            "dtype": "T"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "release",
-          "attributes": {
-            "enabled": false,
-            "handlers": {
-              "1": "app.first"
-            }
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "release",
-          "attributes": {
-            "enabled": false,
-            "handlers": {
-              "2": "app.second"
-            }
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "release",
-          "attributes": {
-            "enabled": false,
-            "handlers": {
-              "1": "app.conflict"
-            }
-          },
-          "contribution": "main",
-          "reject": true,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "release",
-          "attributes": {
-            "enabled": false,
-            "handlers": {
-              "1": "app.changed"
-            }
           },
           "contribution": "later",
           "reject": false,
@@ -3282,514 +2454,6 @@
             "ins": {
               "name_long": "Created"
             }
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        }
-      ]
-    ]
-  },
-  {
-    "name": "independent_reset_only",
-    "mode": "layers",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "composition",
-            "implementation": "sqlite"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app",
-            "sqlschema": "main"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "id",
-            "dtype": "I"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "name",
-            "dtype": "T"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "name_long": "Base",
-            "foo_bar_color": "blue"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "sysFields",
-          "attributes": {
-            "id": false,
-            "ins": {
-              "indexed": true
-            },
-            "draft": true
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        }
-      ],
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "composition",
-            "implementation": "sqlite"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app",
-            "sqlschema": "main"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "reset",
-          "attributes": {
-            "name": "sysFields"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        }
-      ]
-    ]
-  },
-  {
-    "name": "independent_reset_then_reactivate",
-    "mode": "layers",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "composition",
-            "implementation": "sqlite"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app",
-            "sqlschema": "main"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "id",
-            "dtype": "I"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "name",
-            "dtype": "T"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "name_long": "Base",
-            "foo_bar_color": "blue"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "sysFields",
-          "attributes": {
-            "id": false,
-            "ins": {
-              "indexed": true
-            },
-            "draft": true
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        }
-      ],
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "composition",
-            "implementation": "sqlite"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app",
-            "sqlschema": "main"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "reset",
-          "attributes": {
-            "name": "sysFields"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "sysFields",
-          "attributes": {
-            "id": false
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        }
-      ]
-    ]
-  },
-  {
-    "name": "reset_survives_recomposition",
-    "mode": "recompose",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "composition",
-            "implementation": "sqlite"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app",
-            "sqlschema": "main"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "id",
-            "dtype": "I"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "name",
-            "dtype": "T"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "name_long": "Base",
-            "foo_bar_color": "blue"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "sysFields",
-          "attributes": {
-            "id": false,
-            "ins": {
-              "indexed": true
-            },
-            "draft": true
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        }
-      ],
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "composition",
-            "implementation": "sqlite"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app",
-            "sqlschema": "main"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          },
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {},
-          "contribution": "main",
-          "reject": false,
-          "knownPythonMutation": false
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "reset",
-          "attributes": {
-            "name": "sysFields"
           },
           "contribution": "main",
           "reject": false,
@@ -13109,7 +11773,7 @@
     ]
   },
   {
-    "name": "application/option_3_full_update",
+    "name": "removed/fullUpd",
     "mode": "inline",
     "layers": [
       [
@@ -13167,72 +11831,8 @@
           "tag": "fullUpd",
           "attributes": {
             "field": "changed"
-          }
-        }
-      ]
-    ]
-  },
-  {
-    "name": "application/disabled_3_full_update",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "cases"
-          }
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app"
-          }
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "tables",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables",
-          "tag": "table",
-          "attributes": {
-            "name": "item"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "columns",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.columns",
-          "tag": "column",
-          "attributes": {
-            "dtype": "T",
-            "name": "name"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "fullUpd",
-          "attributes": {
-            "field": "changed",
-            "enabled": false
-          }
+          },
+          "reject": true
         }
       ]
     ]
@@ -13498,7 +12098,7 @@
     ]
   },
   {
-    "name": "application/option_6_dynamic_fields",
+    "name": "removed/df",
     "mode": "inline",
     "layers": [
       [
@@ -13558,74 +12158,8 @@
             "templates": {
               "card": "a"
             }
-          }
-        }
-      ]
-    ]
-  },
-  {
-    "name": "application/disabled_6_dynamic_fields",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "cases"
-          }
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app"
-          }
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "tables",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables",
-          "tag": "table",
-          "attributes": {
-            "name": "item"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "columns",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.columns",
-          "tag": "column",
-          "attributes": {
-            "dtype": "T",
-            "name": "name"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "df",
-          "attributes": {
-            "templates": {
-              "card": "a"
-            },
-            "enabled": false
-          }
+          },
+          "reject": true
         }
       ]
     ]
@@ -14421,7 +12955,7 @@
     ]
   },
   {
-    "name": "application/option_13_retention",
+    "name": "removed/retention",
     "mode": "inline",
     "layers": [
       [
@@ -14480,79 +13014,14 @@
           "attributes": {
             "field": "created",
             "days": 30
-          }
+          },
+          "reject": true
         }
       ]
     ]
   },
   {
-    "name": "application/disabled_13_retention",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "cases"
-          }
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app"
-          }
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "tables",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables",
-          "tag": "table",
-          "attributes": {
-            "name": "item"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "columns",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.columns",
-          "tag": "column",
-          "attributes": {
-            "dtype": "T",
-            "name": "name"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "retention",
-          "attributes": {
-            "field": "created",
-            "days": 30,
-            "enabled": false
-          }
-        }
-      ]
-    ]
-  },
-  {
-    "name": "application/option_14_broadcast",
+    "name": "removed/broadcast",
     "mode": "inline",
     "layers": [
       [
@@ -14612,80 +13081,14 @@
             "columns": [
               "name"
             ]
-          }
+          },
+          "reject": true
         }
       ]
     ]
   },
   {
-    "name": "application/disabled_14_broadcast",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "cases"
-          }
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app"
-          }
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "tables",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables",
-          "tag": "table",
-          "attributes": {
-            "name": "item"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "columns",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.columns",
-          "tag": "column",
-          "attributes": {
-            "dtype": "T",
-            "name": "name"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ],
-            "enabled": false
-          }
-        }
-      ]
-    ]
-  },
-  {
-    "name": "application/option_15_archive",
+    "name": "removed/archive",
     "mode": "inline",
     "layers": [
       [
@@ -14741,77 +13144,14 @@
         {
           "parent": "db.packages.app.tables.item.options",
           "tag": "archive",
-          "attributes": {}
+          "attributes": {},
+          "reject": true
         }
       ]
     ]
   },
   {
-    "name": "application/disabled_15_archive",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "cases"
-          }
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app"
-          }
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "tables",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables",
-          "tag": "table",
-          "attributes": {
-            "name": "item"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "columns",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.columns",
-          "tag": "column",
-          "attributes": {
-            "dtype": "T",
-            "name": "name"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "archive",
-          "attributes": {
-            "enabled": false
-          }
-        }
-      ]
-    ]
-  },
-  {
-    "name": "application/option_16_enabled_when",
+    "name": "removed/enabled_when",
     "mode": "inline",
     "layers": [
       [
@@ -14869,78 +13209,14 @@
           "tag": "enabled_when",
           "attributes": {
             "preference": "feature.enabled"
-          }
+          },
+          "reject": true
         }
       ]
     ]
   },
   {
-    "name": "application/disabled_16_enabled_when",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "cases"
-          }
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app"
-          }
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "tables",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables",
-          "tag": "table",
-          "attributes": {
-            "name": "item"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "columns",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.columns",
-          "tag": "column",
-          "attributes": {
-            "dtype": "T",
-            "name": "name"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "enabled_when",
-          "attributes": {
-            "preference": "feature.enabled",
-            "enabled": false
-          }
-        }
-      ]
-    ]
-  },
-  {
-    "name": "application/option_17_system_records",
+    "name": "removed/sysrecords",
     "mode": "inline",
     "layers": [
       [
@@ -14998,77 +13274,14 @@
           "tag": "sysrecords",
           "attributes": {
             "enabled": false
-          }
+          },
+          "reject": true
         }
       ]
     ]
   },
   {
-    "name": "application/disabled_17_system_records",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "cases"
-          }
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app"
-          }
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "tables",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables",
-          "tag": "table",
-          "attributes": {
-            "name": "item"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "columns",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.columns",
-          "tag": "column",
-          "attributes": {
-            "dtype": "T",
-            "name": "name"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "sysrecords",
-          "attributes": {
-            "enabled": false
-          }
-        }
-      ]
-    ]
-  },
-  {
-    "name": "application/option_18_release",
+    "name": "removed/release",
     "mode": "inline",
     "layers": [
       [
@@ -15126,71 +13339,8 @@
           "tag": "release",
           "attributes": {
             "enabled": false
-          }
-        }
-      ]
-    ]
-  },
-  {
-    "name": "application/disabled_18_release",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "cases"
-          }
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app"
-          }
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "tables",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables",
-          "tag": "table",
-          "attributes": {
-            "name": "item"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "columns",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.columns",
-          "tag": "column",
-          "attributes": {
-            "dtype": "T",
-            "name": "name"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "release",
-          "attributes": {
-            "enabled": false
-          }
+          },
+          "reject": true
         }
       ]
     ]
@@ -15624,73 +13774,6 @@
         {
           "parent": "db.packages.app.tables.item.options",
           "tag": "sysFields",
-          "attributes": {}
-        }
-      ]
-    ]
-  },
-  {
-    "name": "application/physical_overrides",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "cases"
-          }
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "storage",
-            "sqlschema": "actual",
-            "sqlprefix": false
-          }
-        },
-        {
-          "parent": "db.packages.storage",
-          "tag": "tables",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.storage.tables",
-          "tag": "table",
-          "attributes": {
-            "sqlname": "custom_table",
-            "name": "item",
-            "pkey": "id"
-          }
-        },
-        {
-          "parent": "db.packages.storage.tables.item",
-          "tag": "columns",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.storage.tables.item.columns",
-          "tag": "column",
-          "attributes": {
-            "dtype": "L",
-            "sqlname": "custom_id",
-            "name": "id"
-          }
-        },
-        {
-          "parent": "db.packages.storage.tables.item",
-          "tag": "options",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.storage.tables.item.options",
-          "tag": "fullUpd",
           "attributes": {}
         }
       ]
@@ -16362,97 +14445,6 @@
     ]
   },
   {
-    "name": "application/explicit_system_column_and_column_dynamic_fields",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "cases"
-          }
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app"
-          }
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "tables",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables",
-          "tag": "table",
-          "attributes": {
-            "pkey": "natural_key",
-            "name": "item"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "columns",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.columns",
-          "tag": "column",
-          "attributes": {
-            "dtype": "T",
-            "name": "natural_key"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item.columns",
-          "tag": "column",
-          "attributes": {
-            "dtype": "DHZ",
-            "indexed": false,
-            "comment": "Customized",
-            "name": "__ins_ts"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item.columns",
-          "tag": "column",
-          "attributes": {
-            "dtype": "X",
-            "name": "details"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item.columns.details",
-          "tag": "df",
-          "attributes": {
-            "source": "item.fields"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "options",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "sysFields",
-          "attributes": {
-            "id": false,
-            "draft": true
-          }
-        }
-      ]
-    ]
-  },
-  {
     "name": "application/composite_foreign_key_remapping",
     "mode": "inline",
     "layers": [
@@ -17036,7 +15028,7 @@
     ]
   },
   {
-    "name": "060/pyColumn_computed",
+    "name": "060/computedColumn_computed",
     "mode": "inline",
     "layers": [
       [
@@ -17086,11 +15078,11 @@
         },
         {
           "parent": "db.packages.app.tables.item",
-          "tag": "pyColumn",
+          "tag": "computedColumn",
           "attributes": {
             "name": "computed",
             "method": "symbolic_function",
-            "required_columns": "$id",
+            "depends_on": "$id",
             "dtype": "T",
             "static": true
           }
@@ -17948,65 +15940,6 @@
           "tag": "encryption",
           "attributes": {
             "mode": "symmetric"
-          }
-        }
-      ]
-    ]
-  },
-  {
-    "name": "060/column_dynamic_fields",
-    "mode": "inline",
-    "layers": [
-      [
-        {
-          "parent": "",
-          "tag": "db",
-          "attributes": {
-            "name": "current",
-            "implementation": "sqlite"
-          }
-        },
-        {
-          "parent": "db",
-          "tag": "packages",
-          "attributes": {}
-        },
-        {
-          "parent": "db.packages",
-          "tag": "package",
-          "attributes": {
-            "name": "app"
-          }
-        },
-        {
-          "parent": "db.packages.app",
-          "tag": "table",
-          "attributes": {
-            "name": "item",
-            "pkey": "id"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "id",
-            "dtype": "I"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item",
-          "tag": "column",
-          "attributes": {
-            "name": "name",
-            "dtype": "T"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item.columns.name",
-          "tag": "df",
-          "attributes": {
-            "source": "schema.fields"
           }
         }
       ]
@@ -19069,15 +17002,6 @@
           "parent": "db.packages.app.tables.item.options",
           "tag": "counter",
           "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
-          }
         }
       ]
     ]
@@ -20818,15 +18742,6 @@
           "attributes": {
             "field": "position"
           }
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
-          }
         }
       ]
     ]
@@ -20904,15 +18819,6 @@
           "tag": "counter",
           "attributes": {
             "field": "position"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
           }
         }
       ]
@@ -20992,15 +18898,6 @@
             "field": "position",
             "scope": "ancestor_id"
           }
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
-          }
         }
       ]
     ]
@@ -21079,15 +18976,6 @@
           "tag": "counter",
           "attributes": {
             "field": "position"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
           }
         },
         {
@@ -21189,15 +19077,6 @@
           }
         },
         {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
-          }
-        },
-        {
           "parent": "db.packages.app",
           "tag": "table",
           "attributes": {
@@ -21293,15 +19172,6 @@
           "tag": "counter",
           "attributes": {
             "field": "position"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
           }
         },
         {
@@ -21401,15 +19271,6 @@
           }
         },
         {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
-          }
-        },
-        {
           "parent": "db.packages.app",
           "tag": "table",
           "attributes": {
@@ -21503,15 +19364,6 @@
           "tag": "counter",
           "attributes": {
             "field": "position"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
           }
         },
         {
@@ -21612,15 +19464,6 @@
           }
         },
         {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
-          }
-        },
-        {
           "parent": "db.packages.app",
           "tag": "table",
           "attributes": {
@@ -21714,15 +19557,6 @@
           "attributes": {
             "field": "position"
           }
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
-          }
         }
       ]
     ]
@@ -21801,15 +19635,6 @@
           "tag": "counter",
           "attributes": {
             "field": "position"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
           }
         },
         {
@@ -21907,15 +19732,6 @@
           "tag": "counter",
           "attributes": {
             "field": "position"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
           }
         },
         {
@@ -22020,15 +19836,6 @@
           "tag": "counter",
           "attributes": {
             "field": "position"
-          }
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
           }
         },
         {
@@ -22139,15 +19946,6 @@
           "parent": "db.packages.app.tables.item.options",
           "tag": "counter",
           "attributes": {}
-        },
-        {
-          "parent": "db.packages.app.tables.item.options",
-          "tag": "broadcast",
-          "attributes": {
-            "columns": [
-              "name"
-            ]
-          }
         }
       ]
     ]

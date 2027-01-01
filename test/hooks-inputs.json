@@ -393,18 +393,26 @@
     "fails": false
   },
   {
-    "name": "unsupported_option_fails_explicitly",
+    "name": "insert_or_update_preserves_write_cycle",
     "steps": [
       {
-        "op": "insert",
-        "table": "app.unsupported",
+        "op": "insertOrUpdate",
+        "table": "app.plain",
         "values": {
-          "title": "blocked"
+          "id": 21,
+          "title": "First"
+        }
+      },
+      {
+        "op": "insertOrUpdate",
+        "table": "app.plain",
+        "values": {
+          "id": 21,
+          "title": "Changed"
         }
       }
     ],
-    "fails": true,
-    "error": "option fullUpd"
+    "fails": false
   },
   {
     "name": "whole_transaction_rolls_back",

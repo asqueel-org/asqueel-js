@@ -7,6 +7,20 @@ table hooks, SQL, then the after-triggers and after-hooks. See the Python pages
 [Transactions](https://asqueel.readthedocs.io/en/latest/guide/transactions.html) and
 [Hooks](https://asqueel.readthedocs.io/en/latest/guide/hooks.html).
 
+## Insert or update
+
+Use `await table.insertOrUpdate(record)` when the caller can supply a key.
+The write transaction reads the visible row by key and passes it to the update
+cycle as `old_record`. With a missing key or no matching row, the insert cycle runs.
+
+## Selected rows
+
+Use `await query.fetchPkeys()` to inspect keys in query order.
+`await query.update(values)` and `await query.update(row => { row.paid = true; })`
+return updated keys. `await query.delete()` returns the selected rows.
+These commands use the application write cycle within one transaction.
+Use `table.sql_update(record)` and `table.sql_delete(record)` for direct writes by key.
+
 ## Records and transactions
 
 ```js

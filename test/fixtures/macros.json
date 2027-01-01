@@ -474,9 +474,9 @@
         "order_by": "$id"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( (COALESCE(CAST((\"t0\".\"name\") AS TEXT), '') || ' - ' || COALESCE(CAST((\"t0\".\"surname\") AS TEXT), '') || ' (' || COALESCE(CAST((\"t1\".\"name\") AS TEXT), '') || ')') ) AS \"label\",\n( (COALESCE(CAST((( (COALESCE(CAST((\"t0\".\"name\") AS TEXT), '') || ' - ' || COALESCE(CAST((\"t0\".\"surname\") AS TEXT), '') || ' (' || COALESCE(CAST((\"t1\".\"name\") AS TEXT), '') || ')') )) AS TEXT), '') || ': ' || COALESCE(CAST((\"t0\".\"amount\" * :f1_factor) AS TEXT), '')) ) AS \"priced\"\n FROM \"main\".\"macro_person\" AS \"t0\"\n       LEFT JOIN \"main\".\"macro_city\" AS \"t1\" ON ((\"t0\".\"city_id\")=\"t1\".\"id\")\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( (COALESCE(CAST((\"t0\".\"name\") AS TEXT), '') || ' - ' || COALESCE(CAST((\"t0\".\"surname\") AS TEXT), '') || ' (' || COALESCE(CAST((\"t1\".\"name\") AS TEXT), '') || ')') ) AS \"label\",\n( (COALESCE(CAST((( (COALESCE(CAST((\"t0\".\"name\") AS TEXT), '') || ' - ' || COALESCE(CAST((\"t0\".\"surname\") AS TEXT), '') || ' (' || COALESCE(CAST((\"t1\".\"name\") AS TEXT), '') || ')') )) AS TEXT), '') || ': ' || COALESCE(CAST((\"t0\".\"amount\" * :__asq_f1_factor) AS TEXT), '')) ) AS \"priced\"\n FROM \"main\".\"macro_person\" AS \"t0\"\n       LEFT JOIN \"main\".\"macro_city\" AS \"t1\" ON ((\"t0\".\"city_id\")=\"t1\".\"id\")\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_factor": 2
+          "__asq_f1_factor": 2
         }
       },
       "rows": [
@@ -902,10 +902,10 @@
         "order_by": "$id"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( ((\"t0\".\"amount\">=:f1_low AND \"t0\".\"amount\"<=:f1_high AND :f1_low IS NOT NULL AND :f1_high IS NOT NULL) OR (:f1_low IS NULL AND :f1_high IS NOT NULL AND \"t0\".\"amount\"<=:f1_high) OR (:f1_low IS NOT NULL AND :f1_high IS NULL AND \"t0\".\"amount\">=:f1_low) OR (:f1_low IS NULL AND :f1_high IS NULL)) ) AS \"within\",\n( ((\"t0\".\"amount\">=\"t0\".\"low_bound\" AND \"t0\".\"amount\"<=\"t0\".\"high_bound\" AND \"t0\".\"low_bound\" IS NOT NULL AND \"t0\".\"high_bound\" IS NOT NULL) OR (\"t0\".\"low_bound\" IS NULL AND \"t0\".\"high_bound\" IS NOT NULL AND \"t0\".\"amount\"<=\"t0\".\"high_bound\") OR (\"t0\".\"low_bound\" IS NOT NULL AND \"t0\".\"high_bound\" IS NULL AND \"t0\".\"amount\">=\"t0\".\"low_bound\") OR (\"t0\".\"low_bound\" IS NULL AND \"t0\".\"high_bound\" IS NULL)) ) AS \"within_fields\",\n( ('within=' || COALESCE(CAST((( ((\"t0\".\"amount\">=:f1_low AND \"t0\".\"amount\"<=:f1_high AND :f1_low IS NOT NULL AND :f1_high IS NOT NULL) OR (:f1_low IS NULL AND :f1_high IS NOT NULL AND \"t0\".\"amount\"<=:f1_high) OR (:f1_low IS NOT NULL AND :f1_high IS NULL AND \"t0\".\"amount\">=:f1_low) OR (:f1_low IS NULL AND :f1_high IS NULL)) )) AS TEXT), '')) ) AS \"range_label\"\n FROM \"main\".\"macro_person\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( ((\"t0\".\"amount\">=:__asq_f1_low AND \"t0\".\"amount\"<=:__asq_f1_high AND :__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NOT NULL) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NOT NULL AND \"t0\".\"amount\"<=:__asq_f1_high) OR (:__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NULL AND \"t0\".\"amount\">=:__asq_f1_low) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NULL)) ) AS \"within\",\n( ((\"t0\".\"amount\">=\"t0\".\"low_bound\" AND \"t0\".\"amount\"<=\"t0\".\"high_bound\" AND \"t0\".\"low_bound\" IS NOT NULL AND \"t0\".\"high_bound\" IS NOT NULL) OR (\"t0\".\"low_bound\" IS NULL AND \"t0\".\"high_bound\" IS NOT NULL AND \"t0\".\"amount\"<=\"t0\".\"high_bound\") OR (\"t0\".\"low_bound\" IS NOT NULL AND \"t0\".\"high_bound\" IS NULL AND \"t0\".\"amount\">=\"t0\".\"low_bound\") OR (\"t0\".\"low_bound\" IS NULL AND \"t0\".\"high_bound\" IS NULL)) ) AS \"within_fields\",\n( ('within=' || COALESCE(CAST((( ((\"t0\".\"amount\">=:__asq_f1_low AND \"t0\".\"amount\"<=:__asq_f1_high AND :__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NOT NULL) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NOT NULL AND \"t0\".\"amount\"<=:__asq_f1_high) OR (:__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NULL AND \"t0\".\"amount\">=:__asq_f1_low) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NULL)) )) AS TEXT), '')) ) AS \"range_label\"\n FROM \"main\".\"macro_person\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_low": 10,
-          "f1_high": 20
+          "__asq_f1_low": 10,
+          "__asq_f1_high": 20
         }
       },
       "rows": [
@@ -1314,12 +1314,12 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\"\n FROM \"main\".\"macro_person\" AS \"t0\"\nWHERE (((( ((\"t0\".\"amount\">=:f1_low AND \"t0\".\"amount\"<=:f1_high AND :f1_low IS NOT NULL AND :f1_high IS NOT NULL) OR (:f1_low IS NULL AND :f1_high IS NOT NULL AND \"t0\".\"amount\"<=:f1_high) OR (:f1_low IS NOT NULL AND :f1_high IS NULL AND \"t0\".\"amount\">=:f1_low) OR (:f1_low IS NULL AND :f1_high IS NULL)) )>=:low AND ( ((\"t0\".\"amount\">=:f1_low AND \"t0\".\"amount\"<=:f1_high AND :f1_low IS NOT NULL AND :f1_high IS NOT NULL) OR (:f1_low IS NULL AND :f1_high IS NOT NULL AND \"t0\".\"amount\"<=:f1_high) OR (:f1_low IS NOT NULL AND :f1_high IS NULL AND \"t0\".\"amount\">=:f1_low) OR (:f1_low IS NULL AND :f1_high IS NULL)) )<=:high AND :low IS NOT NULL AND :high IS NOT NULL) OR (:low IS NULL AND :high IS NOT NULL AND ( ((\"t0\".\"amount\">=:f1_low AND \"t0\".\"amount\"<=:f1_high AND :f1_low IS NOT NULL AND :f1_high IS NOT NULL) OR (:f1_low IS NULL AND :f1_high IS NOT NULL AND \"t0\".\"amount\"<=:f1_high) OR (:f1_low IS NOT NULL AND :f1_high IS NULL AND \"t0\".\"amount\">=:f1_low) OR (:f1_low IS NULL AND :f1_high IS NULL)) )<=:high) OR (:low IS NOT NULL AND :high IS NULL AND ( ((\"t0\".\"amount\">=:f1_low AND \"t0\".\"amount\"<=:f1_high AND :f1_low IS NOT NULL AND :f1_high IS NOT NULL) OR (:f1_low IS NULL AND :f1_high IS NOT NULL AND \"t0\".\"amount\"<=:f1_high) OR (:f1_low IS NOT NULL AND :f1_high IS NULL AND \"t0\".\"amount\">=:f1_low) OR (:f1_low IS NULL AND :f1_high IS NULL)) )>=:low) OR (:low IS NULL AND :high IS NULL)))\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\"\n FROM \"main\".\"macro_person\" AS \"t0\"\nWHERE (((( ((\"t0\".\"amount\">=:__asq_f1_low AND \"t0\".\"amount\"<=:__asq_f1_high AND :__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NOT NULL) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NOT NULL AND \"t0\".\"amount\"<=:__asq_f1_high) OR (:__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NULL AND \"t0\".\"amount\">=:__asq_f1_low) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NULL)) )>=:low AND ( ((\"t0\".\"amount\">=:__asq_f1_low AND \"t0\".\"amount\"<=:__asq_f1_high AND :__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NOT NULL) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NOT NULL AND \"t0\".\"amount\"<=:__asq_f1_high) OR (:__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NULL AND \"t0\".\"amount\">=:__asq_f1_low) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NULL)) )<=:high AND :low IS NOT NULL AND :high IS NOT NULL) OR (:low IS NULL AND :high IS NOT NULL AND ( ((\"t0\".\"amount\">=:__asq_f1_low AND \"t0\".\"amount\"<=:__asq_f1_high AND :__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NOT NULL) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NOT NULL AND \"t0\".\"amount\"<=:__asq_f1_high) OR (:__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NULL AND \"t0\".\"amount\">=:__asq_f1_low) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NULL)) )<=:high) OR (:low IS NOT NULL AND :high IS NULL AND ( ((\"t0\".\"amount\">=:__asq_f1_low AND \"t0\".\"amount\"<=:__asq_f1_high AND :__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NOT NULL) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NOT NULL AND \"t0\".\"amount\"<=:__asq_f1_high) OR (:__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NULL AND \"t0\".\"amount\">=:__asq_f1_low) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NULL)) )>=:low) OR (:low IS NULL AND :high IS NULL)))\nORDER BY \"t0\".\"id\"",
         "params": {
           "low": 1,
           "high": 1,
-          "f1_low": 10,
-          "f1_high": 20
+          "__asq_f1_low": 10,
+          "__asq_f1_high": 20
         }
       },
       "rows": [
@@ -1432,10 +1432,10 @@
         "order_by": "$id"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(  ( SELECT (COALESCE(CAST((\"t0_t0\".\"amount\") AS TEXT), '')) AS \"_COALESCE_CAST___amount__AS_TEXT_______\"\n FROM \"main\".\"macro_line\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"person_id\"=\"t0\".\"id\" AND ((\"t0_t0\".\"amount\">=:s1_low AND \"t0_t0\".\"amount\"<=:s1_high AND :s1_low IS NOT NULL AND :s1_high IS NOT NULL) OR (:s1_low IS NULL AND :s1_high IS NOT NULL AND \"t0_t0\".\"amount\"<=:s1_high) OR (:s1_low IS NOT NULL AND :s1_high IS NULL AND \"t0_t0\".\"amount\">=:s1_low) OR (:s1_low IS NULL AND :s1_high IS NULL)))\nORDER BY \"t0_t0\".\"id\"\nLIMIT 1 )  ) AS \"first_label\"\n FROM \"main\".\"macro_person\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(  ( SELECT (COALESCE(CAST((\"t0_t0\".\"amount\") AS TEXT), '')) AS \"_COALESCE_CAST___amount__AS_TEXT_______\"\n FROM \"main\".\"macro_line\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"person_id\"=\"t0\".\"id\" AND ((\"t0_t0\".\"amount\">=:__asq_s1_low AND \"t0_t0\".\"amount\"<=:__asq_s1_high AND :__asq_s1_low IS NOT NULL AND :__asq_s1_high IS NOT NULL) OR (:__asq_s1_low IS NULL AND :__asq_s1_high IS NOT NULL AND \"t0_t0\".\"amount\"<=:__asq_s1_high) OR (:__asq_s1_low IS NOT NULL AND :__asq_s1_high IS NULL AND \"t0_t0\".\"amount\">=:__asq_s1_low) OR (:__asq_s1_low IS NULL AND :__asq_s1_high IS NULL)))\nORDER BY \"t0_t0\".\"id\"\nLIMIT 1 )  ) AS \"first_label\"\n FROM \"main\".\"macro_person\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "s1_low": 1,
-          "s1_high": 15
+          "__asq_s1_low": 1,
+          "__asq_s1_high": 15
         }
       },
       "rows": [
@@ -1466,33 +1466,33 @@
       "request": {
         "operation": "select",
         "table": "macro.person",
-        "columns": "$id,@lines.aggr(join($label,';'))",
+        "columns": "$id,@lines.aggregate(sum($label,';') AS _at_lines_label_join)",
         "order_by": "$id"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(SELECT COALESCE(group_concat(\"t0_t0_rows\".value, \"t0_t0_rows\".separator), '') FROM (SELECT COALESCE(NULLIF(CAST(( (COALESCE(CAST((\"t0_t0\".\"amount\") AS TEXT), '') || '!') ) AS text), ''), '') AS value,\n';' AS separator\n FROM \"main\".\"macro_line\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"person_id\"=\"t0\".\"id\")) AS \"t0_t0_rows\") AS \"_lines_label_join\"\n FROM \"main\".\"macro_person\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(SELECT COALESCE(group_concat(\"t0_t0_rows\".value, \"t0_t0_rows\".asq_separator), '') FROM (SELECT COALESCE(NULLIF(CAST(( (COALESCE(CAST((\"t0_t0\".\"amount\") AS TEXT), '') || '!') ) AS text), ''), '') AS value,\n';' AS asq_separator\n FROM \"main\".\"macro_line\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"person_id\"=\"t0\".\"id\")) AS \"t0_t0_rows\") AS \"_at_lines_label_join\"\n FROM \"main\".\"macro_person\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {}
       },
       "rows": [
         {
           "id": 1,
-          "_lines_label_join": "5!;18!"
+          "_at_lines_label_join": "5!;18!"
         },
         {
           "id": 2,
-          "_lines_label_join": "10!"
+          "_at_lines_label_join": "10!"
         },
         {
           "id": 3,
-          "_lines_label_join": ""
+          "_at_lines_label_join": ""
         },
         {
           "id": 4,
-          "_lines_label_join": ""
+          "_at_lines_label_join": ""
         },
         {
           "id": 5,
-          "_lines_label_join": ""
+          "_at_lines_label_join": ""
         }
       ]
     },
@@ -1529,10 +1529,10 @@
         "order_by": "$id"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( (COALESCE(CAST((\"t1\".\"name\") AS TEXT), '') || ' - ' || COALESCE(CAST((\"t1\".\"surname\") AS TEXT), '') || ' (' || COALESCE(CAST((\"t2\".\"name\") AS TEXT), '') || ')') ) AS \"_at_person_id_label\",\n( ((\"t1\".\"amount\">=:f1_low AND \"t1\".\"amount\"<=:f1_high AND :f1_low IS NOT NULL AND :f1_high IS NOT NULL) OR (:f1_low IS NULL AND :f1_high IS NOT NULL AND \"t1\".\"amount\"<=:f1_high) OR (:f1_low IS NOT NULL AND :f1_high IS NULL AND \"t1\".\"amount\">=:f1_low) OR (:f1_low IS NULL AND :f1_high IS NULL)) ) AS \"_at_person_id_within\"\n FROM \"main\".\"macro_line\" AS \"t0\"\n       LEFT JOIN \"main\".\"macro_person\" AS \"t1\" ON ((\"t0\".\"person_id\")=\"t1\".\"id\")\n       LEFT JOIN \"main\".\"macro_city\" AS \"t2\" ON ((\"t1\".\"city_id\")=\"t2\".\"id\")\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( (COALESCE(CAST((\"t1\".\"name\") AS TEXT), '') || ' - ' || COALESCE(CAST((\"t1\".\"surname\") AS TEXT), '') || ' (' || COALESCE(CAST((\"t2\".\"name\") AS TEXT), '') || ')') ) AS \"_at_person_id_label\",\n( ((\"t1\".\"amount\">=:__asq_f1_low AND \"t1\".\"amount\"<=:__asq_f1_high AND :__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NOT NULL) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NOT NULL AND \"t1\".\"amount\"<=:__asq_f1_high) OR (:__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NULL AND \"t1\".\"amount\">=:__asq_f1_low) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NULL)) ) AS \"_at_person_id_within\"\n FROM \"main\".\"macro_line\" AS \"t0\"\n       LEFT JOIN \"main\".\"macro_person\" AS \"t1\" ON ((\"t0\".\"person_id\")=\"t1\".\"id\")\n       LEFT JOIN \"main\".\"macro_city\" AS \"t2\" ON ((\"t1\".\"city_id\")=\"t2\".\"id\")\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_low": 10,
-          "f1_high": 20
+          "__asq_f1_low": 10,
+          "__asq_f1_high": 20
         }
       },
       "rows": [
@@ -1664,7 +1664,7 @@
         "table": "macro.person",
         "columns": "#TEMPLATE('${x}', #TEMPLATE('${y}', $name AS y) AS x)"
       },
-      "rejected": true
+      "rejected": false
     },
     {
       "name": "empty_arguments",
@@ -1766,7 +1766,7 @@
         "table": "macro.person",
         "columns": "#TEMPLATE('#tag') AS label"
       },
-      "rejected": true
+      "rejected": false
     }
   ]
 }

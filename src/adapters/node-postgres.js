@@ -1,6 +1,6 @@
 import {Client} from 'pg';
 
-/** One read-only PostgreSQL session, shared by model queries and transactions. */
+/** One PostgreSQL session, read-only by default, shared by model queries and transactions. */
 export async function openNodePostgres(config, {readOnly = true} = {}) {
     const client = new Client(config);
     await client.connect();
@@ -12,7 +12,7 @@ export async function openNodePostgres(config, {readOnly = true} = {}) {
         throw error;
     }
     return {
-        dialect: 'postgres',
+        dialect: 'postgres', readOnly,
         async query(sql, params = []) {
             const result = await client.query(sql, params);
             return result.rows;

@@ -1,3 +1,8 @@
+import {finishRows} from './computed.js';
+export function visible(fields) {
+    const hidden = new Set(fields.flatMap(field=>field.computed?.hidden ?? []));
+    return fields.filter(field=>!hidden.has(field.name));
+}
 import {splitClauses} from './sqlite-conversion.js';
 
 const aggregate = /\b(?:count|sum|avg|min|max|string_agg|array_agg|json_agg|bool_and|bool_or)\s*\(/i;
@@ -12,7 +17,7 @@ export function describe(compiled, expressions) {
         names.add(name);
         const kind = source ? 'column' :
             terms.length === fields.length && aggregate.test(terms[i]) ? 'aggregate' : 'expression';
-        return {name,dtype,source,origin,ui,kind};
+        return {name,dtype,source,origin,ui,kind,...(fields[i].computed ? {computed:fields[i].computed} : {})};
     });
     columns.push({name:'_rowidx', dtype:'L', source:null, origin:null, ui:{}, kind:'technical'});
     return JSON.stringify({version:1, columns});
@@ -91,10 +96,11 @@ export class CachedQuery {
                     delete options.order_by;
                 }
                 if (steps.length === 1) {
-                    const grouped = options.group_by || options.having || options.distinct ||
+                    const grouped = options.group_by || options.rollup || options.cube || options.grouping_sets ||
+                        options.having || options.distinct ||
                         aggregate.test(options.columns);
                     if (!options.columns || options.columns.trim() === '*')
-                        options.columns = fields.map(f => '$'+f.name).join(', ');
+                        options.columns = visible(fields).map(f => '$'+f.name).join(', ');
                     if (!(count && last) && !grouped && !options.order_by) {
                         const index = row.sort_sqltable ? '_sortidx' : '_rowidx';
                         options.order_by = '$'+index;
@@ -111,9 +117,9 @@ export class CachedQuery {
             }
             const {environment,methods} = db.compilerScope();
             const plan = db.readCompiler.compile({operation:count?'count':'select',steps,environment},methods);
-            if (inspect) return plan.resultColumns;
+            if (inspect) return plan.resultColumns.filter(c=>!plan.projection?.[0]?.computed?.hidden.includes(c.name));
             const rows = await adapter.query(plan.sql,plan.params);
-            return count ? Number(Object.values(rows[0])[0]) : rows;
+            return count ? Number(Object.values(rows[0])[0]) : finishRows(db,row.tablename,rows,plan.projection?.[0]?.computed);
         });
     }
 }

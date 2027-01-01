@@ -21,7 +21,7 @@ def corpus():
     """TABLES, ROWS and model() of the reference test module, without its test imports."""
     tree = ast.parse((CORE / 'tests/test_composed_reads_backends.py').read_text())
     keep = [node for node in tree.body
-            if isinstance(node, ast.Assign) and node.targets[0].id in ('TABLES', 'ROWS')
+            if isinstance(node, ast.Assign) and node.targets[0].id in ('TABLES', 'ROWS', 'PRODUCT_COLUMNS', 'PRODUCT_QUERY', 'LINE_CUSTOMER')
             or isinstance(node, ast.FunctionDef) and node.name == 'model']
     scope = {'SqlDatabaseConfig': SqlDatabaseConfig}
     exec(compile(ast.Module(body=keep, type_ignores=[]), 'test_composed_reads_backends.py', 'exec'), scope)
@@ -42,7 +42,7 @@ def build(db, recipe):
 def oracle():
     TABLES, ROWS, model = corpus()
     owner = AsqueelDb(model('sqlite'))
-    db = owner.session()
+    db = owner.open()
     try:
         for name, columns in TABLES.items():
             db.execute(f'CREATE TABLE {name}({columns})').close()
@@ -67,7 +67,7 @@ def oracle():
         return dict(cases=cases)
     finally:
         db.rollback()
-        owner.close()
+        db.close()
 
 
 if __name__ == '__main__':

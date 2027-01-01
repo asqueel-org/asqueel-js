@@ -1,7 +1,7 @@
 import {scalar} from './sql-expressions.js';
 import {parameterMatches, substituteParameters} from './parameter-tokens.js';
 
-/** SQLite preparation ported from Python 0.7.0's adapter, including unused kwargs. */
+/** Keep collection slots separate from caller bindings, as in the Python adapter. */
 export function prepareParameters(sql, values = {}, environment = {}) {
     const params = Object.assign(Object.create(null), structuredClone(values));
     sql = sql.replaceAll('\\:', '\x01');
@@ -9,17 +9,19 @@ export function prepareParameters(sql, values = {}, environment = {}) {
         const name = match.groups.parameter;
         if (!Object.hasOwn(params, name)) params[name] = name.startsWith('env_') ? environment[name.slice(4)] ?? null : null;
     }
+    let serial = 0;
     for (const [name, value] of Object.entries(params)) {
         if (Array.isArray(value)) {
             if (!/^[A-Za-z_]\w*$/.test(name)) throw new Error('Invalid collection parameter name');
-            const slots = value.map((item, i) => {
-                const key = `${name}${i}`;
-                if (Object.hasOwn(params, key)) throw new Error(`Collision among expanded parameters: ${key}`);
-                params[key] = scalar(item);
-                return `:${key}`;
-            });
+            let names;
+            do {
+                serial++;
+                names = value.map((_, i) => `__asq_l${serial}_${i}`);
+            } while (names.some(key => Object.hasOwn(params, key)));
             delete params[name];
-            sql = substituteParameters(sql, match => match.groups.parameter === name ? `(${slots.join(',')}) ` : match[0]);
+            names.forEach((key, i) => { params[key] = scalar(value[i]); });
+            const expanded = names.length ? `(${names.map(key => ':' + key).join(',')})` : '(SELECT NULL WHERE 1=0)';
+            sql = substituteParameters(sql, match => match.groups.parameter === name ? expanded : match[0]);
         } else params[name] = scalar(typeof value === 'string' && /^\\[$@]/.test(value) ? value.slice(1) : value);
     }
     sql = sql.replace(/(\(*)(["\w]["\w.]*) +IS +(NOT +)?(TRUE|FALSE)/gi,

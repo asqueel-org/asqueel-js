@@ -21,15 +21,15 @@ const put = (object, key, value) => Object.defineProperty(object, key, {value, e
 const SINGLETONS = new Set(['packages', 'extensions', 'tables', 'columns',
     'virtual_columns', 'composites', 'constraints', 'indexes', 'options']);
 const NAMED = new Set(['package', 'table', 'column', 'aliasColumn', 'formulaColumn',
-    'subQueryColumn', 'pyColumn', 'compositeColumn', 'extension', 'constraint', 'index', 'bagItemColumn']);
+    'subQueryColumn', 'computedColumn', 'compositeColumn', 'extension', 'constraint', 'index', 'bagItemColumn']);
 const ROUTES = {column: 'columns', formulaColumn: 'virtual_columns', aliasColumn: 'virtual_columns',
-    subQueryColumn: 'virtual_columns', pyColumn: 'virtual_columns', compositeColumn: 'composites',
+    subQueryColumn: 'virtual_columns', computedColumn: 'virtual_columns', compositeColumn: 'composites',
     index: 'indexes', bagItemColumn: 'virtual_columns'};
 const VIRTUAL = {aliasColumn: ['relation_path'], formulaColumn: ['sql_formula', 'select', 'exists'],
-    subQueryColumn: ['query'], pyColumn: ['py_method', 'method'], bagItemColumn: ['bagcolumn', 'itempath']};
-const POSITIONAL = {...Object.fromEntries([...NAMED, 'db', 'type', 'reset', 'colgroup', 'connection', 'subtable', 'virtualRelation'].map(k => [k, 'name'])),
+    subQueryColumn: ['query'], computedColumn: ['method'], bagItemColumn: ['bagcolumn', 'itempath']};
+const POSITIONAL = {...Object.fromEntries([...NAMED, 'db', 'type', 'colgroup', 'connection', 'subtable', 'virtualRelation', 'recursiveRelation'].map(k => [k, 'name'])),
     relation: 'related_column', requires: 'packages', hierarchical: 'columns',
-    counter: 'scope', relidx: 'relation', partition: 'name', numbering: 'field', broadcast: 'columns'};
+    counter: 'scope', relidx: 'relation', partition: 'name', numbering: 'field'};
 function inPackage(node) {
     for (; node; node = parentOf(node)) if (node.nodeTag === 'package') return true;
     return false;
@@ -64,13 +64,26 @@ export class CompositionBuilder extends BuilderBase {
         return this.wrapSource(node);
     }
 
+    _validateRecursiveRelation(attributes) {
+        for (const key of ['relation', 'through']) {
+            const path = attributes[key];
+            if (key === 'through' && path == null) continue;
+            if (typeof path !== 'string' || !path.trim().startsWith('@'))
+                throw new Error('recursiveRelation: ' + key + ' requires a relation path');
+        }
+    }
+
     validateSource() {
         const walk = bag => {
             for (const node of bag.getNodes()) {
                 this.validateNodeValues(node.nodeTag, node.value, node.getAttr());
+                if (node.nodeTag === 'options' && node.getAttr('_meta')?.option_resets != null)
+                    throw new Error('Unsupported option reset metadata');
+                if (node.nodeTag === 'recursiveRelation') this._validateRecursiveRelation(node.getAttr());
                 if (node.nodeTag === 'virtualRelation') {
                     this._validateVirtualRelation(node.getAttr());
                     const {table, condition} = node.getAttr();
+                    if (table && node.getAttr("relation")) throw new Error("virtualRelation: choose either relation or table");
                     if (table && (condition == null || typeof condition === 'string' && !condition.trim()))
                         throw new Error('virtualRelation: table requires a nonempty condition');
                 }
@@ -141,7 +154,7 @@ export class CompositionBuilder extends BuilderBase {
                 }
                 if (value === false && dictionary(old)) put(disabled, key, copy(old));
             }
-            const depth = ['records', 'handlers', 'parameters', 'templates'].includes(key)
+            const depth = key === 'parameters'
                 || node.nodeTag === 'sysFields' && contract.sysFields.includes(key) ? 1 : 0;
             assign(result, key, value, [key], depth);
         }
@@ -155,11 +168,6 @@ export class CompositionBuilder extends BuilderBase {
 
     _validateOption(tag, parent, attributes, existing) {
         const owner = parentOf(parent);
-        if (tag === 'df' && parent?.nodeTag === 'column') {
-            if (attributes.enabled !== false && !attributes.source && !existing?.attr.source) throw new Error('column df requires source');
-            if (attributes.templates != null) throw new Error('column df accepts source, not templates');
-            return;
-        }
         if(tag==='driver') {
             if(owner?.attr.options!=null)throw new Error('Use driver() or legacy connection options, not both');
             const dialect=(owner?.attr.implementation || parentOf(owner)?.attr.implementation || 'sqlite').split(':')[0];
@@ -169,7 +177,7 @@ export class CompositionBuilder extends BuilderBase {
         if (!contract.optionLevels[tag].includes(owner?.nodeTag)) throw new Error(`${tag}: option is not available at this level`);
         readOptions({tag: owner.nodeTag, a: owner.getAttr(), children: [{tag: 'options', children: [
             {tag, a: {...existing?.getAttr(), ...attributes}},
-        ]}]}, {allowDeferred: true});
+        ]}]});
     }
 
     commandOnNode(node, tag, value, attrs) {
@@ -232,11 +240,13 @@ export class CompositionBuilder extends BuilderBase {
                 && !families.some(prefix=>k.startsWith(prefix)&&/^[\p{L}_][\p{L}\p{N}_]*$/u.test(k.slice(prefix.length))))
                 throw new Error(`${tag}: unknown attribute ${k}`);
         }
+        if (tag === "column" && attributes.encrypted === true) attributes.encrypted = "R";
         this.validateNodeValues(tag, null, attributes);
         for (const key of ['name', 'namespace']) if (attributes[key] != null && tag !== 'connection') {
             if (typeof attributes[key] !== 'string' || !attributes[key].trim() || /[.@$/\\]/.test(attributes[key])) throw new Error(`${tag}.${key}: invalid name or path separator`);
         }
         if (own(attributes, 'metadata') || own(attributes, 'x_ui')) throw new Error(`${tag}: use flat namespaced attributes`);
+        if (tag === 'recursiveRelation') this._validateRecursiveRelation(attributes);
         if (tag === 'virtualRelation') this._validateVirtualRelation(attributes);
         if (tag === 'subtable') {
             const declared = new Set(this.schema[tag].attributes.parameters.map(p => p.name));
@@ -275,21 +285,8 @@ export class CompositionBuilder extends BuilderBase {
             if (attributes.cnd && attributes.foreign_key) throw new Error('relation with cnd has no foreign key');
             if (!own(attributes, 'foreign_key')) attributes.foreign_key = !attributes.cnd;
         }
-        if (tag === 'reset') {
-            this.validateParent(tag, parent?.nodeTag);
-            const name = attributes.name;
-            if (!contract.optionLevels[name]?.includes(parentOf(parent)?.nodeTag)) throw new Error(`Cannot reset unknown option ${name} at this level`);
-            for (const node of bag.getNodes()) if (node.nodeTag === name) {
-                this._attributeOrigins.delete(pathOf(node));
-                bag.popNode(node.label);
-            }
-            const meta = copy(parent.attr._meta || {});
-            meta.option_resets = [...new Set([...(meta.option_resets || []), name])].sort();
-            parent.setAttr({_meta: meta}, false, true, false);
-            return parent;
-        }
         let label;
-        if (['colgroup', 'subtable', 'virtualRelation'].includes(tag)) label = `${tag}_${attributes.name}`;
+        if (['colgroup', 'subtable', 'virtualRelation', 'recursiveRelation'].includes(tag)) label = `${tag}_${attributes.name}`;
         if (SINGLETONS.has(tag)) label = tag;
         if (NAMED.has(tag)) {
             if (attributes.node_label != null) throw new Error(`${tag}: node_label is fixed by its SQL name`);
@@ -326,12 +323,12 @@ export class CompositionBuilder extends BuilderBase {
                 if (existing.nodeTag !== tag) throw new Error(`conflicting element kind for ${tag}`);
                 return existing;
             }
-            if (['package', 'connection', 'subtable', 'virtualRelation'].includes(tag) || own(contract.optionLevels, tag) || inPackage(parent)) {
+            if (['package', 'connection', 'subtable', 'virtualRelation', 'recursiveRelation'].includes(tag) || own(contract.optionLevels, tag) || inPackage(parent)) {
                 return this._composeAttributes(existing, attributes, tag);
             }
         }
         if (own(contract.optionLevels, tag) && !this.schema[tag].node_label) attributes.node_label = label;
-        if (['colgroup', 'subtable', 'virtualRelation'].includes(tag)) attributes.node_label = label;
+        if (['colgroup', 'subtable', 'virtualRelation', 'recursiveRelation'].includes(tag)) attributes.node_label = label;
         const child = super.setChild(bag, tag, value, attributes, parentOverride);
         const stored = {...child.getAttr(), ...Object.fromEntries(Object.entries(attributes).filter(([k]) => !['node_label', 'node_position'].includes(k)))};
         child.setAttr(copy(stored), false, false, false);
@@ -375,12 +372,6 @@ export class CompositionBuilder extends BuilderBase {
                 const group = incoming._meta?.colgroup;
                 if (existing.nodeTag !== tag && group && existing.attr.group?.startsWith(group + '.')) delete incoming.group;
                 this._composeAttributes(existing, incoming, tag);
-                if (tag === 'options') {
-                    const resets = attributes._meta?.option_resets || [];
-                    for (const child of children(existing)) if (resets.includes(child.nodeTag)) existing.value.popNode(child.label);
-                    if (resets.length) existing.setAttr({_meta: {...existing.attr._meta,
-                        option_resets: [...new Set([...(existing.attr._meta?.option_resets || []), ...resets])].sort()}}, false, true, false);
-                }
             }
             if (descendants.length || branch) {
                 if (!(existing.value instanceof SourceBag)) existing.setValue(new this.constructor._sourceClass(null, this));

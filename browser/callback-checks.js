@@ -1,4 +1,3 @@
-import {pythonPlan, expectedPlan} from '../test/native-plan.js';
 import {openBrowserSQLite} from '../src/adapters/browser-sqlite.js';
 import {defineModel} from '../src/index.js';
 import {equal, migrateSQLite} from '../src/sqlite.js';
@@ -17,7 +16,7 @@ export async function callbackChecks() {
         const events = [], query = model.queries(db, {methods: compilerMethods(events)});
         for (const c of oracle.cases) {
             events.length = 0;
-            if (!equal(pythonPlan(query.compile(c.request), c.compiled), expectedPlan(c))) throw new Error(`Callback SQL/parameters differ: ${c.name}`);
+            if (!equal(query.compile(c.request), c.compiled)) throw new Error(`Callback SQL/parameters differ: ${c.name}`);
             if (!equal(events, c.events)) throw new Error(`Callback calls differ: ${c.name}`);
             if (!equal(await query.execute(c.request), c.rows)) throw new Error(`Callback results differ: ${c.name}`);
         }
@@ -34,7 +33,6 @@ export async function callbackChecks() {
             if (!equal(await model.queries(db, {methods: compilerMethods()}).execute(c.request), c.rows)) throw new Error(`Callback reread differs: ${c.name}`);
         checks.push('IndexedDB reopen: dynamic callbacks still identical to Python');
         const cases = callbackCacheProbe(model);
-        for (const [i, c] of cases.entries()) c.compiled = pythonPlan(c.compiled, oracle.cache[i].compiled);
         if (!equal(cases, oracle.cache)) throw new Error('Callback cache differs from Python');
         checks.push('Environment cache and formula recomputation identical to Python');
         return checks;

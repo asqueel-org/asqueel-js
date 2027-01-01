@@ -32,7 +32,7 @@ def subquery_model():
     customer.subQueryColumn('method_query', query='unregistered')
     source = dict(table='sq.invoice', where='$customer_id=#THIS.id')
     customer.subQueryColumn('sub_count', dtype='L', query=source, aggr='count()')
-    customer.subQueryColumn('sub_codes', dtype='T', query=dict(source, order_by='$id DESC'), aggr="join($code, ',', '-')")
+    customer.subQueryColumn('sub_codes', dtype='T', query=dict(source, order_by='$id DESC'), aggr="sum(COALESCE(NULLIF($code,''),'-'), ',')")
     customer.subQueryColumn('sub_json', dtype='T', query=dict(source, order_by='$id'), aggr='to_json($id,$amount)')
     customer.subQueryColumn('scalar_max', dtype='R', query=dict(source, columns='MAX($amount)'))
     customer.virtualRelation('large', relation='@invoices', condition='$amount>:var_limit', var_limit='$threshold')

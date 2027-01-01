@@ -1,3 +1,4 @@
+import {visible} from './cache-query.js';
 import {CachedQuery, describe, restore} from './cache-query.js';
 /** PostgreSQL materialized selections on a dedicated cache connection. */
 const queues=new WeakMap();
@@ -65,7 +66,7 @@ export class CachedSelection {
             return work(adapter,this.#db,row,fields);
         });
     }
-    get metadata() { return this.#read((adapter,db,row,fields) => fields); }
+    get metadata() { return this.#read((adapter,db,row,fields) => visible(fields).map(({computed,...rest})=>rest)); }
     query(options = {}) {
         // Queue the revision check now, even when the first fetch is deferred.
         const revision = () => transaction(this.adapter,async adapter =>
@@ -80,14 +81,17 @@ export class CachedSelection {
         return transaction(this.adapter,async db=>{
             await db.query('SELECT pg_advisory_xact_lock(hashtext($1))',[this.key]);
             const row={...await locked(db,this.table,this.key),...change},fields=await columns(db,row.sqltable);
+            const metadata=JSON.parse(row.projection || '{}').columns ?? [];
+            const blocked=new Set(metadata.flatMap(f=>f.computed?.steps.flatMap(s=>s.outputs)??[]));
+            const hidden=new Set(metadata.flatMap(f=>f.computed?.hidden??[]));
             let order='_rowidx';
             if(row.sort_order_by){order=row.sort_order_by.split(',').map(part=>{
                 const match=part.trim().match(/^"?([A-Za-z_][A-Za-z0-9_]*)"?\s*(ASC|DESC)?(?:\s+NULLS\s+(FIRST|LAST))?$/i);
-                if(!match||!fields.some(f=>f.name===match[1]))throw new Error('Invalid cached sort column');
+                if(!match||blocked.has(match[1])||!fields.some(f=>f.name===match[1]))throw new Error('Invalid cached sort column');
                 return ident(match[1])+' '+(match[2]??'ASC').toUpperCase()+(match[3]?' NULLS '+match[3].toUpperCase():'');
             }).join(', ')+', _rowidx';}
             const params=[],conditions=[];
-            if(row.search_seed){const text=fields.filter(f=>f.text).map(f=>`COALESCE(${ident(f.name)},'')`).join(" || ' ' || ");if(!text)throw new Error('No text column to search');
+            if(row.search_seed){const text=fields.filter(f=>f.text&&!hidden.has(f.name)).map(f=>`COALESCE(${ident(f.name)},'')`).join(" || ' ' || ");if(!text)throw new Error('No text column to search');
                 for(const token of row.search_seed.trim().split(/\s+/)){params.push('%'+token.replace(/[\\%_]/g,c=>'\\'+c)+'%');conditions.push(`(${text}) ILIKE $${params.length} ESCAPE '\\'`);}}
             await db.execute('DROP TABLE IF EXISTS '+qualified(sort));
             const active=row.sort_order_by!==null||row.search_seed!==null;
@@ -98,12 +102,9 @@ export class CachedSelection {
     }
     async fetch({start=0,count=null}={}) {
         if(!Number.isSafeInteger(start)||start<0||count!==null&&(!Number.isSafeInteger(count)||count<1))throw new Error('Invalid cache window');
-        return transaction(this.adapter,async db=>{
-            const row=await locked(db,this.table,this.key,'SHARE');const idx=row.sort_sqltable?'s._sortidx':'r._rowidx';
-            const from=qualified(row.sqltable)+' r'+(row.sort_sqltable?' JOIN '+qualified(row.sort_sqltable)+' s USING (_rowidx)':'');
-            return db.query(`SELECT r.* FROM ${from} WHERE ${idx}>=$1 ORDER BY ${idx} LIMIT $2`,[start,count]);
-        });
+        return this.query({offset:start,limit:count}).fetch();
     }
+
 }
 export async function cleanupCachedTables(adapter,owner) {
     destination(owner+':cleanup');

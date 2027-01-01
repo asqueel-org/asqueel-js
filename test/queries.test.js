@@ -39,7 +39,6 @@ test('unknown model fields and unsupported syntax fail before execution', () => 
         {operation: 'select', table: 'notes.person', columns: '$missing'},
         {operation: 'select', table: 'notes.person', where: '$id=1; DELETE FROM query_people'},
         {operation: 'select', table: 'notes.person', limit: -1},
-        {operation: 'select', table: 'notes.person', where: '$id IN :ids', sqlparams: {ids: [1], ids0: 2}},
         {operation: 'select', table: 'notes.person', columns: '#UNKNOWN($id)'},
         {operation: 'select', table: 'notes.person', for_update: true},
         {operation: 'insert', table: 'notes.person', values: {id: NaN}},

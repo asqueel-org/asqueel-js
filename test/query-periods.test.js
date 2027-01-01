@@ -1,4 +1,3 @@
-import {pythonPlan} from './native-plan.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assertSameSource} from './source-parity.js';
@@ -14,8 +13,8 @@ test('PERIOD model/migrate match independent Python', () => {
 });
 for (const c of oracle.cases) test(`Period SQL/parameters exactly match Python: ${c.name}`, () => {
     const before = structuredClone(c.request), source = model.toTytx();
-    assert.deepEqual(pythonPlan(model.queries().compile(c.request), c.compiled), c.compiled);
-    assert.deepEqual(pythonPlan(model.queries().compile(c.request), c.compiled), c.compiled);
+    assert.deepEqual(model.queries().compile(c.request), c.compiled);
+    assert.deepEqual(model.queries().compile(c.request), c.compiled);
     assert.deepEqual(c.request, before);
     assert.equal(model.toTytx(), source);
 });

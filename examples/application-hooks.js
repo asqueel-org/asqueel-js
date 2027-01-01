@@ -16,10 +16,6 @@ export function applicationHooks(root) {
     const simple = pkg.table({name: 'simple'});
     simple.options().sysFields();
     simple.column({name: 'title', dtype: 'T'});
-    const unsupported = pkg.table({name: 'unsupported'});
-    unsupported.options().sysFields();
-    unsupported.options().fullUpd();
-    unsupported.column({name: 'title', dtype: 'T'});
 }
 
 /** Test/demo hooks use exactly the same event body and mutations as application_hooks.py. */

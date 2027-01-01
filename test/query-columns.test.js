@@ -24,7 +24,7 @@ test('query.columns describes the ordered result before fetch', async () => {
         const identifier = {name: 'id', dtype: 'I', source: 'app.city.id', name_long: 'Identifier', name_short: null};
         const related = {name: '_at_state_name', dtype: 'T', source: 'app.state.name', name_long: 'State name', name_short: 'State'};
         const expected = [identifier, related, {...related, name: 'StateName'}, {...identifier, name: 'City ID'},
-            {name: 'next_id', dtype: null, source: null, name_long: null, name_short: null}];
+            {name: 'next_id', dtype: 'L', source: null, name_long: null, name_short: null}];
         // No physical tables exist yet.
         assert.deepEqual(query.columns, expected);
         assert.deepEqual(table.query('$region AS area').columns, [{...related, name: 'area', name_long: 'Region'}]);

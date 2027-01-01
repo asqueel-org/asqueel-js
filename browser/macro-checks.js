@@ -1,12 +1,11 @@
-import {pythonPlan, expectedPlan, currentCorpus, templateValues} from '../test/native-plan.js';
+import {templateValues} from '../test/template-values.js';
 import {openBrowserSQLite} from '../src/adapters/browser-sqlite.js';
 import {defineModel} from '../src/index.js';
 import {equal, migrateSQLite} from '../src/sqlite.js';
 import {sourceRows} from '../src/source-bag.js';
 import {queryMacros} from '../examples/query-macros.js';
-import legacy from '../test/fixtures/macros.json' with {type: 'json'};
+import oracle from '../test/fixtures/macros.json' with {type: 'json'};
 
-const oracle = currentCorpus(legacy);
 export async function macroChecks() {
     const id = `asqueel-macro-test-${crypto.randomUUID()}`, checks = [];
     const model = defineModel(queryMacros);
@@ -17,7 +16,7 @@ export async function macroChecks() {
         checks.push('Macro model and migration JSON identical to Python');
         const query = model.queries(db);
         for (const c of oracle.cases) {
-            if (!equal(pythonPlan(query.compile(c.request), c.compiled), expectedPlan(c))) throw new Error(`Macro SQL/parameters differ: ${c.name}`);
+            if (!equal(query.compile(c.request), c.compiled)) throw new Error(`Macro SQL/parameters differ: ${c.name}`);
             if (!equal(await query.execute(c.request), c.rows)) throw new Error(`Macro results differ: ${c.name}`);
         }
         checks.push(`${oracle.cases.length} #TEMPLATE/#IN_RANGE cases: SQL, parameters and results identical to Python (NULL, quoting, inclusive/open ranges, formulas and macros)`);

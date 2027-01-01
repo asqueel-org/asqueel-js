@@ -405,9 +405,9 @@
         "columns": "$id,$adjusted"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t0\".\"unit_price\" * :f1_rate ) AS \"adjusted\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t0\".\"unit_price\" * :__asq_f1_rate ) AS \"adjusted\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_rate": 1.2
+          "__asq_f1_rate": 1.2
         }
       },
       "rows": [
@@ -433,10 +433,10 @@
         "columns": "$id,$discounted,$adjusted"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( ( \"t0\".\"unit_price\" * :f2_rate ) - :f1_rate ) AS \"discounted\",\n( \"t0\".\"unit_price\" * :f2_rate ) AS \"adjusted\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( ( \"t0\".\"unit_price\" * :__asq_f2_rate ) - :__asq_f1_rate ) AS \"discounted\",\n( \"t0\".\"unit_price\" * :__asq_f2_rate ) AS \"adjusted\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_rate": 3,
-          "f2_rate": 1.2
+          "__asq_f1_rate": 3,
+          "__asq_f2_rate": 1.2
         }
       },
       "rows": [
@@ -470,10 +470,10 @@
         "order_by": "$adjusted,$id"
       },
       "compiled": {
-        "sql": "SELECT ( \"t0\".\"unit_price\" * :f1_rate ) AS first,\n( \"t0\".\"unit_price\" * :f1_rate ) AS second\n FROM \"main\".\"read_item\" AS \"t0\"\nWHERE (( \"t0\".\"unit_price\" * :f1_rate ) > :minimum)\nORDER BY ( \"t0\".\"unit_price\" * :f1_rate ),\"t0\".\"id\"",
+        "sql": "SELECT ( \"t0\".\"unit_price\" * :__asq_f1_rate ) AS first,\n( \"t0\".\"unit_price\" * :__asq_f1_rate ) AS second\n FROM \"main\".\"read_item\" AS \"t0\"\nWHERE (( \"t0\".\"unit_price\" * :__asq_f1_rate ) > :minimum)\nORDER BY 1,\"t0\".\"id\"",
         "params": {
           "minimum": 10,
-          "f1_rate": 1.2
+          "__asq_f1_rate": 1.2
         }
       },
       "rows": [
@@ -499,10 +499,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t0\".\"unit_price\" * :f1_rate ) AS \"adjusted\"\n FROM \"main\".\"read_item\" AS \"t0\"\nWHERE (\"t0\".\"unit_price\" > :rate)\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t0\".\"unit_price\" * :__asq_f1_rate ) AS \"adjusted\"\n FROM \"main\".\"read_item\" AS \"t0\"\nWHERE (\"t0\".\"unit_price\" > :rate)\nORDER BY \"t0\".\"id\"",
         "params": {
           "rate": 15,
-          "f1_rate": 1.2
+          "__asq_f1_rate": 1.2
         }
       },
       "rows": [
@@ -525,11 +525,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT ( \"t0\".\"unit_price\" * :__f1_rate ) AS \"adjusted\"\n FROM \"main\".\"read_item\" AS \"t0\"\nWHERE (\"t0\".\"unit_price\" > :f1_rate)\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT ( \"t0\".\"unit_price\" * :__asq_f1_rate ) AS \"adjusted\"\n FROM \"main\".\"read_item\" AS \"t0\"\nWHERE (\"t0\".\"unit_price\" > :f1_rate)\nORDER BY \"t0\".\"id\"",
         "params": {
           "f1_rate": 15,
           "_f1_rate": 1,
-          "__f1_rate": 1.2
+          "__asq_f1_rate": 1.2
         }
       },
       "rows": [
@@ -546,9 +546,9 @@
         "columns": "$id,$total"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( ( \"t0\".\"unit_price\" * :f1_rate ) * \"t0\".\"qty\" ) AS \"total\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( ( \"t0\".\"unit_price\" * :__asq_f1_rate ) * \"t0\".\"qty\" ) AS \"total\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_rate": 1.2
+          "__asq_f1_rate": 1.2
         }
       },
       "rows": [
@@ -574,9 +574,9 @@
         "columns": "$id,$converted,$converted_alias"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t0\".\"unit_price\" * ( \"t1\".\"conversion_factor\" * :f1_rate ) ) AS \"converted\",\n( \"t0\".\"unit_price\" * ( \"t1\".\"conversion_factor\" * :f1_rate ) ) AS \"converted_alias\"\n FROM \"main\".\"read_item\" AS \"t0\"\n       LEFT JOIN \"main\".\"read_currency\" AS \"t1\" ON ((\"t0\".\"currency_id\")=\"t1\".\"id\")\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t0\".\"unit_price\" * ( \"t1\".\"conversion_factor\" * :__asq_f1_rate ) ) AS \"converted\",\n( \"t0\".\"unit_price\" * ( \"t1\".\"conversion_factor\" * :__asq_f1_rate ) ) AS \"converted_alias\"\n FROM \"main\".\"read_item\" AS \"t0\"\n       LEFT JOIN \"main\".\"read_currency\" AS \"t1\" ON ((\"t0\".\"currency_id\")=\"t1\".\"id\")\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_rate": 2
+          "__asq_f1_rate": 2
         }
       },
       "rows": [
@@ -605,10 +605,10 @@
         "columns": "$id,@currency_id.adjusted AS first,@other_currency_id.adjusted AS second"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t1\".\"conversion_factor\" * :f1_rate ) AS first,\n( \"t2\".\"conversion_factor\" * :f2_rate ) AS second\n FROM \"main\".\"read_item\" AS \"t0\"\n       LEFT JOIN \"main\".\"read_currency\" AS \"t1\" ON ((\"t0\".\"currency_id\")=\"t1\".\"id\")\n       LEFT JOIN \"main\".\"read_currency\" AS \"t2\" ON ((\"t0\".\"other_currency_id\")=\"t2\".\"id\")\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t1\".\"conversion_factor\" * :__asq_f1_rate ) AS first,\n( \"t2\".\"conversion_factor\" * :__asq_f2_rate ) AS second\n FROM \"main\".\"read_item\" AS \"t0\"\n       LEFT JOIN \"main\".\"read_currency\" AS \"t1\" ON ((\"t0\".\"currency_id\")=\"t1\".\"id\")\n       LEFT JOIN \"main\".\"read_currency\" AS \"t2\" ON ((\"t0\".\"other_currency_id\")=\"t2\".\"id\")\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_rate": 2,
-          "f2_rate": 2
+          "__asq_f1_rate": 2,
+          "__asq_f2_rate": 2
         }
       },
       "rows": [
@@ -637,11 +637,11 @@
         "columns": "$adjusted,@currency_id.adjusted,$discounted"
       },
       "compiled": {
-        "sql": "SELECT ( \"t0\".\"unit_price\" * :f1_rate ) AS \"adjusted\",\n( \"t1\".\"conversion_factor\" * :f3_rate ) AS \"_at_currency_id_adjusted\",\n( ( \"t0\".\"unit_price\" * :f1_rate ) - :f2_rate ) AS \"discounted\"\n FROM \"main\".\"read_item\" AS \"t0\"\n       LEFT JOIN \"main\".\"read_currency\" AS \"t1\" ON ((\"t0\".\"currency_id\")=\"t1\".\"id\")\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT ( \"t0\".\"unit_price\" * :__asq_f1_rate ) AS \"adjusted\",\n( \"t1\".\"conversion_factor\" * :__asq_f3_rate ) AS \"_at_currency_id_adjusted\",\n( ( \"t0\".\"unit_price\" * :__asq_f1_rate ) - :__asq_f2_rate ) AS \"discounted\"\n FROM \"main\".\"read_item\" AS \"t0\"\n       LEFT JOIN \"main\".\"read_currency\" AS \"t1\" ON ((\"t0\".\"currency_id\")=\"t1\".\"id\")\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_rate": 1.2,
-          "f2_rate": 3,
-          "f3_rate": 2
+          "__asq_f1_rate": 1.2,
+          "__asq_f2_rate": 3,
+          "__asq_f3_rate": 2
         }
       },
       "rows": [
@@ -670,10 +670,10 @@
         "columns": "$id,$selected,$empty_selection"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( CASE WHEN \"t0\".\"id\" IN (:f1_ids0,:f1_ids1)  THEN 1 ELSE 0 END ) AS \"selected\",\n( CASE WHEN \"t0\".\"id\" IN ()  THEN 1 ELSE 0 END ) AS \"empty_selection\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( CASE WHEN \"t0\".\"id\" IN (:__asq_l1_0,:__asq_l1_1) THEN 1 ELSE 0 END ) AS \"selected\",\n( CASE WHEN \"t0\".\"id\" IN (SELECT NULL WHERE 1=0) THEN 1 ELSE 0 END ) AS \"empty_selection\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_ids0": 1,
-          "f1_ids1": 3
+          "__asq_l1_0": 1,
+          "__asq_l1_1": 3
         }
       },
       "rows": [
@@ -702,9 +702,9 @@
         "columns": "$id,$literal"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( :f1_text ) AS \"literal\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( :__asq_f1_text ) AS \"literal\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_text": "$price"
+          "__asq_f1_text": "$price"
         }
       },
       "rows": [
@@ -730,9 +730,9 @@
         "columns": "$id,$kwargs"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t0\".\"unit_price\" + :f1_offset ) AS \"kwargs\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( \"t0\".\"unit_price\" + :__asq_f1_offset ) AS \"kwargs\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_offset": 4
+          "__asq_f1_offset": 4
         }
       },
       "rows": [
@@ -954,10 +954,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\"\n FROM \"main\".\"read_item\" AS \"t0\"\nWHERE (( \"t0\".\"unit_price\" * :f1_rate ) >= :min)\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\"\n FROM \"main\".\"read_item\" AS \"t0\"\nWHERE (( \"t0\".\"unit_price\" * :__asq_f1_rate ) >= :min)\nORDER BY \"t0\".\"id\"",
         "params": {
           "min": 20,
-          "f1_rate": 1.2
+          "__asq_f1_rate": 1.2
         }
       },
       "rows": [
@@ -980,10 +980,10 @@
         "order_by": "$qty"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"qty\" AS \"qty\",\nSUM(( \"t0\".\"unit_price\" * :f1_rate )) AS amount\n FROM \"main\".\"read_item\" AS \"t0\"\nGROUP BY \"t0\".\"qty\"\nHAVING SUM(( \"t0\".\"unit_price\" * :f1_rate ))>:min\nORDER BY \"t0\".\"qty\"",
+        "sql": "SELECT \"t0\".\"qty\" AS \"qty\",\nSUM(( \"t0\".\"unit_price\" * :__asq_f1_rate )) AS amount\n FROM \"main\".\"read_item\" AS \"t0\"\nGROUP BY \"t0\".\"qty\"\nHAVING SUM(( \"t0\".\"unit_price\" * :__asq_f1_rate ))>:min\nORDER BY \"t0\".\"qty\"",
         "params": {
           "min": 0,
-          "f1_rate": 1.2
+          "__asq_f1_rate": 1.2
         }
       },
       "rows": [
@@ -1007,9 +1007,9 @@
         "order_by": "$adjusted"
       },
       "compiled": {
-        "sql": "SELECT DISTINCT ( \"t0\".\"unit_price\" * :f1_rate ) AS \"adjusted\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY ( \"t0\".\"unit_price\" * :f1_rate )",
+        "sql": "SELECT DISTINCT ( \"t0\".\"unit_price\" * :__asq_f1_rate ) AS \"adjusted\"\n FROM \"main\".\"read_item\" AS \"t0\"\nORDER BY 1",
         "params": {
-          "f1_rate": 1.2
+          "__asq_f1_rate": 1.2
         }
       },
       "rows": [

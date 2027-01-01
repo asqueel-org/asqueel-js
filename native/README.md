@@ -36,3 +36,12 @@ For PostgreSQL development, run `sh native/build.sh /path/to/matching/release` w
 library from the same Asqueel Rust revision. Set `ASQUEEL_RAW_ADDON="$PWD/native/build/raw.node"`
 in the environment of the test process. The optional second argument of the native compile
 function selects the optimized Rust entry point. Record plans omit this flag.
+
+## Testing automatic plan reuse
+
+Point ASQUEEL_RAW_ADDON at the absolute path of the candidate raw.node.
+Keep its matching shared library in the same directory. Reuse the database
+handle and create fresh queries with the same predicate and different
+scalar sqlparams. The Rust compiler reuses eligible plans and binds the
+current values. Every fetch still reads the database. The shared parity
+driver checks keys 1, 3 and 2 in sequence on SQLite and PostgreSQL.

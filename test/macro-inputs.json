@@ -510,7 +510,7 @@
     "request": {
       "operation": "select",
       "table": "macro.person",
-      "columns": "$id,@lines.aggr(join($label,';'))",
+      "columns": "$id,@lines.aggregate(sum($label,';') AS _at_lines_label_join)",
       "order_by": "$id"
     }
   },

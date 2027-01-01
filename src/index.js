@@ -7,7 +7,7 @@ import { sourceBagToTytx } from "@genrojs/builders";
 import { fromTytx as decodeTytx } from "@genrojs/tytx";
 import { SqlSourceBag } from "./source-bag.js";
 export { SqlSourceBag } from "./source-bag.js";
-export {RecordNotFoundError, RecordMultipleRowsError, TransactionStateError, UnsupportedFeatureError} from './query-errors.js';
+export {DeferredCommitError, RecordNotFoundError, RecordMultipleRowsError, TransactionStateError, UnsupportedFeatureError} from './query-errors.js';
 export { resolveModel, DbModel, ModelNode } from "./model.js";
 /** Public declarations follow the pinned Python grammar. */
 export class SqlBuilder extends CompositionBuilder {
@@ -55,8 +55,8 @@ function replayNode(node, target) {
   if (value != null && !(value instanceof SqlSourceBag))
     throw new TypeError(`${node.nodeTag}: only attributes and children can be replayed`);
   const child = target[node.nodeTag](attributes);
-  if (node.nodeTag === "options")
-    for (const name of node.getAttr("_meta")?.option_resets || []) child.reset({ name });
+  if (node.nodeTag === "options" && node.getAttr("_meta")?.option_resets != null)
+    throw new Error("Unsupported option reset metadata");
   if (value) for (const subnode of value.getNodes()) replayNode(subnode, child);
 }
 export function defineModel(populate) {

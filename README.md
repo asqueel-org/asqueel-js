@@ -15,7 +15,7 @@
 **Asqueel JS runs an [Asqueel](https://asqueel.readthedocs.io/en/latest/) data model on
 SQLite from JavaScript:** in the browser on SQLite WebAssembly persisted in IndexedDB,
 on Node.js and on Bun. It targets local applications that keep working without a network.
-Node.js also supports read-only [PostgreSQL queries](docs/guide/postgres.md) over existing tables.
+Node.js also supports [PostgreSQL queries](docs/guide/postgres.md) over existing tables.
 
 The model grammar, the query language and the behaviors are those of the Python
 package; a model saved by Python in TYTX loads in JavaScript and the other way round.
@@ -93,7 +93,7 @@ Inspect `query.compiled.optimization` for the applied rule, `unchanged` for an u
 `unparsed` when the optimizer cannot parse the SQL and keeps the compiler output.
 Other dialects and browser WebAssembly keep their existing compilation path.
 
-Run `npm ci` to install the pinned `@asqueel/asqueel-compiler@0.1.2` peer.
+Run `npm ci` to install the pinned `@asqueel/asqueel-compiler@0.1.3` peer.
 PostgreSQL requires an optimizer-enabled binding. Incompatible bindings fail explicitly.
 See [native/README.md](native/README.md) for local compiler development.
 
@@ -106,15 +106,15 @@ Node.js and Bun use Node-API on Linux x64 (glibc) and macOS arm64.
 Browser workers use the same Rust sources compiled to WebAssembly.
 Compilation fails explicitly when the binding is missing or incompatible.
 There is no JavaScript compiler or runtime compiler selector. PostgreSQL
-remains read-only in JS. Migration has its own engine.
+defaults to read-only. Use `openNodePostgres(config, {readOnly: false})` for writes. Migration has its own engine.
 
 ## What it does
 
 - **Models** with the Python grammar: packages, tables, relations, formulas, options,
   contributions and composition; saved and loaded as TYTX.
-- **Queries** compiled to the SQL of the Python compiler: relations, formulas,
+- **Queries** compiled by the shared Rust compiler: relations, formulas,
   subqueries, aggregations, `#THIS`, `#ENV`, `#TEMPLATE`, `#IN_RANGE`, `#PERIOD`.
-- **Writes** through the Python write cycle: system fields, hooks, hierarchies,
+- **Writes** through the application write cycle: system fields, hooks, hierarchies,
   counters and `onUpdate` cascades, in transactions.
 - **SQLite migrations**, additive and atomic.
 - **Offline**: CSV/JSON/TYTX imports, Python → browser → Python snapshots, a single
@@ -122,6 +122,26 @@ remains read-only in JS. Migration has its own engine.
 
 Asqueel JS is experimental: see
 [status and limitations](https://asqueel-js.readthedocs.io/en/latest/reference/limitations.html).
+
+## Application values after fetch (0.13 candidate)
+
+During model declaration, add the field to the invoice table. Then register its method when opening the model.
+
+```js
+invoice.computedColumn({name: 'display', dtype: 'T', depends_on: '$number'});
+const db = model.queries(adapter, {
+    computed: {'sales.invoice': {
+        computedColumn_display(row, {field}) {
+            return 'Invoice ' + row.number;
+        }
+    }}
+});
+const rows = await db.table('sales.invoice').query({columns: '$display AS label'}).fetch();
+```
+
+Register a batch hook with `hooks: {'sales.invoice': {onFetch(rows) { /* ... */ }}}` alongside `computed`.
+
+The result exposes only `label`. The current session computes `display` before the batch hook runs. Select computed fields explicitly. Filters, sorting and grouping require SQL expressions. Use `formulaColumn` for calculations the database must perform. To migrate, replace `pyColumn` with `computedColumn`, `required_columns` with `depends_on`, and `py_method` with `method`.
 
 ## Documentation
 

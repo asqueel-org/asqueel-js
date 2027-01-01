@@ -244,12 +244,13 @@
         }
       },
       "compiled": {
-        "sql": "INSERT INTO \"main\".\"app_item\"(\"id\",\"company\",\"stamp\") VALUES (:id,:company,:stamp_value\n) RETURNING \"stored_value\" AS \"value\",\"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
+        "sql": "INSERT INTO \"main\".\"app_item\"(\"id\",\"company\",\"stamp\") VALUES (:id,:company,:__sql_value_4\n) RETURNING \"stored_value\" AS \"value\",\"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
         "params": {
           "id": 1,
           "company": "A",
           "stamp_value": 10,
-          "stamp": null
+          "stamp": null,
+          "__sql_value_4": 10
         }
       },
       "rows": [
@@ -274,14 +275,15 @@
         }
       },
       "compiled": {
-        "sql": "INSERT INTO \"main\".\"app_item\"(\"id\",\"company\",\"stored_value\",\"draft\",\"stamp\") VALUES (:id,:company,:value,:draft,:stamp_value\n) RETURNING \"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
+        "sql": "INSERT INTO \"main\".\"app_item\"(\"id\",\"company\",\"stored_value\",\"draft\",\"stamp\") VALUES (:id,:company,:value,:draft,:__sql_value_6\n) RETURNING \"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
         "params": {
           "id": 2,
           "company": "A",
           "value": 7,
           "draft": true,
           "stamp_value": 20,
-          "stamp": null
+          "stamp": null,
+          "__sql_value_6": 20
         }
       },
       "rows": [
@@ -305,14 +307,15 @@
         }
       },
       "compiled": {
-        "sql": "INSERT INTO \"main\".\"app_item\"(\"id\",\"company\",\"stored_value\",\"deleted\",\"stamp\") VALUES (:id,:company,:value,:deleted,:stamp_value\n) RETURNING \"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
+        "sql": "INSERT INTO \"main\".\"app_item\"(\"id\",\"company\",\"stored_value\",\"deleted\",\"stamp\") VALUES (:id,:company,:value,:deleted,:__sql_value_6\n) RETURNING \"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
         "params": {
           "id": 3,
           "company": "B",
           "value": 9,
           "deleted": "yesterday",
           "stamp_value": 30,
-          "stamp": null
+          "stamp": null,
+          "__sql_value_6": 30
         }
       },
       "rows": [
@@ -333,11 +336,12 @@
         }
       },
       "compiled": {
-        "sql": "INSERT INTO \"main\".\"app_item\"(\"id\",\"stamp\") VALUES (:id,:stamp_value\n) RETURNING \"stored_value\" AS \"value\",\"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
+        "sql": "INSERT INTO \"main\".\"app_item\"(\"id\",\"stamp\") VALUES (:id,:__sql_value_3\n) RETURNING \"stored_value\" AS \"value\",\"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
         "params": {
           "id": 4,
           "stamp_value": 40,
-          "stamp": null
+          "stamp": null,
+          "__sql_value_3": 40
         }
       },
       "rows": [
@@ -551,10 +555,10 @@
         "exclude_logical_deleted": false
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"company\" AS \"company\",\n\"t0\".\"stored_value\" AS \"value\",\n\"t0\".\"stamp\" AS \"stamp\",\n\"t0\".\"computed\" AS \"computed\",\n\"t0\".\"draft\" AS \"draft\",\n\"t0\".\"deleted\" AS \"deleted\",\n( \"t0\".\"stored_value\" + \"t0\".\"computed\" ) AS \"total\"\n FROM \"main\".\"app_item\" AS \"t0\"\nWHERE (\"t0\".\"company\" IS NULL OR \"t0\".\"company\" IN (:env_allowed_company0,:env_allowed_company1) ) AND ((\"t0\".\"draft\" IS NULL OR \"t0\".\"draft\" !=1))\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"company\" AS \"company\",\n\"t0\".\"stored_value\" AS \"value\",\n\"t0\".\"stamp\" AS \"stamp\",\n\"t0\".\"computed\" AS \"computed\",\n\"t0\".\"draft\" AS \"draft\",\n\"t0\".\"deleted\" AS \"deleted\",\n( \"t0\".\"stored_value\" + \"t0\".\"computed\" ) AS \"total\"\n FROM \"main\".\"app_item\" AS \"t0\"\nWHERE (\"t0\".\"company\" IS NULL OR \"t0\".\"company\" IN (:__asq_l1_0,:__asq_l1_1)) AND ((\"t0\".\"draft\" IS NULL OR \"t0\".\"draft\" !=1))\nORDER BY \"t0\".\"id\"",
         "params": {
-          "env_allowed_company0": "A",
-          "env_allowed_company1": "B"
+          "__asq_l1_0": "A",
+          "__asq_l1_1": "B"
         }
       },
       "rows": [
@@ -663,12 +667,13 @@
         }
       },
       "compiled": {
-        "sql": "INSERT INTO \"main\".\"app_item\"(\"id\",\"stamp\",\"company\") VALUES (:id,:stamp_value\n,:company) RETURNING \"stored_value\" AS \"value\",\"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
+        "sql": "INSERT INTO \"main\".\"app_item\"(\"id\",\"stamp\",\"company\") VALUES (:id,:__sql_value_4\n,:company) RETURNING \"stored_value\" AS \"value\",\"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
         "params": {
           "id": 5,
           "stamp_value": 50,
           "stamp": null,
-          "company": "B"
+          "company": "B",
+          "__sql_value_4": 50
         }
       },
       "rows": [
@@ -694,11 +699,12 @@
         }
       },
       "compiled": {
-        "sql": "UPDATE \"main\".\"app_item\" SET \"stored_value\"=:value,\"stamp\"=:stamp_value\n WHERE (\"id\"=:__pkey__0) AND (\"company\" = :__partition_0) RETURNING \"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
+        "sql": "UPDATE \"main\".\"app_item\" SET \"stored_value\"=:value,\"stamp\"=:__sql_value_3\n WHERE (\"id\"=:__pkey__0) AND (\"company\" = :__partition_0) RETURNING \"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
         "params": {
           "value": 11,
           "stamp_value": 60,
           "stamp": null,
+          "__sql_value_3": 60,
           "__pkey__0": 5,
           "__partition_0": "B"
         }
@@ -781,13 +787,14 @@
         }
       },
       "compiled": {
-        "sql": "UPDATE \"main\".\"app_item\" SET \"stored_value\"=:value,\"stamp\"=:stamp_value\n WHERE (\"id\"=:__pkey__0) AND ((\"company\" IS NULL OR \"company\" IN (:__partition_00) )) RETURNING \"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
+        "sql": "UPDATE \"main\".\"app_item\" SET \"stored_value\"=:value,\"stamp\"=:__sql_value_3\n WHERE (\"id\"=:__pkey__0) AND ((\"company\" IS NULL OR \"company\" IN (:__asq_l1_0))) RETURNING \"stamp\" AS \"stamp\",\"computed\" AS \"computed\"",
         "params": {
           "value": 12,
           "stamp_value": 70,
           "stamp": null,
+          "__sql_value_3": 70,
           "__pkey__0": 5,
-          "__partition_00": "B"
+          "__asq_l1_0": "B"
         }
       },
       "rows": [

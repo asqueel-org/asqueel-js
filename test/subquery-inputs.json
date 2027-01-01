@@ -281,7 +281,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@invoices.aggr(count(),sum($amount),avg($amount),min($amount),max($amount))"
+      "columns": "$id,@invoices.aggregate(count(),sum($amount),avg($amount),min($amount),max($amount))"
     }
   },
   {
@@ -289,7 +289,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@invoices.aggr(sum($amount AS total,$qty AS quantity),avg(qty))"
+      "columns": "$id,@invoices.aggregate(sum($amount) AS total,sum($qty) AS quantity,avg(qty))"
     }
   },
   {
@@ -297,7 +297,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@invoices.aggr(sum($amount * $qty) AS weighted,sum(CASE WHEN $qty>1 THEN $amount ELSE 0 END) AS conditional)"
+      "columns": "$id,@invoices.aggregate(sum($amount * $qty) AS weighted,sum(CASE WHEN $qty>1 THEN $amount ELSE 0 END) AS conditional)"
     }
   },
   {
@@ -305,7 +305,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id + :offset AS outer_value,@invoices.aggr(sum($adjusted) AS adjusted)",
+      "columns": "$id + :offset AS outer_value,@invoices.aggregate(sum($adjusted) AS adjusted)",
       "sqlparams": {
         "offset": 99,
         "f2_offset": 100
@@ -317,7 +317,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@invoices.aggr(sum($tax_rate) AS tax_sum)"
+      "columns": "$id,@invoices.aggregate(sum($tax_rate) AS tax_sum)"
     }
   },
   {
@@ -325,7 +325,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@invoices.aggr(sum(@vat_id.rate) AS rates)"
+      "columns": "$id,@invoices.aggregate(sum(@vat_id.rate) AS rates)"
     }
   },
   {
@@ -333,7 +333,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@invoices.aggr(join($code, ',') AS plain,join($code, ';', '-') AS codes)"
+      "columns": "$id,@invoices.aggregate(sum($code, ',') AS plain,sum(COALESCE(NULLIF($code,''),'-'), ';') AS codes)"
     }
   },
   {
@@ -341,7 +341,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@invoices.order_by('$id DESC').aggr(join($code, ',', '-') AS codes)"
+      "columns": "$id,@invoices.aggregate(sum(COALESCE(NULLIF($code,''),'-'), ',') AS codes, order_by='$id DESC')"
     }
   },
   {
@@ -349,7 +349,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@invoices.aggr(join($code, ',') AS ascending),@invoices.order_by('$id DESC').aggr(join($code, ',') AS descending)"
+      "columns": "$id,@invoices.aggregate(sum($code, ',') AS ascending),@invoices.aggregate(sum($code, ',') AS descending, order_by='$id DESC')"
     }
   },
   {
@@ -357,7 +357,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@invoices.aggr(to_json($id,$amount,$code) AS rows)"
+      "columns": "$id,@invoices.aggregate(to_json($id,$amount,$code) AS rows)"
     }
   },
   {
@@ -365,7 +365,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@invoices.order_by('$id DESC').aggr(to_json($id AS number,$adjusted,@vat_id.rate AS tax) AS rows)"
+      "columns": "$id,@invoices.aggregate(to_json($id AS number,$adjusted,@vat_id.rate AS tax) AS rows, order_by='$id DESC')"
     }
   },
   {
@@ -373,7 +373,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@invoices.aggr(to_json())"
+      "columns": "$id,@invoices.aggregate(to_json())"
     }
   },
   {
@@ -381,7 +381,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "@invoices.aggr(count() AS result,sum($amount) AS result)",
+      "columns": "@invoices.aggregate(count() AS result,sum($amount) AS result)",
       "where": "$id=1"
     }
   },
@@ -390,7 +390,7 @@
     "request": {
       "operation": "select",
       "table": "sq.invoice",
-      "columns": "$id,@customer_id.@invoices.aggr(count() AS siblings)",
+      "columns": "$id,@customer_id.@invoices.aggregate(count() AS siblings)",
       "exclude_draft": false,
       "exclude_logical_deleted": false
     }
@@ -410,7 +410,7 @@
     "request": {
       "operation": "select",
       "table": "sq.pair",
-      "columns": "$key,@members.aggr(count() AS n,sum($amount) AS total)",
+      "columns": "$key,@members.aggregate(count() AS n,sum($amount) AS total)",
       "order_by": "$seq"
     }
   },
@@ -419,7 +419,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@large.aggr(count() AS n,sum($amount) AS total)"
+      "columns": "$id,@large.aggregate(count() AS n,sum($amount) AS total)"
     }
   },
   {
@@ -427,7 +427,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@window.aggr(count() AS n,sum($amount) AS total)"
+      "columns": "$id,@window.aggregate(count() AS n,sum($amount) AS total)"
     }
   },
   {
@@ -435,7 +435,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@direct.aggr(count() AS n,sum($amount) AS total)"
+      "columns": "$id,@direct.aggregate(count() AS n,sum($amount) AS total)"
     }
   },
   {
@@ -443,7 +443,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id+:var_limit AS caller,@window.aggr(sum($adjusted) AS amount),@large.aggr(count() AS n)",
+      "columns": "$id+:var_limit AS caller,@window.aggregate(sum($adjusted) AS amount),@large.aggregate(count() AS n)",
       "sqlparams": {
         "var_limit": 99,
         "factor": 100
@@ -455,7 +455,7 @@
     "request": {
       "operation": "select",
       "table": "sq.customer",
-      "columns": "$id,@invoices.aggr(count())",
+      "columns": "$id,@invoices.aggregate(count())",
       "limit": 1,
       "offset": 1
     }

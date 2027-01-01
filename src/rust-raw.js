@@ -43,21 +43,28 @@ function sqliteStatement(sql) {
     });
 }
 
-export function rustRaw(source, dialect) {
+export function rustRaw(source, dialect, inTransaction = false) {
     const optimize = supportsOptimization && dialect === 'postgres';
     const compile = openCompiler(compilerSource(source), optimize);
     let nativeCalls = 0;
     return {
         get nativeCalls() { return nativeCalls; },
+        embeddingTask(args) {
+            const raw = JSON.parse(compile(JSON.stringify({embedding_task: args}, checkedValue)));
+            if (raw.error != null) throw new Error(raw.error);
+            if (!Object.hasOwn(raw,'embedding_task')) throw new Error('Invalid embedding plan');
+            nativeCalls++;
+            return raw.embedding_task;
+        },
         record(plan, environment) {
             const raw = JSON.parse(compile(JSON.stringify({record_plan: plan}, checkedValue)));
             if (raw.error != null) throw new Error(raw.error);
             if (raw.compiler !== 'asqueel-rust-record/1' || raw.dialect !== dialect)
                 throw new Error('Unexpected Rust record compiler response');
             nativeCalls++;
-            return prepareParameters(raw.sql, raw.params, environment);
+            return (dialect === "postgres" ? preparePostgresParameters : prepareParameters)(raw.sql, raw.params, environment);
         },
-        compose(query, options, count, environment, methods) {
+        compose(query, options, count, environment, methods, describe_language) {
             const steps = [], ctes = new Map();
             function visit(q) {
                 if (ctes.has(q)) return ctes.get(q);
@@ -66,6 +73,7 @@ export function rustRaw(source, dialect) {
                 if ('environment' in opts)
                     throw new Error('Declare the composed environment on the session');
                 if (!src) steps.push({kind: 'table', table: q.table, options: opts});
+                else if (src.search) steps.push({kind: 'search', method: src.search, table:q.table, options:opts});
                 else if (src.operation) steps.push({kind: 'set', op: src.operation,
                     left: visit(src.left), right: visit(src.right)});
                 else if (Object.hasOwn(src, 'cte')) {
@@ -76,7 +84,7 @@ export function rustRaw(source, dialect) {
                 return steps.length - 1;
             }
             visit(query);
-            return this.compile({operation: count ? 'count' : 'select', steps, environment}, methods);
+            return this.compile({operation: count ? 'count' : 'select', steps, environment, ...(describe_language===undefined?{}:{describe_language})}, methods);
         },
         compile(request, methods) {
             const inputs = applicationInputs(methods, request);
@@ -88,18 +96,23 @@ export function rustRaw(source, dialect) {
                 raw = JSON.parse(optimize ? compile(requestText, true) : compile(requestText));
             } while (raw.missing_input && inputs?.supply(raw.missing_input));
             if (raw.error != null) throw new Error(raw.error);
+            if (payload.describe_language!==undefined) {
+                if (!raw.description) throw new Error('Missing native description');
+                return raw.description;
+            }
             if (raw.compiler !== 'asqueel-rust-raw/1' || raw.dialect !== dialect)
                 throw new Error('Unexpected Rust compiler response');
             nativeCalls++;
             if (optimize && (typeof raw.optimization !== 'string' || !raw.optimization))
                 throw new Error('Missing PostgreSQL optimization decision. Update @asqueel/asqueel-compiler');
             const prepare = dialect === 'postgres' ? preparePostgresParameters : prepareParameters;
-            if (raw.for_update) throw new Error('Locking reads require an explicit transactional cycle');
+            if (raw.for_update && !inTransaction) throw new Error('Locking reads require an explicit transactional cycle');
             const compiled = prepare(dialect === 'sqlite' ? sqliteStatement(raw.sql) : raw.sql, raw.params, request.environment);
             const columns = raw.columns.map(({name, dtype, source, ui}) => ({
                 name, dtype, source, name_long: ui.name_long ?? null, name_short: ui.name_short ?? null
             }));
             if (optimize) Object.defineProperty(compiled, 'optimization', {value: raw.optimization});
+            Object.defineProperty(compiled, 'bagColumns', {value:raw.evaluate_bag_columns});
             Object.defineProperty(compiled, 'projection', {value: raw.columns.map((field,i) => ({...field, origin: raw.origins?.[i] ?? null}))});
             return Object.defineProperty(compiled, 'resultColumns', {value: columns});
         }

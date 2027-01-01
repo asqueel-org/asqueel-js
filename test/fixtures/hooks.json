@@ -1,5 +1,5 @@
 {
-  "source": "{\"rows\":[[[],\"db\",\"db\",\"::X\",{\"implementation\":\"sqlite\",\"name\":\"hooks\"}],[[\"db\"],\"packages\",\"packages\",\"::X\",{}],[[\"db\",\"packages\"],\"app\",\"package\",\"::X\",{\"sqlschema\":\"main\",\"sqlprefix\":false,\"name\":\"app\"}],[[\"db\",\"packages\",\"app\"],\"tables\",\"tables\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\"],\"note\",\"table\",\"::X\",{\"name\":\"note\",\"_meta\":{\"attribute_families\":[\"partition_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"note\"],\"options\",\"options\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"note\",\"options\"],\"sysFields\",\"sysFields\",\"::NN\",{\"syscode\":true,\"draft\":true}],[[\"db\",\"packages\",\"app\",\"tables\",\"note\"],\"columns\",\"columns\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"note\",\"columns\"],\"title\",\"column\",\"::NN\",{\"dtype\":\"T\",\"notnull\":true,\"onInserting\":\"titleBefore\",\"onUpdating\":\"titleBefore\",\"onDeleting\":\"titleBefore\",\"onInserted\":\"titleAfter\",\"onUpdated\":\"titleAfter\",\"onDeleted\":\"titleAfter\",\"name\":\"title\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"note\",\"columns\"],\"status\",\"column\",\"::NN\",{\"dtype\":\"T\",\"default\":\"new\",\"unmodifiable\":true,\"name\":\"status\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\"],\"audit\",\"table\",\"::X\",{\"pkey\":\"id\",\"name\":\"audit\",\"_meta\":{\"attribute_families\":[\"partition_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"audit\"],\"columns\",\"columns\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"audit\",\"columns\"],\"id\",\"column\",\"::NN\",{\"dtype\":\"I\",\"name\":\"id\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"audit\",\"columns\"],\"event\",\"column\",\"::NN\",{\"dtype\":\"T\",\"name\":\"event\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"audit\",\"columns\"],\"note_id\",\"column\",\"::NN\",{\"dtype\":\"A\",\"size\":\"22\",\"name\":\"note_id\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\"],\"plain\",\"table\",\"::X\",{\"pkey\":\"id\",\"name\":\"plain\",\"_meta\":{\"attribute_families\":[\"partition_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"plain\"],\"columns\",\"columns\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"plain\",\"columns\"],\"id\",\"column\",\"::NN\",{\"dtype\":\"I\",\"name\":\"id\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"plain\",\"columns\"],\"title\",\"column\",\"::NN\",{\"dtype\":\"T\",\"onInserting\":\"crossTitle\",\"trigger_table\":\"app.audit\",\"name\":\"title\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\"],\"simple\",\"table\",\"::X\",{\"name\":\"simple\",\"_meta\":{\"attribute_families\":[\"partition_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"simple\"],\"options\",\"options\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"simple\",\"options\"],\"sysFields\",\"sysFields\",\"::NN\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"simple\"],\"columns\",\"columns\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"simple\",\"columns\"],\"title\",\"column\",\"::NN\",{\"dtype\":\"T\",\"name\":\"title\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\"],\"unsupported\",\"table\",\"::X\",{\"name\":\"unsupported\",\"_meta\":{\"attribute_families\":[\"partition_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"unsupported\"],\"options\",\"options\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"unsupported\",\"options\"],\"sysFields\",\"sysFields\",\"::NN\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"unsupported\",\"options\"],\"fullUpd\",\"fullUpd\",\"::NN\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"unsupported\"],\"columns\",\"columns\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"unsupported\",\"columns\"],\"title\",\"column\",\"::NN\",{\"dtype\":\"T\",\"name\":\"title\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}]],\"__cls\":\"SqlSourceBag\"}::X",
+  "source": "{\"rows\":[[[],\"db\",\"db\",\"::X\",{\"implementation\":\"sqlite\",\"name\":\"hooks\"}],[[\"db\"],\"packages\",\"packages\",\"::X\",{}],[[\"db\",\"packages\"],\"app\",\"package\",\"::X\",{\"sqlschema\":\"main\",\"sqlprefix\":false,\"name\":\"app\"}],[[\"db\",\"packages\",\"app\"],\"tables\",\"tables\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\"],\"note\",\"table\",\"::X\",{\"name\":\"note\",\"_meta\":{\"attribute_families\":[\"partition_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"note\"],\"options\",\"options\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"note\",\"options\"],\"sysFields\",\"sysFields\",\"::NN\",{\"syscode\":true,\"draft\":true}],[[\"db\",\"packages\",\"app\",\"tables\",\"note\"],\"columns\",\"columns\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"note\",\"columns\"],\"title\",\"column\",\"::NN\",{\"dtype\":\"T\",\"notnull\":true,\"onInserting\":\"titleBefore\",\"onUpdating\":\"titleBefore\",\"onDeleting\":\"titleBefore\",\"onInserted\":\"titleAfter\",\"onUpdated\":\"titleAfter\",\"onDeleted\":\"titleAfter\",\"name\":\"title\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"note\",\"columns\"],\"status\",\"column\",\"::NN\",{\"dtype\":\"T\",\"default\":\"new\",\"unmodifiable\":true,\"name\":\"status\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\"],\"audit\",\"table\",\"::X\",{\"pkey\":\"id\",\"name\":\"audit\",\"_meta\":{\"attribute_families\":[\"partition_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"audit\"],\"columns\",\"columns\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"audit\",\"columns\"],\"id\",\"column\",\"::NN\",{\"dtype\":\"I\",\"name\":\"id\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"audit\",\"columns\"],\"event\",\"column\",\"::NN\",{\"dtype\":\"T\",\"name\":\"event\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"audit\",\"columns\"],\"note_id\",\"column\",\"::NN\",{\"dtype\":\"A\",\"size\":\"22\",\"name\":\"note_id\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\"],\"plain\",\"table\",\"::X\",{\"pkey\":\"id\",\"name\":\"plain\",\"_meta\":{\"attribute_families\":[\"partition_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"plain\"],\"columns\",\"columns\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"plain\",\"columns\"],\"id\",\"column\",\"::NN\",{\"dtype\":\"I\",\"name\":\"id\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"plain\",\"columns\"],\"title\",\"column\",\"::NN\",{\"dtype\":\"T\",\"onInserting\":\"crossTitle\",\"trigger_table\":\"app.audit\",\"name\":\"title\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\"],\"simple\",\"table\",\"::X\",{\"name\":\"simple\",\"_meta\":{\"attribute_families\":[\"partition_\"]}}],[[\"db\",\"packages\",\"app\",\"tables\",\"simple\"],\"options\",\"options\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"simple\",\"options\"],\"sysFields\",\"sysFields\",\"::NN\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"simple\"],\"columns\",\"columns\",\"::X\",{}],[[\"db\",\"packages\",\"app\",\"tables\",\"simple\",\"columns\"],\"title\",\"column\",\"::NN\",{\"dtype\":\"T\",\"name\":\"title\",\"_meta\":{\"projects_column\":true,\"projects_relation\":true,\"attribute_families\":[\"validate_\"]}}]],\"__cls\":\"SqlSourceBag\"}::X",
   "desired": {
     "root": {
       "entity": "db",
@@ -380,151 +380,6 @@
               },
               "schema_name": "main",
               "table_name": "simple"
-            },
-            "unsupported": {
-              "entity": "table",
-              "entity_name": "unsupported",
-              "attributes": {
-                "pkeys": "id"
-              },
-              "columns": {
-                "id": {
-                  "entity": "column",
-                  "entity_name": "id",
-                  "attributes": {
-                    "dtype": "C",
-                    "size": "22",
-                    "notnull": "_auto_"
-                  },
-                  "schema_name": "main",
-                  "table_name": "unsupported",
-                  "column_name": "id"
-                },
-                "__ins_ts": {
-                  "entity": "column",
-                  "entity_name": "__ins_ts",
-                  "attributes": {
-                    "dtype": "DHZ"
-                  },
-                  "schema_name": "main",
-                  "table_name": "unsupported",
-                  "column_name": "__ins_ts"
-                },
-                "__del_ts": {
-                  "entity": "column",
-                  "entity_name": "__del_ts",
-                  "attributes": {
-                    "dtype": "DHZ"
-                  },
-                  "schema_name": "main",
-                  "table_name": "unsupported",
-                  "column_name": "__del_ts"
-                },
-                "__mod_ts": {
-                  "entity": "column",
-                  "entity_name": "__mod_ts",
-                  "attributes": {
-                    "dtype": "DHZ"
-                  },
-                  "schema_name": "main",
-                  "table_name": "unsupported",
-                  "column_name": "__mod_ts"
-                },
-                "__ins_user": {
-                  "entity": "column",
-                  "entity_name": "__ins_user",
-                  "attributes": {
-                    "dtype": "T"
-                  },
-                  "schema_name": "main",
-                  "table_name": "unsupported",
-                  "column_name": "__ins_user"
-                },
-                "__mod_user": {
-                  "entity": "column",
-                  "entity_name": "__mod_user",
-                  "attributes": {
-                    "dtype": "T"
-                  },
-                  "schema_name": "main",
-                  "table_name": "unsupported",
-                  "column_name": "__mod_user"
-                },
-                "__full_mod_ts": {
-                  "entity": "column",
-                  "entity_name": "__full_mod_ts",
-                  "attributes": {
-                    "dtype": "DHZ"
-                  },
-                  "schema_name": "main",
-                  "table_name": "unsupported",
-                  "column_name": "__full_mod_ts"
-                },
-                "title": {
-                  "entity": "column",
-                  "entity_name": "title",
-                  "attributes": {
-                    "dtype": "T"
-                  },
-                  "schema_name": "main",
-                  "table_name": "unsupported",
-                  "column_name": "title"
-                }
-              },
-              "relations": {},
-              "constraints": {},
-              "indexes": {
-                "idx_ba212b34": {
-                  "entity": "index",
-                  "entity_name": "idx_ba212b34",
-                  "attributes": {
-                    "columns": {
-                      "__ins_ts": null
-                    },
-                    "index_name": "idx_ba212b34"
-                  },
-                  "schema_name": "main",
-                  "table_name": "unsupported"
-                },
-                "idx_0206ce3d": {
-                  "entity": "index",
-                  "entity_name": "idx_0206ce3d",
-                  "attributes": {
-                    "columns": {
-                      "__del_ts": null
-                    },
-                    "index_name": "idx_0206ce3d"
-                  },
-                  "schema_name": "main",
-                  "table_name": "unsupported"
-                },
-                "idx_3299bbb3": {
-                  "entity": "index",
-                  "entity_name": "idx_3299bbb3",
-                  "attributes": {
-                    "columns": {
-                      "__mod_ts": null
-                    },
-                    "index_name": "idx_3299bbb3"
-                  },
-                  "schema_name": "main",
-                  "table_name": "unsupported"
-                },
-                "idx_623df8f0": {
-                  "entity": "index",
-                  "entity_name": "idx_623df8f0",
-                  "attributes": {
-                    "columns": {
-                      "__full_mod_ts": null
-                    },
-                    "index_name": "idx_623df8f0"
-                  },
-                  "schema_name": "main",
-                  "table_name": "unsupported"
-                }
-              },
-              "schema_name": "main",
-              "table_name": "unsupported"
             }
           },
           "schema_name": "main"
@@ -4617,38 +4472,95 @@
       }
     },
     {
-      "name": "unsupported_option_fails_explicitly",
+      "name": "insert_or_update_preserves_write_cycle",
       "input": {
-        "name": "unsupported_option_fails_explicitly",
+        "name": "insert_or_update_preserves_write_cycle",
         "steps": [
           {
-            "op": "insert",
-            "table": "app.unsupported",
+            "op": "insertOrUpdate",
+            "table": "app.plain",
             "values": {
-              "title": "blocked"
+              "id": 21,
+              "title": "First"
+            }
+          },
+          {
+            "op": "insertOrUpdate",
+            "table": "app.plain",
+            "values": {
+              "id": 21,
+              "title": "Changed"
             }
           }
         ],
-        "fails": true,
-        "error": "option fullUpd"
+        "fails": false
       },
       "expected": {
-        "failed": true,
+        "failed": false,
         "results": [
           {
             "record": {
-              "title": "blocked"
+              "id": 21,
+              "title": "FIRST"
             },
             "old": null,
-            "failed": true
+            "result": {
+              "id": 21,
+              "title": "FIRST"
+            }
+          },
+          {
+            "record": {
+              "id": 21,
+              "title": "Changed"
+            },
+            "old": null,
+            "result": {
+              "id": 21,
+              "title": "Changed"
+            }
           }
         ],
-        "events": [],
-        "statements": [],
+        "events": [
+          {
+            "event": "cross_field",
+            "table": "app.audit",
+            "record": {
+              "id": 21,
+              "title": "First"
+            },
+            "old": null,
+            "field": "title",
+            "source": "app.plain",
+            "parent": null
+          }
+        ],
+        "statements": [
+          {
+            "sql": "INSERT INTO \"main\".\"plain\"(\"id\",\"title\") VALUES (:id,:title)",
+            "params": {
+              "id": 21,
+              "title": "FIRST"
+            }
+          },
+          {
+            "sql": "UPDATE \"main\".\"plain\" SET \"id\"=:id,\"title\"=:title WHERE \"id\"=:__pkey__0",
+            "params": {
+              "id": 21,
+              "title": "Changed",
+              "__pkey__0": 21
+            }
+          }
+        ],
         "rows": {
           "note": [],
           "audit": [],
-          "plain": [],
+          "plain": [
+            {
+              "id": 21,
+              "title": "Changed"
+            }
+          ],
           "simple": []
         }
       }

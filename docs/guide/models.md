@@ -36,7 +36,7 @@ shop.create();
 - A model starts from `packages().package(...)`. A physical schema is a package with
   `sqlschema` and `sqlprefix: false`.
 - An attribute outside the grammar raises an error at declaration. So does a value of
-  the wrong type, including the grammar custom types: `retention.days >= 0`,
+  the wrong type, including the grammar custom types:
   `hierarchical.depth >= 1`, driver timeouts `>= 0` and `package.sqlprefix`
   (nonempty, without a trailing `_`).
 
@@ -61,13 +61,12 @@ see {doc}`sqlite`.
 
 ## Options
 
-`sysFields`, `counter`, `relidx`, `df`, `fullUpd` and `hierarchical` (also with
+`sysFields`, `counter`, `relidx` and `hierarchical` (also with
 `linked_to`) expand into columns, formulas, relations and trigger names, as in
 [Python](https://asqueel.readthedocs.io/en/latest/guide/models.html).
 The write cycle executes `sysFields`, `hierarchical`, `counter` and `relidx`:
 see {doc}`writes`. Other options are kept as declarations; a write on a table where
-one of them is enabled raises an error. `sysrecords`, `release` and
-`hierarchical.depth` raise an error when enabled.
+one of them is enabled raises an error. `hierarchical.depth` raises an error when enabled.
 
 ## Saving the source in TYTX
 
@@ -116,14 +115,11 @@ a copy of the source; the inputs do not change, also when composition fails. As 
 Python `compose_recipe`, composition validates the shape of the source.
 `model.clone()` keeps the attribute origins used to detect conflicts.
 
-## Options, resets and virtual columns
+## Options and virtual columns
 
-- The field dictionaries of `sysFields` merge by key. `parameters`, `templates`,
-  `records` and `handlers` merge one level deep; lists such as `requires.packages`
+- The field dictionaries of `sysFields` merge by key. `parameters` merges one level deep; lists such as `requires.packages`
   are replaced.
 - Disabling a system field keeps its configuration for a later re-enable.
-  `options.reset({name: 'sysFields'})` drops the accumulated configuration.
-  A reset survives composition, copies and the transfer to a worker.
 - Changing the kind of a virtual column keeps identity, position and common
   attributes. A physical column cannot become virtual.
 
@@ -140,3 +136,10 @@ see {doc}`queries`.
 - `package({path})`: loading a Python package folder and its `Table` classes.
   Table methods and hooks are registered in the JavaScript runtime instead.
 - Python callables and resolvers inside declarations.
+
+## Recursive relations
+
+Declare the path on the table that owns the self-reference. For example,
+`employee.recursiveRelation({name: "ancestors", relation: "@manager_id"})`
+collects successive managers. Select `@ancestors.count() AS depth` in a query.
+Use `through` when a separate link returns each intermediate row to the owner table.

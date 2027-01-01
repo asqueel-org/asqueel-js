@@ -44,10 +44,7 @@
     "with_options"
   ],
   "optionLevels": {
-    "archive": [
-      "table"
-    ],
-    "broadcast": [
+    "attachments": [
       "table"
     ],
     "cachedFetch": [
@@ -56,25 +53,25 @@
     "counter": [
       "table"
     ],
-    "df": [
-      "table"
-    ],
     "driver": [
       "connection"
     ],
-    "enabled_when": [
+    "embedding": [
       "table"
     ],
-    "fullUpd": [
+    "embeddingProfile": [
+      "db"
+    ],
+    "fullText": [
       "table"
+    ],
+    "fullTextCatalog": [
+      "db"
     ],
     "hierarchical": [
       "table"
     ],
     "numbering": [
-      "table"
-    ],
-    "release": [
       "table"
     ],
     "relidx": [
@@ -83,13 +80,7 @@
     "requires": [
       "package"
     ],
-    "retention": [
-      "table"
-    ],
     "sysFields": [
-      "table"
-    ],
-    "sysrecords": [
       "table"
     ],
     "type": [
@@ -97,38 +88,22 @@
     ]
   },
   "tableOptions": [
-    "archive",
-    "broadcast",
+    "attachments",
     "counter",
-    "df",
-    "enabled_when",
-    "fullUpd",
+    "embedding",
+    "fullText",
     "hierarchical",
     "numbering",
-    "release",
-    "relidx",
-    "retention",
-    "sysrecords"
+    "relidx"
   ],
   "namedOptions": {
-    "numbering": "field"
+    "numbering": "field",
+    "fullText": "field",
+    "embedding": "field"
   },
   "requiredOptions": {
     "relidx": [
       "relation"
-    ],
-    "sysrecords": [
-      "records"
-    ],
-    "release": [
-      "handlers"
-    ],
-    "retention": [
-      "field",
-      "days"
-    ],
-    "enabled_when": [
-      "preference"
     ]
   },
   "sysFields": [
