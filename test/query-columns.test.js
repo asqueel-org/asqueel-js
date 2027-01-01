@@ -125,3 +125,40 @@ test('reject multiple statements and preserve quoted ILIKE and semicolons', () =
     assert.match(q.compiled.sql, /'ILIKE; test'/);
     assert.match(q.compiled.sql, /'A' LIKE 'a'/);
 });
+
+// Same model, rows and parameters as Python tests/test_symbolic_reuse.py.
+function products(root) {
+    const shop = root.db({name:'shop', implementation:'sqlite'}).packages()
+        .package({name:'shop', sqlschema:'main', sqlprefix:false});
+    const category = shop.table({name:'category', pkey:'id'});
+    category.column({name:'id', dtype:'I'});
+    category.column({name:'name', dtype:'T'});
+    const product = shop.table({name:'product', pkey:'code'});
+    product.column({name:'code', dtype:'T'});
+    product.column({name:'name', dtype:'T'});
+    product.column({name:'category_id', dtype:'I'}).relation({related_column:'shop.category.id'});
+}
+
+for (const reverse of [false, true]) for (const explicit of [false, true]) {
+    test(`symbolic and literal bindings, reverse=${reverse}, explicit=${explicit}`, async () => {
+        const adapter = nativeSQLite();
+        try {
+            const table = defineModel(products).queries(adapter).table('shop.product');
+            await adapter.execute('CREATE TABLE category(id INTEGER PRIMARY KEY, name TEXT)');
+            await adapter.execute("INSERT INTO category VALUES(1,'GREEN')");
+            await adapter.execute('CREATE TABLE product(code TEXT PRIMARY KEY, name TEXT, category_id INTEGER)');
+            const codes = ['TEA', 'GREEN', '$name', '@category_id.name', '$missing'];
+            for (const code of codes) await table.insert({code, name:'TEA', category_id:1});
+            const cases = [['\\$name', '$name'], ['$name', 'TEA'], ['GREEN', 'GREEN'],
+                ['\\@category_id.name', '@category_id.name'], ['@category_id.name', 'GREEN'],
+                ['$missing', '$missing'], ['$code', null]];
+            for (const [other, expected] of reverse ? cases.reverse() : cases) {
+                const args = explicit ? {sqlparams: {other}} : {other};
+                const q = table.query({columns:'$code', where:'$code = :other', ...args});
+                assert.equal(await q.count(), expected === null ? 5 : 1);
+                assert.deepEqual((await q.fetch()).map(row => row.code).sort(),
+                    expected === null ? [...codes].sort() : [expected]);
+            }
+        } finally { await adapter.close(); }
+    });
+}

@@ -1,6 +1,6 @@
 {
-  "coreCommit": "4f10770dfef8445f5a57ef4ea3b2c00e288df5c0",
-  "coreVersion": "0.13.1",
+  "coreCommit": "6fd1ec8dfff5c65d5f0e64e54a4eadda15a820c9",
+  "coreVersion": "0.13.2",
   "migrationVersion": "0.7.4",
   "buildersVersion": "0.32.0",
   "bagVersion": "0.34.0",

@@ -4,7 +4,7 @@ on:
     inputs:
       js_candidate:
         description: Unpublished JS candidate version
-        default: '0.13.1'
+        default: '0.13.2'
         required: true
       python_sha:
         description: Reviewed asqueel commit with pinned native sources
