@@ -1,14 +1,14 @@
 name: Python reference parity
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: [test/parity-0131]
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
+  actions: read
 jobs:
   parity:
     runs-on: ubuntu-24.04
@@ -39,7 +39,17 @@ jobs:
           repository: asqueel-org/asqueel
           ref: '${{ steps.reference.outputs.coreCommit }}'
           path: .reference/asqueel
-      - run: npm ci
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: npm-candidates
+          run-id: 53127578622
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/candidates
+      - run: |
+          tarball="$RUNNER_TEMP/candidates/asqueel-asqueel-compiler-0.1.3.tgz"
+          echo "9b5c42e7121eca33ac7dff77c32816d5c20b524ccb6c2d95235d051ee621379b  $tarball" | sha256sum -c -
+          npm install --ignore-scripts --save-dev "$tarball"
+          npm ls @asqueel/asqueel-compiler
       - run: npm run update:tools
       - run: python -m pip install -r scripts/requirements-parity.txt
       - run: npm run verify:python
