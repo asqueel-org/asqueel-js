@@ -2072,7 +2072,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"_virtual_node\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:_virtual_node,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"_virtual_node\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:_virtual_node,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:__sql_value_15,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "a_____________________",
               "code": "a",
@@ -2084,7 +2084,8 @@
               "_row_count": 1,
               "hierarchical_code": "a",
               "hierarchical_pkey": "a_____________________",
-              "_h_count": "01"
+              "_h_count": "01",
+              "__sql_value_15": "a_____________________"
             }
           },
           {
@@ -2096,7 +2097,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:__sql_value_14,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "b_____________________",
               "code": "b",
@@ -2107,7 +2108,8 @@
               "_row_count": 2,
               "hierarchical_code": "b",
               "hierarchical_pkey": "b_____________________",
-              "_h_count": "02"
+              "_h_count": "02",
+              "__sql_value_14": "b_____________________"
             }
           },
           {
@@ -2115,7 +2117,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"parent_id\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_virtual_node\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:parent_id,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_virtual_node,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"parent_id\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_virtual_node\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:parent_id,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:__sql_value_16,1,22)\n,:_virtual_node,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "c_____________________",
               "code": "c",
@@ -2131,7 +2133,8 @@
               "hierarchical_pkey": "a_____________________/c_____________________",
               "_virtual_node": 1,
               "_parent_h_count": "01",
-              "_h_count": "0101"
+              "_h_count": "0101",
+              "__sql_value_16": "a_____________________/c_____________________"
             }
           },
           {
@@ -2139,7 +2142,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"parent_id\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_virtual_node\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:parent_id,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_virtual_node,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"parent_id\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_virtual_node\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:parent_id,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:__sql_value_16,1,22)\n,:_virtual_node,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "leaf__________________",
               "code": "leaf",
@@ -2155,7 +2158,8 @@
               "hierarchical_pkey": "a_____________________/c_____________________/leaf__________________",
               "_virtual_node": 1,
               "_parent_h_count": "0101",
-              "_h_count": "010101"
+              "_h_count": "010101",
+              "__sql_value_16": "a_____________________/c_____________________/leaf__________________"
             }
           },
           {
@@ -2163,7 +2167,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"parent_id\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:parent_id,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"parent_id\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:parent_id,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:__sql_value_16,1,22)\n,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "bchild________________",
               "code": "bchild",
@@ -2178,7 +2182,8 @@
               "_parent_h_pkey": "b_____________________",
               "hierarchical_pkey": "b_____________________/bchild________________",
               "_parent_h_count": "02",
-              "_h_count": "0201"
+              "_h_count": "0201",
+              "__sql_value_16": "b_____________________/bchild________________"
             }
           }
         ],
@@ -2425,7 +2430,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"code\"=:code,\"_virtual_node\"=:_virtual_node,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_parent_h_count\"=:_parent_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"code\"=:code,\"_virtual_node\"=:_virtual_node,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:__sql_value_11,1,22)\n,\"_parent_h_count\"=:_parent_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "a_____________________",
               "code": "renamed",
@@ -2437,6 +2442,7 @@
               "_parent_h_pkey": null,
               "hierarchical_pkey": "a_____________________",
               "_parent_h_count": null,
+              "__sql_value_11": "a_____________________",
               "__pkey__0": "a_____________________"
             }
           },
@@ -2445,7 +2451,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_18,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "c_____________________",
               "__ins_ts": "2026-01-02T03:04:05.004000+00:00",
@@ -2464,6 +2470,7 @@
               "_parent_h_count": "01",
               "code": "c",
               "move_to": null,
+              "__sql_value_18": "a_____________________/c_____________________",
               "__pkey__0": "c_____________________"
             }
           },
@@ -2472,7 +2479,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_18,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "leaf__________________",
               "__ins_ts": "2026-01-02T03:04:05.006000+00:00",
@@ -2491,6 +2498,7 @@
               "_parent_h_count": "0101",
               "code": "leaf",
               "move_to": null,
+              "__sql_value_18": "a_____________________/c_____________________/leaf__________________",
               "__pkey__0": "leaf__________________"
             }
           }
@@ -2741,7 +2749,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"parent_id\"=:parent_id,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"_parent_h_count\"=:_parent_h_count,\"_h_count\"=:_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"parent_id\"=:parent_id,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:__sql_value_13,1,22)\n,\"_virtual_node\"=:_virtual_node,\"_parent_h_count\"=:_parent_h_count,\"_h_count\"=:_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "c_____________________",
               "parent_id": "b_____________________",
@@ -2755,6 +2763,7 @@
               "_virtual_node": null,
               "_parent_h_count": "02",
               "_h_count": "0202",
+              "__sql_value_13": "b_____________________/c_____________________",
               "__pkey__0": "c_____________________"
             }
           },
@@ -2763,7 +2772,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_18,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "leaf__________________",
               "__ins_ts": "2026-01-02T03:04:05.006000+00:00",
@@ -2782,6 +2791,7 @@
               "_parent_h_count": "0202",
               "code": "leaf",
               "move_to": null,
+              "__sql_value_18": "b_____________________/c_____________________/leaf__________________",
               "__pkey__0": "leaf__________________"
             }
           }
@@ -3034,7 +3044,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"parent_id\"=:parent_id,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_parent_h_count\"=:_parent_h_count,\"_h_count\"=:_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"parent_id\"=:parent_id,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:__sql_value_12,1,22)\n,\"_parent_h_count\"=:_parent_h_count,\"_h_count\"=:_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "c_____________________",
               "parent_id": null,
@@ -3047,6 +3057,7 @@
               "hierarchical_pkey": "c_____________________",
               "_parent_h_count": null,
               "_h_count": "03",
+              "__sql_value_12": "c_____________________",
               "__pkey__0": "c_____________________"
             }
           },
@@ -3055,7 +3066,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_18,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "leaf__________________",
               "__ins_ts": "2026-01-02T03:04:05.006000+00:00",
@@ -3074,6 +3085,7 @@
               "_parent_h_count": "03",
               "code": "leaf",
               "move_to": null,
+              "__sql_value_18": "c_____________________/leaf__________________",
               "__pkey__0": "leaf__________________"
             }
           }
@@ -3322,7 +3334,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"_row_count\"=:_row_count,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"_parent_h_count\"=:_parent_h_count,\"_h_count\"=:_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"_row_count\"=:_row_count,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:__sql_value_12,1,22)\n,\"_virtual_node\"=:_virtual_node,\"_parent_h_count\"=:_parent_h_count,\"_h_count\"=:_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "c_____________________",
               "_row_count": 12,
@@ -3335,6 +3347,7 @@
               "_virtual_node": 1,
               "_parent_h_count": "01",
               "_h_count": "010C",
+              "__sql_value_12": "a_____________________/c_____________________",
               "__pkey__0": "c_____________________"
             }
           },
@@ -3343,7 +3356,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_18,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "leaf__________________",
               "__ins_ts": "2026-01-02T03:04:05.006000+00:00",
@@ -3362,6 +3375,7 @@
               "_parent_h_count": "010C",
               "code": "leaf",
               "move_to": null,
+              "__sql_value_18": "a_____________________/c_____________________/leaf__________________",
               "__pkey__0": "leaf__________________"
             }
           }
@@ -4033,7 +4047,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_18,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "leaf__________________",
               "__ins_ts": "2026-01-02T03:04:05.006000+00:00",
@@ -4052,11 +4066,12 @@
               "_parent_h_count": "0101",
               "code": "leaf",
               "move_to": null,
+              "__sql_value_18": "a_____________________/c_____________________/leaf__________________",
               "__pkey__0": "leaf__________________"
             }
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_18,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "c_____________________",
               "__ins_ts": "2026-01-02T03:04:05.004000+00:00",
@@ -4075,11 +4090,12 @@
               "_parent_h_count": "01",
               "code": "c",
               "move_to": null,
+              "__sql_value_18": "a_____________________/c_____________________",
               "__pkey__0": "c_____________________"
             }
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"code\"=:code,\"_virtual_node\"=:_virtual_node,\"__ins_ts\"=:__ins_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_parent_h_count\"=:_parent_h_count,\"_h_count\"=:_h_count,\"__del_ts\"=:__del_ts WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"code\"=:code,\"_virtual_node\"=:_virtual_node,\"__ins_ts\"=:__ins_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:__sql_value_16,1,22)\n,\"_parent_h_count\"=:_parent_h_count,\"_h_count\"=:_h_count,\"__del_ts\"=:__del_ts WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "a_____________________",
               "code": "a",
@@ -4096,6 +4112,7 @@
               "_parent_h_count": null,
               "_h_count": "01",
               "__del_ts": "2026-01-02T03:04:05+00:00",
+              "__sql_value_16": "a_____________________",
               "__pkey__0": "a_____________________"
             }
           },
@@ -4112,7 +4129,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_18,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "leaf__________________",
               "__ins_ts": "2026-01-02T03:04:05.006000+00:00",
@@ -4131,11 +4148,12 @@
               "_parent_h_count": "0101",
               "code": "leaf",
               "move_to": null,
+              "__sql_value_18": "a_____________________/c_____________________/leaf__________________",
               "__pkey__0": "leaf__________________"
             }
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_18,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "c_____________________",
               "__ins_ts": "2026-01-02T03:04:05.004000+00:00",
@@ -4154,11 +4172,12 @@
               "_parent_h_count": "01",
               "code": "c",
               "move_to": null,
+              "__sql_value_18": "a_____________________/c_____________________",
               "__pkey__0": "c_____________________"
             }
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"code\"=:code,\"_virtual_node\"=:_virtual_node,\"__ins_ts\"=:__ins_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_parent_h_count\"=:_parent_h_count,\"_h_count\"=:_h_count,\"__del_ts\"=:__del_ts WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"code\"=:code,\"_virtual_node\"=:_virtual_node,\"__ins_ts\"=:__ins_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:__sql_value_16,1,22)\n,\"_parent_h_count\"=:_parent_h_count,\"_h_count\"=:_h_count,\"__del_ts\"=:__del_ts WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "a_____________________",
               "code": "a",
@@ -4175,6 +4194,7 @@
               "_parent_h_count": null,
               "_h_count": "01",
               "__del_ts": null,
+              "__sql_value_16": "a_____________________",
               "__pkey__0": "a_____________________"
             }
           }
@@ -5497,7 +5517,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"_row_count\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:_row_count,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:hierarchical_code,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"_row_count\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:_row_count,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:hierarchical_code,:hierarchical_pkey,substr(:__sql_value_14,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "last__________________",
               "code": "last",
@@ -5508,7 +5528,8 @@
               "__mod_user": "ada",
               "hierarchical_code": "last",
               "hierarchical_pkey": "last__________________",
-              "_h_count": "ZZ"
+              "_h_count": "ZZ",
+              "__sql_value_14": "last__________________"
             }
           }
         ],
@@ -5923,7 +5944,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"_row_count\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:_row_count,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:hierarchical_code,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"_row_count\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:_row_count,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:hierarchical_code,:hierarchical_pkey,substr(:__sql_value_14,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "zero__________________",
               "code": "zero",
@@ -5934,7 +5955,8 @@
               "__mod_user": "ada",
               "hierarchical_code": "zero",
               "hierarchical_pkey": "zero__________________",
-              "_h_count": "00"
+              "_h_count": "00",
+              "__sql_value_14": "zero__________________"
             }
           },
           {
@@ -5946,7 +5968,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:__sql_value_14,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "next__________________",
               "code": "next",
@@ -5957,7 +5979,8 @@
               "_row_count": 1,
               "hierarchical_code": "next",
               "hierarchical_pkey": "next__________________",
-              "_h_count": "01"
+              "_h_count": "01",
+              "__sql_value_14": "next__________________"
             }
           }
         ],
@@ -6274,7 +6297,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:__sql_value_14,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "new___________________",
               "code": "NEW",
@@ -6285,7 +6308,8 @@
               "_row_count": 1,
               "hierarchical_code": "NEW",
               "hierarchical_pkey": "new___________________",
-              "_h_count": "01"
+              "_h_count": "01",
+              "__sql_value_14": "new___________________"
             }
           },
           {
@@ -6293,7 +6317,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"parent_id\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:parent_id,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"parent_id\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:parent_id,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:__sql_value_16,1,22)\n,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "child_________________",
               "code": "CHILD",
@@ -6308,7 +6332,8 @@
               "_parent_h_pkey": "new___________________",
               "hierarchical_pkey": "new___________________/child_________________",
               "_parent_h_count": "01",
-              "_h_count": "0101"
+              "_h_count": "0101",
+              "__sql_value_16": "new___________________/child_________________"
             }
           },
           {
@@ -6316,7 +6341,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"code\"=:code,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_parent_h_count\"=:_parent_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"code\"=:code,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:__sql_value_10,1,22)\n,\"_parent_h_count\"=:_parent_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "new___________________",
               "code": "RENAMED",
@@ -6327,6 +6352,7 @@
               "_parent_h_pkey": null,
               "hierarchical_pkey": "new___________________",
               "_parent_h_count": null,
+              "__sql_value_10": "new___________________",
               "__pkey__0": "new___________________"
             }
           },
@@ -6335,7 +6361,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_18,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "child_________________",
               "__ins_ts": "2026-01-02T03:04:05.002000+00:00",
@@ -6354,6 +6380,7 @@
               "_parent_h_count": "01",
               "code": "CHILD",
               "move_to": null,
+              "__sql_value_18": "new___________________/child_________________",
               "__pkey__0": "child_________________"
             }
           }
@@ -6563,7 +6590,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"move_to\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_parent_h_count\",\"_h_count\",\"parent_id\") VALUES (:id,:code,:move_to,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_parent_h_count,:_h_count,:parent_id) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"move_to\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_parent_h_count\",\"_h_count\",\"parent_id\") VALUES (:id,:code,:move_to,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:__sql_value_17,1,22)\n,:_parent_h_count,:_h_count,:parent_id) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "redirect______________",
               "code": "REDIRECT",
@@ -6579,7 +6606,8 @@
               "hierarchical_pkey": "b_____________________/redirect______________",
               "_parent_h_count": "02",
               "_h_count": "0202",
-              "parent_id": "b_____________________"
+              "parent_id": "b_____________________",
+              "__sql_value_17": "b_____________________/redirect______________"
             }
           }
         ],
@@ -6898,7 +6926,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"move_to\"=:move_to,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"_parent_h_count\"=:_parent_h_count,\"parent_id\"=:parent_id,\"_row_count\"=:_row_count,\"_h_count\"=:_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"move_to\"=:move_to,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:__sql_value_14,1,22)\n,\"_virtual_node\"=:_virtual_node,\"_parent_h_count\"=:_parent_h_count,\"parent_id\"=:parent_id,\"_row_count\"=:_row_count,\"_h_count\"=:_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "c_____________________",
               "move_to": "b_____________________",
@@ -6913,6 +6941,7 @@
               "parent_id": "b_____________________",
               "_row_count": 2,
               "_h_count": "0202",
+              "__sql_value_14": "b_____________________/c_____________________",
               "__pkey__0": "c_____________________"
             }
           },
@@ -6921,7 +6950,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_18,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "leaf__________________",
               "__ins_ts": "2026-01-02T03:04:05.006000+00:00",
@@ -6940,6 +6969,7 @@
               "_parent_h_count": "0202",
               "code": "LEAF",
               "move_to": null,
+              "__sql_value_18": "b_____________________/c_____________________/leaf__________________",
               "__pkey__0": "leaf__________________"
             }
           }
@@ -7243,7 +7273,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"code\"=:code,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_parent_h_count\"=:_parent_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"code\"=:code,\"__mod_ts\"=:__mod_ts,\"__mod_user\"=:__mod_user,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:__sql_value_10,1,22)\n,\"_parent_h_count\"=:_parent_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "a_____________________",
               "code": "FAIL",
@@ -7254,6 +7284,7 @@
               "_parent_h_pkey": null,
               "hierarchical_pkey": "a_____________________",
               "_parent_h_count": null,
+              "__sql_value_10": "a_____________________",
               "__pkey__0": "a_____________________"
             }
           },
@@ -7262,7 +7293,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_18,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "c_____________________",
               "__ins_ts": "2026-01-02T03:04:05.004000+00:00",
@@ -7281,6 +7312,7 @@
               "_parent_h_count": "01",
               "code": "C",
               "move_to": null,
+              "__sql_value_18": "a_____________________/c_____________________",
               "__pkey__0": "c_____________________"
             }
           },
@@ -7289,7 +7321,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"tree\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_18,1,22)\n,\"_virtual_node\"=:_virtual_node,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"code\"=:code,\"move_to\"=:move_to WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "leaf__________________",
               "__ins_ts": "2026-01-02T03:04:05.006000+00:00",
@@ -7308,6 +7340,7 @@
               "_parent_h_count": "0101",
               "code": "LEAF",
               "move_to": null,
+              "__sql_value_18": "a_____________________/c_____________________/leaf__________________",
               "__pkey__0": "leaf__________________"
             }
           }
@@ -7673,7 +7706,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"tree\"(\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:__sql_value_14,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "fail__________________",
               "code": "FAIL",
@@ -7684,7 +7717,8 @@
               "_row_count": 3,
               "hierarchical_code": "FAIL",
               "hierarchical_pkey": "fail__________________",
-              "_h_count": "03"
+              "_h_count": "03",
+              "__sql_value_14": "fail__________________"
             }
           }
         ],
@@ -8056,7 +8090,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"custom\"(\"id\",\"code\",\"position\",\"hierarchical_code\",\"hierarchical_position\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:position,:hierarchical_code,:hierarchical_position,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"custom\"(\"id\",\"code\",\"position\",\"hierarchical_code\",\"hierarchical_position\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:id,:code,:position,:hierarchical_code,:hierarchical_position,:hierarchical_pkey,substr(:__sql_value_12,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "x_____________________",
               "code": "x",
@@ -8064,7 +8098,8 @@
               "hierarchical_code": "x",
               "hierarchical_position": 1,
               "hierarchical_pkey": "x_____________________",
-              "_h_count": "01"
+              "_h_count": "01",
+              "__sql_value_12": "x_____________________"
             }
           },
           {
@@ -8072,7 +8107,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"custom\"(\"id\",\"code\",\"owner_id\",\"position\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_position\",\"hierarchical_position\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:owner_id,:position,:_parent_h_code,:hierarchical_code,:_parent_h_position,:hierarchical_position,:_parent_h_pkey,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"custom\"(\"id\",\"code\",\"owner_id\",\"position\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_position\",\"hierarchical_position\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:owner_id,:position,:_parent_h_code,:hierarchical_code,:_parent_h_position,:hierarchical_position,:_parent_h_pkey,:hierarchical_pkey,substr(:__sql_value_13,1,22)\n,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "y_____________________",
               "code": "y",
@@ -8085,7 +8120,8 @@
               "_parent_h_pkey": "x_____________________",
               "hierarchical_pkey": "x_____________________/y_____________________",
               "_parent_h_count": "01",
-              "_h_count": "0101"
+              "_h_count": "0101",
+              "__sql_value_13": "x_____________________/y_____________________"
             }
           },
           {
@@ -8093,7 +8129,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"custom\"(\"id\",\"code\",\"owner_id\",\"position\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_position\",\"hierarchical_position\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:owner_id,:position,:_parent_h_code,:hierarchical_code,:_parent_h_position,:hierarchical_position,:_parent_h_pkey,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"custom\"(\"id\",\"code\",\"owner_id\",\"position\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_position\",\"hierarchical_position\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:owner_id,:position,:_parent_h_code,:hierarchical_code,:_parent_h_position,:hierarchical_position,:_parent_h_pkey,:hierarchical_pkey,substr(:__sql_value_13,1,22)\n,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "z_____________________",
               "code": "z",
@@ -8106,7 +8142,8 @@
               "_parent_h_pkey": "x_____________________/y_____________________",
               "hierarchical_pkey": "x_____________________/y_____________________/z_____________________",
               "_parent_h_count": "0101",
-              "_h_count": "010101"
+              "_h_count": "010101",
+              "__sql_value_13": "x_____________________/y_____________________/z_____________________"
             }
           },
           {
@@ -8114,7 +8151,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"custom\" SET \"id\"=:id,\"code\"=:code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_position\"=:_parent_h_position,\"hierarchical_position\"=:hierarchical_position,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_parent_h_count\"=:_parent_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"custom\" SET \"id\"=:id,\"code\"=:code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_position\"=:_parent_h_position,\"hierarchical_position\"=:hierarchical_position,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:__sql_value_10,1,22)\n,\"_parent_h_count\"=:_parent_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "x_____________________",
               "code": "new",
@@ -8125,6 +8162,7 @@
               "_parent_h_pkey": null,
               "hierarchical_pkey": "x_____________________",
               "_parent_h_count": null,
+              "__sql_value_10": "x_____________________",
               "__pkey__0": "x_____________________"
             }
           },
@@ -8133,7 +8171,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"custom\" SET \"position\"=:position,\"owner_id\"=:owner_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_position\"=:hierarchical_position,\"_parent_h_position\"=:_parent_h_position,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"id\"=:id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"custom\" SET \"position\"=:position,\"owner_id\"=:owner_id,\"root_id\"=substr(:__sql_value_13,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_position\"=:hierarchical_position,\"_parent_h_position\"=:_parent_h_position,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"id\"=:id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "position": 1,
               "owner_id": "x_____________________",
@@ -8147,6 +8185,7 @@
               "_parent_h_count": "01",
               "id": "y_____________________",
               "code": "y",
+              "__sql_value_13": "x_____________________/y_____________________",
               "__pkey__0": "y_____________________"
             }
           },
@@ -8155,7 +8194,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"custom\" SET \"position\"=:position,\"owner_id\"=:owner_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_position\"=:hierarchical_position,\"_parent_h_position\"=:_parent_h_position,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"id\"=:id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"custom\" SET \"position\"=:position,\"owner_id\"=:owner_id,\"root_id\"=substr(:__sql_value_13,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_position\"=:hierarchical_position,\"_parent_h_position\"=:_parent_h_position,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"id\"=:id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "position": 1,
               "owner_id": "y_____________________",
@@ -8169,6 +8208,7 @@
               "_parent_h_count": "0101",
               "id": "z_____________________",
               "code": "z",
+              "__sql_value_13": "x_____________________/y_____________________/z_____________________",
               "__pkey__0": "z_____________________"
             }
           },
@@ -8181,7 +8221,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"custom\" SET \"id\"=:id,\"owner_id\"=:owner_id,\"position\"=:position,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_position\"=:_parent_h_position,\"hierarchical_position\"=:hierarchical_position,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"_parent_h_count\"=:_parent_h_count,\"_h_count\"=:_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"custom\" SET \"id\"=:id,\"owner_id\"=:owner_id,\"position\"=:position,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_position\"=:_parent_h_position,\"hierarchical_position\"=:hierarchical_position,\"_parent_h_pkey\"=:_parent_h_pkey,\"hierarchical_pkey\"=:hierarchical_pkey,\"root_id\"=substr(:__sql_value_12,1,22)\n,\"_parent_h_count\"=:_parent_h_count,\"_h_count\"=:_h_count WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "y_____________________",
               "owner_id": null,
@@ -8194,6 +8234,7 @@
               "hierarchical_pkey": "y_____________________",
               "_parent_h_count": null,
               "_h_count": "02",
+              "__sql_value_12": "y_____________________",
               "__pkey__0": "y_____________________"
             }
           },
@@ -8202,7 +8243,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"custom\" SET \"position\"=:position,\"owner_id\"=:owner_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_position\"=:hierarchical_position,\"_parent_h_position\"=:_parent_h_position,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"id\"=:id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"custom\" SET \"position\"=:position,\"owner_id\"=:owner_id,\"root_id\"=substr(:__sql_value_13,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_position\"=:hierarchical_position,\"_parent_h_position\"=:_parent_h_position,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"id\"=:id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "position": 1,
               "owner_id": "y_____________________",
@@ -8216,6 +8257,7 @@
               "_parent_h_count": "02",
               "id": "z_____________________",
               "code": "z",
+              "__sql_value_13": "y_____________________/z_____________________",
               "__pkey__0": "z_____________________"
             }
           }
@@ -9494,7 +9536,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"linked\"(\"master_id\",\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:master_id,:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"linked\"(\"master_id\",\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:master_id,:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:__sql_value_15,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "master_id": "owner_________________",
               "id": "owner_________________",
@@ -9506,7 +9548,8 @@
               "_row_count": 1,
               "hierarchical_code": "owner",
               "hierarchical_pkey": "owner_________________",
-              "_h_count": "01"
+              "_h_count": "01",
+              "__sql_value_15": "owner_________________"
             }
           },
           {
@@ -9526,7 +9569,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"linked\"(\"id\",\"code\",\"parent_id\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"master_id\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:parent_id,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:master_id,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"linked\"(\"id\",\"code\",\"parent_id\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"master_id\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:parent_id,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:__sql_value_16,1,22)\n,:master_id,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "branch________________",
               "code": "branch",
@@ -9542,7 +9585,8 @@
               "hierarchical_pkey": "owner_________________/branch________________",
               "master_id": "owner_________________",
               "_parent_h_count": "01",
-              "_h_count": "0101"
+              "_h_count": "0101",
+              "__sql_value_16": "owner_________________/branch________________"
             }
           },
           {
@@ -9550,7 +9594,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"linked\"(\"id\",\"code\",\"parent_id\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"master_id\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:parent_id,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:master_id,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"linked\"(\"id\",\"code\",\"parent_id\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"_parent_h_code\",\"hierarchical_code\",\"_parent_h_pkey\",\"hierarchical_pkey\",\"root_id\",\"master_id\",\"_parent_h_count\",\"_h_count\") VALUES (:id,:code,:parent_id,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:_parent_h_code,:hierarchical_code,:_parent_h_pkey,:hierarchical_pkey,substr(:__sql_value_16,1,22)\n,:master_id,:_parent_h_count,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "twig__________________",
               "code": "twig",
@@ -9566,7 +9610,8 @@
               "hierarchical_pkey": "owner_________________/branch________________/twig__________________",
               "master_id": "owner_________________",
               "_parent_h_count": "0101",
-              "_h_count": "010101"
+              "_h_count": "010101",
+              "__sql_value_16": "owner_________________/branch________________/twig__________________"
             }
           },
           {
@@ -9578,7 +9623,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"linked\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"master_id\"=:master_id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"linked\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_17,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"master_id\"=:master_id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "owner_________________",
               "__ins_ts": "2026-01-02T03:04:05.002000+00:00",
@@ -9596,6 +9641,7 @@
               "_parent_h_count": null,
               "master_id": "owner_________________",
               "code": "renamed",
+              "__sql_value_17": "owner_________________",
               "__pkey__0": "owner_________________"
             }
           },
@@ -9604,7 +9650,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"linked\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"master_id\"=:master_id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"linked\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_17,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"master_id\"=:master_id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "branch________________",
               "__ins_ts": "2026-01-02T03:04:05.004000+00:00",
@@ -9622,6 +9668,7 @@
               "_parent_h_count": "01",
               "master_id": "owner_________________",
               "code": "branch",
+              "__sql_value_17": "owner_________________/branch________________",
               "__pkey__0": "branch________________"
             }
           },
@@ -9630,7 +9677,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"linked\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"master_id\"=:master_id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"linked\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_17,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"master_id\"=:master_id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "twig__________________",
               "__ins_ts": "2026-01-02T03:04:05.006000+00:00",
@@ -9648,6 +9695,7 @@
               "_parent_h_count": "0101",
               "master_id": "owner_________________",
               "code": "twig",
+              "__sql_value_17": "owner_________________/branch________________/twig__________________",
               "__pkey__0": "twig__________________"
             }
           },
@@ -10232,7 +10280,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"linked\"(\"master_id\",\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:master_id,:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"linked\"(\"master_id\",\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:master_id,:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:__sql_value_15,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "master_id": "owner_________________",
               "id": "owner_________________",
@@ -10244,7 +10292,8 @@
               "_row_count": 1,
               "hierarchical_code": "owner",
               "hierarchical_pkey": "owner_________________",
-              "_h_count": "01"
+              "_h_count": "01",
+              "__sql_value_15": "owner_________________"
             }
           },
           {
@@ -10252,7 +10301,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"linked\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"master_id\"=:master_id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"linked\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_17,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"master_id\"=:master_id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "owner_________________",
               "__ins_ts": "2026-01-02T03:04:05.002000+00:00",
@@ -10270,6 +10319,7 @@
               "_parent_h_count": null,
               "master_id": "owner_________________",
               "code": "OWNER",
+              "__sql_value_17": "owner_________________",
               "__pkey__0": "owner_________________"
             }
           },
@@ -10294,7 +10344,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"linked\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"master_id\"=:master_id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"linked\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_17,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"master_id\"=:master_id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "owner_________________",
               "__ins_ts": "2026-01-02T03:04:05.002000+00:00",
@@ -10312,6 +10362,7 @@
               "_parent_h_count": null,
               "master_id": "owner_________________",
               "code": "renamed",
+              "__sql_value_17": "owner_________________",
               "__pkey__0": "owner_________________"
             }
           },
@@ -10320,7 +10371,7 @@
             "params": {}
           },
           {
-            "sql": "UPDATE \"main\".\"linked\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:hierarchical_pkey,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"master_id\"=:master_id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "UPDATE \"main\".\"linked\" SET \"id\"=:id,\"__ins_ts\"=:__ins_ts,\"__del_ts\"=:__del_ts,\"__mod_ts\"=:__mod_ts,\"__ins_user\"=:__ins_user,\"__mod_user\"=:__mod_user,\"_row_count\"=:_row_count,\"parent_id\"=:parent_id,\"root_id\"=substr(:__sql_value_17,1,22)\n,\"hierarchical_code\"=:hierarchical_code,\"_parent_h_code\"=:_parent_h_code,\"hierarchical_pkey\"=:hierarchical_pkey,\"_parent_h_pkey\"=:_parent_h_pkey,\"_h_count\"=:_h_count,\"_parent_h_count\"=:_parent_h_count,\"master_id\"=:master_id,\"code\"=:code WHERE \"id\"=:__pkey__0 RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "id": "owner_________________",
               "__ins_ts": "2026-01-02T03:04:05.002000+00:00",
@@ -10338,6 +10389,7 @@
               "_parent_h_count": null,
               "master_id": "owner_________________",
               "code": "RENAMED",
+              "__sql_value_17": "owner_________________",
               "__pkey__0": "owner_________________"
             }
           },
@@ -11187,7 +11239,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"linked\"(\"master_id\",\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:master_id,:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"linked\"(\"master_id\",\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:master_id,:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:__sql_value_15,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "master_id": "owner_________________",
               "id": "owner_________________",
@@ -11199,7 +11251,8 @@
               "_row_count": 1,
               "hierarchical_code": "owner",
               "hierarchical_pkey": "owner_________________",
-              "_h_count": "01"
+              "_h_count": "01",
+              "__sql_value_15": "owner_________________"
             }
           },
           {
@@ -11227,7 +11280,7 @@
             "params": {}
           },
           {
-            "sql": "INSERT INTO \"main\".\"linked\"(\"master_id\",\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:master_id,:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:hierarchical_pkey,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
+            "sql": "INSERT INTO \"main\".\"linked\"(\"master_id\",\"id\",\"code\",\"__ins_ts\",\"__mod_ts\",\"__ins_user\",\"__mod_user\",\"_row_count\",\"hierarchical_code\",\"hierarchical_pkey\",\"root_id\",\"_h_count\") VALUES (:master_id,:id,:code,:__ins_ts,:__mod_ts,:__ins_user,:__mod_user,:_row_count,:hierarchical_code,:hierarchical_pkey,substr(:__sql_value_15,1,22)\n,:_h_count) RETURNING \"root_id\" AS \"root_id\"",
             "params": {
               "master_id": "other_________________",
               "id": "other_________________",
@@ -11239,7 +11292,8 @@
               "_row_count": 2,
               "hierarchical_code": "other",
               "hierarchical_pkey": "other_________________",
-              "_h_count": "02"
+              "_h_count": "02",
+              "__sql_value_15": "other_________________"
             }
           },
           {

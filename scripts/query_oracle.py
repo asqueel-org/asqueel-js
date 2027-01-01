@@ -10,7 +10,7 @@ from types import MethodType
 from python_reference import ROOT
 
 from asqueel import AsqueelDb, SqlDatabaseConfig
-from projection_reference import ProjectionCompiler as QueryCompiler
+from asqueel.rust_raw import RustRawCompiler
 from asqueel.adapters.sqlite import SqlDbAdapter
 from asqueel.write_compiler import WriteCompiler
 from asqueel_migration import SqlMigrator
@@ -44,6 +44,17 @@ def sql_parameters(compiled):
             for key, value in compiled.params.items()}
 
 
+class RequestCompiler(RustRawCompiler):
+    """Match JS compile(request) with just the explicit request environment.
+
+    A database session adds today and the host locale. A standalone compiler
+    must instead reject a relative date without a supplied workdate.
+    """
+
+    def _environment_snapshot(self):
+        return self.environment
+
+
 def query_oracle(builder=None, inputs='query-inputs.json', errors=None, methods=None):
     builder = builder if builder is not None else query_model()
     desired = render_migration(builder)
@@ -59,7 +70,9 @@ def query_oracle(builder=None, inputs='query-inputs.json', errors=None, methods=
                 setattr(table, method, MethodType(handler, table))
     adapter = SqlDbAdapter(None)
     writer = WriteCompiler(adapter)
-    model = runtime.model if runtime else AsqueelDb(builder).model
+    session = runtime or AsqueelDb(builder)
+    model = session.model
+    compiler = (RustRawCompiler if runtime else RequestCompiler)(model, adapter, _db=session)
     result = {"source": source_tytx(builder), "desired": desired, "cases": []}
     with tempfile.TemporaryDirectory(prefix="asqueel-query-oracle-") as directory:
         path = str(Path(directory) / "query.db")
@@ -82,7 +95,7 @@ def query_oracle(builder=None, inputs='query-inputs.json', errors=None, methods=
                 if runtime:
                     runtime.currentEnv = deepcopy(environment)
                     events.clear()
-                compiler = QueryCompiler(model, adapter, _db=runtime) if runtime else QueryCompiler(model, adapter, environment=environment)
+                compiler.environment = environment
                 if request['operation'] in ('select', 'count'):
                     compiled = getattr(compiler, request['operation'])(request['table'], **kwargs)
                 else:
@@ -93,22 +106,30 @@ def query_oracle(builder=None, inputs='query-inputs.json', errors=None, methods=
                 result["cases"].append({"name": name, "request": request,
                     "compiled": {"sql": compiled.sql, "params": sql_parameters(compiled)}, "rows": rows, **({"events": list(events)} if runtime else {})})
             connection.commit()
+            if errors:
+                result['errors'] = []
+                for name, request in requests(errors):
+                    options = {k: v for k, v in request.items() if k not in ('operation', 'table')}
+                    environment = query_environment(options.pop('environment', {}))
+                    if runtime:
+                        runtime.currentEnv = deepcopy(environment)
+                    compiler.environment = environment
+                    try:
+                        plan = compiler.select(request['table'], **options)
+                    except (ValueError, UnsupportedFeatureError, KeyError, TypeError, PeriodLocaleError):
+                        result['errors'].append(dict(name=name, request=request, rejected=True))
+                    else:
+                        supported = {
+                            'nested_template': ['Ada', 'Bob', "O'Reilly", '', ''],
+                            'macro_marker_in_literal': ['#tag'] * 5,
+                        }
+                        if name not in supported:
+                            raise AssertionError(f'{name}: Python unexpectedly accepted the query')
+                        values = [row[0] for row in connection.execute(plan.sql, sql_parameters(plan))]
+                        assert sorted(values) == sorted(supported[name]), name
+                        result['errors'].append(dict(name=name, request=request, rejected=False))
         finally:
             connection.close()
-    if errors:
-        result['errors'] = []
-        for name, request in requests(errors):
-            options = {k: v for k, v in request.items() if k not in ('operation', 'table')}
-            environment = query_environment(options.pop('environment', {}))
-            if runtime:
-                runtime.currentEnv = deepcopy(environment)
-            compiler = QueryCompiler(model, adapter, _db=runtime) if runtime else QueryCompiler(model, adapter, environment=environment)
-            try:
-                compiler.select(request['table'], **options)
-            except (ValueError, UnsupportedFeatureError, KeyError, TypeError, PeriodLocaleError):
-                result['errors'].append(dict(name=name, request=request, rejected=True))
-            else:
-                raise AssertionError(f'{name}: Python unexpectedly accepted the query')
     if runtime:
         result['cache'] = []
         runtime.currentEnv = {'factor': 3}
@@ -118,7 +139,7 @@ def query_oracle(builder=None, inputs='query-inputs.json', errors=None, methods=
             else:
                 runtime.currentEnv['factor'] = factor
             events.clear()
-            compiled = QueryCompiler(model, adapter, _db=runtime).select(
+            compiled = compiler.select(
                 'app.owner', columns='$dynamicscale,$scaled,$dynamic_method')
             result['cache'].append(dict(compiled=dict(sql=compiled.sql, params=sql_parameters(compiled)), events=list(events)))
         runtime.closeConnection()

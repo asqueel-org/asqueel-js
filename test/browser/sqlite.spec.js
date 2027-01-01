@@ -1,4 +1,3 @@
-import {pythonPlan} from '../native-plan.js';
 import periodOracle from '../fixtures/periods.json' with {type: 'json'};
 import {queryPeriods} from '../../examples/query-periods.js';
 import {test, expect} from '@playwright/test';
@@ -268,7 +267,7 @@ test('Gramlot PERIOD query preview and ordinary worker execution use the same da
         await page.locator('#query-compile').getByRole('button').click();
         const plan = {sql: await page.locator('#query-sql').textContent(),
             params: JSON.parse(await page.locator('#query-params').textContent())};
-        expect(pythonPlan(plan, c.compiled)).toEqual(c.compiled);
+        expect(plan).toEqual(c.compiled);
         await page.locator('#query-run').getByRole('button').click();
         await expect.poll(async () => page.locator('#query-rows').textContent()).toBe(JSON.stringify(c.rows, null, 2));
     }

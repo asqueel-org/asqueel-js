@@ -714,10 +714,10 @@
         "order_by": "$id"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t1\".\"display_name\" AS \"_at_person_id_name\"\n FROM \"main\".\"q_memo\" AS \"t0\"\n       LEFT JOIN \"main\".\"query_people\" AS \"t1\" ON ((\"t0\".\"person_id\")=\"t1\".\"id\")\nWHERE (\"t0\".\"id\" IN (:ids0,:ids1) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t1\".\"display_name\" AS \"_at_person_id_name\"\n FROM \"main\".\"q_memo\" AS \"t0\"\n       LEFT JOIN \"main\".\"query_people\" AS \"t1\" ON ((\"t0\".\"person_id\")=\"t1\".\"id\")\nWHERE (\"t0\".\"id\" IN (:__asq_l1_0,:__asq_l1_1))\nORDER BY \"t0\".\"id\"",
         "params": {
-          "ids0": 201,
-          "ids1": 203
+          "__asq_l1_0": 201,
+          "__asq_l1_1": 203
         }
       },
       "rows": [
@@ -743,7 +743,7 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\"\n FROM \"main\".\"q_memo\" AS \"t0\"\nWHERE (\"t0\".\"id\" IN () )",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\"\n FROM \"main\".\"q_memo\" AS \"t0\"\nWHERE (\"t0\".\"id\" IN (SELECT NULL WHERE 1=0))",
         "params": {}
       },
       "rows": []
@@ -761,7 +761,7 @@
         "order_by": "$id"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\"\n FROM \"main\".\"q_memo\" AS \"t0\"\nWHERE (\"t0\".\"id\" NOT IN () )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\"\n FROM \"main\".\"q_memo\" AS \"t0\"\nWHERE (\"t0\".\"id\" NOT IN (SELECT NULL WHERE 1=0))\nORDER BY \"t0\".\"id\"",
         "params": {}
       },
       "rows": [
@@ -792,11 +792,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\"\n FROM \"main\".\"q_memo\" AS \"t0\"\nWHERE (\"t0\".\"id\" IN (:ids0,:ids1)  AND \"t0\".\"id\" <> :ids_0)",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\"\n FROM \"main\".\"q_memo\" AS \"t0\"\nWHERE (\"t0\".\"id\" IN (:__asq_l1_0,:__asq_l1_1) AND \"t0\".\"id\" <> :ids_0)",
         "params": {
           "ids_0": 202,
-          "ids0": 201,
-          "ids1": 202
+          "__asq_l1_0": 201,
+          "__asq_l1_1": 202
         }
       },
       "rows": [
@@ -931,9 +931,9 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n'IN :ids' AS literal,\n':env_secret' AS env_literal\n FROM \"main\".\"q_memo\" AS \"t0\"\nWHERE (\"t0\".\"id\" IN (:ids0) )",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n'IN :ids' AS literal,\n':env_secret' AS env_literal\n FROM \"main\".\"q_memo\" AS \"t0\"\nWHERE (\"t0\".\"id\" IN (:__asq_l1_0))",
         "params": {
-          "ids0": 201
+          "__asq_l1_0": 201
         }
       },
       "rows": [

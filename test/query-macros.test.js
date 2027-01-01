@@ -1,4 +1,8 @@
-import {currentCorpus, pythonPlan, templateValues} from './native-plan.js';
+const templateValues = new Map([
+    ['nested_template', ['Ada', 'Bob', "O'Reilly", '', '']],
+    ['macro_marker_in_literal', Array(5).fill('#tag')]
+]);
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assertSameSource} from './source-parity.js';
@@ -6,8 +10,7 @@ import {defineModel} from '../src/index.js';
 import {queryMacros} from '../examples/query-macros.js';
 import {migrateSQLite} from '../src/sqlite.js';
 import {nativeSQLite} from './native-sqlite.js';
-import legacy from './fixtures/macros.json' with {type: 'json'};
-const oracle = currentCorpus(legacy);
+import oracle from './fixtures/macros.json' with {type: 'json'};
 const model = defineModel(queryMacros);
 test('TEMPLATE/IN_RANGE model/migrate match independent Python', () => {
     assertSameSource(model, oracle.source);
@@ -15,8 +18,8 @@ test('TEMPLATE/IN_RANGE model/migrate match independent Python', () => {
 });
 for (const c of oracle.cases) test(`Macro SQL/parameters exactly match Python: ${c.name}`, () => {
     const before = structuredClone(c.request), source = model.toTytx();
-    assert.deepEqual(pythonPlan(model.queries().compile(c.request), c.compiled), c.compiled);
-    assert.deepEqual(pythonPlan(model.queries().compile(c.request), c.compiled), c.compiled);
+    assert.deepEqual(model.queries().compile(c.request), c.compiled);
+    assert.deepEqual(model.queries().compile(c.request), c.compiled);
     assert.deepEqual(c.request, before);
     assert.equal(model.toTytx(), source);
 });

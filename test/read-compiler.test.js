@@ -1,4 +1,3 @@
-import {expectedPlan, pythonPlan} from './native-plan.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assertSameSource} from './source-parity.js';
@@ -15,8 +14,8 @@ test('computed read model and migrate match the independent Python recipe', () =
 });
 for (const c of oracle.cases) test(`Computed read SQL/parameters match Python: ${c.name}`, () => {
     const original = structuredClone(c.request), source = model.toTytx();
-    const expected = expectedPlan(c);
-    for (let i = 0; i < 2; i++) assert.deepEqual(pythonPlan(model.queries().compile(c.request), expected), expected);
+    const expected = c.compiled;
+    for (let i = 0; i < 2; i++) assert.deepEqual(model.queries().compile(c.request), expected);
     assert.deepEqual(c.request, original);
     assert.equal(model.toTytx(), source);
 });

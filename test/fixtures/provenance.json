@@ -1,7 +1,6 @@
 {
-  "projectionCommit": "b1f38a065044c069c33625835387be3ea6d00369",
-  "coreCommit": "91664433b90347e29c67614b189d03c5e2620668",
-  "coreVersion": "0.13.0",
+  "coreCommit": "4f10770dfef8445f5a57ef4ea3b2c00e288df5c0",
+  "coreVersion": "0.13.1",
   "migrationVersion": "0.7.4",
   "buildersVersion": "0.32.0",
   "bagVersion": "0.34.0",

@@ -31,7 +31,7 @@ def run(case):
         path=str(Path(folder)/'test.db'); config=SqlDatabaseConfig()
         root=config.source.db('imports',implementation='sqlite');root.connection('main',database=path)
         declare(root.packages().package('app',sqlschema='main',sqlprefix=False))
-        db=AsqueelDb(config).session();bind_table_classes(db,CLASSES)
+        db=AsqueelDb(config).open();bind_table_classes(db,CLASSES)
         try:
             db.migrate();db.commit();table=db.table('app.'+case.get('table','item'))
             if case.get('setup'):table.sql_insert(deepcopy(case['setup']));db.commit()

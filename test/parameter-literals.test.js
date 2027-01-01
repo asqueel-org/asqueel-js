@@ -34,6 +34,13 @@ test('SQLite executes literals, scoped bindings, comments and adjacent parameter
 });
 test('collection expansion and escaped colons preserve literal text', () => {
     const compiled = prepareParameters("SELECT 'IN :ids', 1 IN :ids, 'doc\\:xyz' -- IN :ids", {ids:[1,2]});
-    assert.equal(compiled.sql, "SELECT 'IN :ids', 1 IN (:ids0,:ids1) , 'doc:xyz' -- IN :ids");
-    assert.deepEqual(compiled.params, {ids0:1, ids1:2});
+    assert.equal(compiled.sql, "SELECT 'IN :ids', 1 IN (:__asq_l1_0,:__asq_l1_1), 'doc:xyz' -- IN :ids");
+    assert.deepEqual(compiled.params, {__asq_l1_0:1, __asq_l1_1:2});
+});
+
+test('collection expansion avoids reserved and legacy name collisions and handles empty lists', () => {
+    const plan = prepareParameters('id IN :ids AND id <> :ids0 AND id <> :__asq_l1_0 OR id IN :empty',
+        {ids: [1], ids0: 2, __asq_l1_0: 3, empty: []});
+    assert.equal(plan.sql, 'id IN (:__asq_l2_0) AND id <> :ids0 AND id <> :__asq_l1_0 OR id IN (SELECT NULL WHERE 1=0)');
+    assert.deepEqual(plan.params, {ids0: 2, __asq_l1_0: 3, __asq_l2_0: 1});
 });

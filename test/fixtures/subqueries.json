@@ -710,9 +710,9 @@
         "columns": "$id,$total,$has_big"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(  ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  ) AS \"total\",\n( EXISTS  ( SELECT 1 AS \"_1\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\" AND \"t0_t0\".\"stored_amount\">:f2_minimum) )  ) AS \"has_big\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(  ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  ) AS \"total\",\n( EXISTS  ( SELECT 1 AS \"_1\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\" AND \"t0_t0\".\"stored_amount\">:__asq_f2_minimum) )  ) AS \"has_big\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f2_minimum": 25
+          "__asq_f2_minimum": 25
         }
       },
       "rows": [
@@ -741,9 +741,9 @@
         "columns": "$id,$big_total"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( EXISTS  ( SELECT 1 AS \"_1\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\" AND \"t0_t0\".\"stored_amount\">25) )  AND  ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  > :f1_limit ) AS \"big_total\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( EXISTS  ( SELECT 1 AS \"_1\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\" AND \"t0_t0\".\"stored_amount\">25) )  AND  ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  > :__asq_f1_limit ) AS \"big_total\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_limit": 40
+          "__asq_f1_limit": 40
         }
       },
       "rows": [
@@ -774,13 +774,13 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" + :offset AS outer_value,\n(  ( SELECT SUM(( \"t0_t0\".\"stored_amount\" + :f3_offset )) AS \"SUM__adjusted_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\" AND \"t0_t0\".\"stored_amount\">:_s2_minimum) )  ) AS \"local_total\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" + :offset AS outer_value,\n(  ( SELECT SUM(( \"t0_t0\".\"stored_amount\" + :__asq_f3_offset )) AS \"SUM__adjusted_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\" AND \"t0_t0\".\"stored_amount\">:__asq_s2_minimum) )  ) AS \"local_total\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
           "offset": 99,
           "minimum": 999,
           "s2_minimum": 100,
-          "_s2_minimum": 15,
-          "f3_offset": 5
+          "__asq_s2_minimum": 15,
+          "__asq_f3_offset": 5
         }
       },
       "rows": [
@@ -919,9 +919,9 @@
         "order_by": "$total DESC"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nWHERE (( EXISTS  ( SELECT 1 AS \"_1\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\" AND \"t0_t0\".\"stored_amount\">:f1_minimum) )  ) IS TRUE)\nORDER BY (  ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  ) DESC",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nWHERE (( EXISTS  ( SELECT 1 AS \"_1\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\" AND \"t0_t0\".\"stored_amount\">:__asq_f1_minimum) )  ) IS TRUE)\nORDER BY (  ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  ) DESC",
         "params": {
-          "f1_minimum": 25
+          "__asq_f1_minimum": 25
         }
       },
       "rows": [
@@ -998,33 +998,33 @@
         "columns": "$id,@invoices.aggregate(count(),sum($amount),avg($amount),min($amount),max($amount))"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_invoices_count\",\n ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_invoices_amount_sum\",\n ( SELECT AVG(\"t0_t0\".\"stored_amount\") AS \"AVG__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_invoices_amount_avg\",\n ( SELECT MIN(\"t0_t0\".\"stored_amount\") AS \"MIN__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_invoices_amount_min\",\n ( SELECT MAX(\"t0_t0\".\"stored_amount\") AS \"MAX__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_invoices_amount_max\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_at_invoices_count\",\n ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_at_invoices_amount_sum\",\n ( SELECT AVG(\"t0_t0\".\"stored_amount\") AS \"AVG__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_at_invoices_amount_avg\",\n ( SELECT MIN(\"t0_t0\".\"stored_amount\") AS \"MIN__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_at_invoices_amount_min\",\n ( SELECT MAX(\"t0_t0\".\"stored_amount\") AS \"MAX__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_at_invoices_amount_max\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {}
       },
       "rows": [
         {
           "id": 1,
-          "_invoices_count": 4,
-          "_invoices_amount_sum": 100.0,
-          "_invoices_amount_avg": 25.0,
-          "_invoices_amount_min": 10.0,
-          "_invoices_amount_max": 40.0
+          "_at_invoices_count": 4,
+          "_at_invoices_amount_sum": 100.0,
+          "_at_invoices_amount_avg": 25.0,
+          "_at_invoices_amount_min": 10.0,
+          "_at_invoices_amount_max": 40.0
         },
         {
           "id": 2,
-          "_invoices_count": 0,
-          "_invoices_amount_sum": null,
-          "_invoices_amount_avg": null,
-          "_invoices_amount_min": null,
-          "_invoices_amount_max": null
+          "_at_invoices_count": 0,
+          "_at_invoices_amount_sum": null,
+          "_at_invoices_amount_avg": null,
+          "_at_invoices_amount_min": null,
+          "_at_invoices_amount_max": null
         },
         {
           "id": 3,
-          "_invoices_count": 1,
-          "_invoices_amount_sum": null,
-          "_invoices_amount_avg": null,
-          "_invoices_amount_min": null,
-          "_invoices_amount_max": null
+          "_at_invoices_count": 1,
+          "_at_invoices_amount_sum": null,
+          "_at_invoices_amount_avg": null,
+          "_at_invoices_amount_min": null,
+          "_at_invoices_amount_max": null
         }
       ]
     },
@@ -1036,7 +1036,7 @@
         "columns": "$id,@invoices.aggregate(sum($amount) AS total,sum($qty) AS quantity,avg(qty))"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"total\",\n ( SELECT SUM(\"t0_t0\".\"qty\") AS \"SUM__qty_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"quantity\",\n ( SELECT AVG(\"t0_t0\".\"qty\") AS \"AVG__qty_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_invoices_qty_avg\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"total\",\n ( SELECT SUM(\"t0_t0\".\"qty\") AS \"SUM__qty_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"quantity\",\n ( SELECT AVG(\"t0_t0\".\"qty\") AS \"AVG__qty_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_at_invoices_qty_avg\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {}
       },
       "rows": [
@@ -1044,19 +1044,19 @@
           "id": 1,
           "total": 100.0,
           "quantity": 7,
-          "_invoices_qty_avg": 1.75
+          "_at_invoices_qty_avg": 1.75
         },
         {
           "id": 2,
           "total": null,
           "quantity": null,
-          "_invoices_qty_avg": null
+          "_at_invoices_qty_avg": null
         },
         {
           "id": 3,
           "total": null,
           "quantity": 1,
-          "_invoices_qty_avg": 1.0
+          "_at_invoices_qty_avg": 1.0
         }
       ]
     },
@@ -1101,11 +1101,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" + :offset AS outer_value,\n ( SELECT SUM(( \"t0_t0\".\"stored_amount\" + :_f2_offset )) AS \"SUM__adjusted_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"adjusted\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" + :offset AS outer_value,\n ( SELECT SUM(( \"t0_t0\".\"stored_amount\" + :__asq_f2_offset )) AS \"SUM__adjusted_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"adjusted\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
           "offset": 99,
           "f2_offset": 100,
-          "_f2_offset": 5
+          "__asq_f2_offset": 5
         }
       },
       "rows": [
@@ -1293,9 +1293,9 @@
         "columns": "$id,@invoices.aggregate(to_json($id AS number,$adjusted,@vat_id.rate AS tax) AS rows, order_by='$id DESC')"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(SELECT json_group_array(json_object('number', \"t0_t0_rows\".\"number\", 'adjusted', \"t0_t0_rows\".\"adjusted\", 'tax', \"t0_t0_rows\".\"tax\")) FROM (SELECT \"t0_t0\".\"id\" AS number,\n( \"t0_t0\".\"stored_amount\" + :f2_offset ) AS \"adjusted\",\n\"t0_t1\".\"rate\" AS tax\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\n       LEFT JOIN \"main\".\"sq_vat\" AS \"t0_t1\" ON ((\"t0_t0\".\"vat_id\")=\"t0_t1\".\"id\")\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\")\nORDER BY \"t0_t0\".\"id\" DESC) AS \"t0_t0_rows\") AS \"rows\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(SELECT json_group_array(json_object('number', \"t0_t0_rows\".\"number\", 'adjusted', \"t0_t0_rows\".\"adjusted\", 'tax', \"t0_t0_rows\".\"tax\")) FROM (SELECT \"t0_t0\".\"id\" AS number,\n( \"t0_t0\".\"stored_amount\" + :__asq_f2_offset ) AS \"adjusted\",\n\"t0_t1\".\"rate\" AS tax\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\n       LEFT JOIN \"main\".\"sq_vat\" AS \"t0_t1\" ON ((\"t0_t0\".\"vat_id\")=\"t0_t1\".\"id\")\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\")\nORDER BY \"t0_t0\".\"id\" DESC) AS \"t0_t0_rows\") AS \"rows\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f2_offset": 5
+          "__asq_f2_offset": 5
         }
       },
       "rows": [
@@ -1321,21 +1321,21 @@
         "columns": "$id,@invoices.aggregate(to_json())"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(SELECT json_group_array(json_object('id', \"t0_t0_rows\".\"id\", 'customer_id', \"t0_t0_rows\".\"customer_id\", 'vat_id', \"t0_t0_rows\".\"vat_id\", 'amount', \"t0_t0_rows\".\"amount\", 'qty', \"t0_t0_rows\".\"qty\", 'code', \"t0_t0_rows\".\"code\", 'draft', \"t0_t0_rows\".\"draft\", 'deleted', \"t0_t0_rows\".\"deleted\", 'region', \"t0_t0_rows\".\"region\")) FROM (SELECT \"t0_t0\".\"id\" AS \"id\",\n\"t0_t0\".\"customer_id\" AS \"customer_id\",\n\"t0_t0\".\"vat_id\" AS \"vat_id\",\n\"t0_t0\".\"stored_amount\" AS \"amount\",\n\"t0_t0\".\"qty\" AS \"qty\",\n\"t0_t0\".\"code\" AS \"code\",\n\"t0_t0\".\"draft\" AS \"draft\",\n\"t0_t0\".\"deleted\" AS \"deleted\",\n\"t0_t0\".\"region\" AS \"region\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\")\nORDER BY \"t0_t0\".\"id\") AS \"t0_t0_rows\") AS \"_invoices_json\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(SELECT json_group_array(json_object('id', \"t0_t0_rows\".\"id\", 'customer_id', \"t0_t0_rows\".\"customer_id\", 'vat_id', \"t0_t0_rows\".\"vat_id\", 'amount', \"t0_t0_rows\".\"amount\", 'qty', \"t0_t0_rows\".\"qty\", 'code', \"t0_t0_rows\".\"code\", 'draft', \"t0_t0_rows\".\"draft\", 'deleted', \"t0_t0_rows\".\"deleted\", 'region', \"t0_t0_rows\".\"region\")) FROM (SELECT \"t0_t0\".\"id\" AS \"id\",\n\"t0_t0\".\"customer_id\" AS \"customer_id\",\n\"t0_t0\".\"vat_id\" AS \"vat_id\",\n\"t0_t0\".\"stored_amount\" AS \"amount\",\n\"t0_t0\".\"qty\" AS \"qty\",\n\"t0_t0\".\"code\" AS \"code\",\n\"t0_t0\".\"draft\" AS \"draft\",\n\"t0_t0\".\"deleted\" AS \"deleted\",\n\"t0_t0\".\"region\" AS \"region\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\")\nORDER BY \"t0_t0\".\"id\") AS \"t0_t0_rows\") AS \"_at_invoices_json\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {}
       },
       "rows": [
         {
           "id": 1,
-          "_invoices_json": "[{\"id\":1,\"customer_id\":1,\"vat_id\":1,\"amount\":10.0,\"qty\":1,\"code\":\"a\",\"draft\":null,\"deleted\":null,\"region\":\"A\"},{\"id\":2,\"customer_id\":1,\"vat_id\":1,\"amount\":20.0,\"qty\":3,\"code\":\"\",\"draft\":1,\"deleted\":null,\"region\":\"A\"},{\"id\":3,\"customer_id\":1,\"vat_id\":2,\"amount\":30.0,\"qty\":2,\"code\":\"z\",\"draft\":null,\"deleted\":\"yesterday\",\"region\":\"B\"},{\"id\":4,\"customer_id\":1,\"vat_id\":2,\"amount\":40.0,\"qty\":1,\"code\":null,\"draft\":null,\"deleted\":null,\"region\":\"B\"}]"
+          "_at_invoices_json": "[{\"id\":1,\"customer_id\":1,\"vat_id\":1,\"amount\":10.0,\"qty\":1,\"code\":\"a\",\"draft\":null,\"deleted\":null,\"region\":\"A\"},{\"id\":2,\"customer_id\":1,\"vat_id\":1,\"amount\":20.0,\"qty\":3,\"code\":\"\",\"draft\":1,\"deleted\":null,\"region\":\"A\"},{\"id\":3,\"customer_id\":1,\"vat_id\":2,\"amount\":30.0,\"qty\":2,\"code\":\"z\",\"draft\":null,\"deleted\":\"yesterday\",\"region\":\"B\"},{\"id\":4,\"customer_id\":1,\"vat_id\":2,\"amount\":40.0,\"qty\":1,\"code\":null,\"draft\":null,\"deleted\":null,\"region\":\"B\"}]"
         },
         {
           "id": 2,
-          "_invoices_json": "[]"
+          "_at_invoices_json": "[]"
         },
         {
           "id": 3,
-          "_invoices_json": "[{\"id\":5,\"customer_id\":3,\"vat_id\":null,\"amount\":null,\"qty\":1,\"code\":null,\"draft\":null,\"deleted\":null,\"region\":null}]"
+          "_at_invoices_json": "[{\"id\":5,\"customer_id\":3,\"vat_id\":null,\"amount\":null,\"qty\":1,\"code\":null,\"draft\":null,\"deleted\":null,\"region\":null}]"
         }
       ]
     },
@@ -1462,9 +1462,9 @@
         "columns": "$id,@large.aggregate(count() AS n,sum($amount) AS total)"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE ((\"t0_t0\".\"customer_id\"=\"t0\".\"id\") AND (\"t0_t0\".\"stored_amount\">(( \"t0\".\"id\" * :f2_factor )))) )  AS \"n\",\n ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE ((\"t0_t0\".\"customer_id\"=\"t0\".\"id\") AND (\"t0_t0\".\"stored_amount\">(( \"t0\".\"id\" * :f2_factor )))) )  AS \"total\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE ((\"t0_t0\".\"customer_id\"=\"t0\".\"id\") AND (\"t0_t0\".\"stored_amount\">(( \"t0\".\"id\" * :__asq_f2_factor )))) )  AS \"n\",\n ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE ((\"t0_t0\".\"customer_id\"=\"t0\".\"id\") AND (\"t0_t0\".\"stored_amount\">(( \"t0\".\"id\" * :__asq_f2_factor )))) )  AS \"total\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f2_factor": 15
+          "__asq_f2_factor": 15
         }
       },
       "rows": [
@@ -1493,9 +1493,9 @@
         "columns": "$id,@window.aggregate(count() AS n,sum($amount) AS total)"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE ((\"t0_t0\".\"customer_id\"=\"t0\".\"id\") AND (\"t0_t0\".\"stored_amount\">(( \"t0\".\"id\" * :f3_factor ))) AND (\"t0_t0\".\"stored_amount\"<(\"t0\".\"id\" * 35))) )  AS \"n\",\n ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE ((\"t0_t0\".\"customer_id\"=\"t0\".\"id\") AND (\"t0_t0\".\"stored_amount\">(( \"t0\".\"id\" * :f3_factor ))) AND (\"t0_t0\".\"stored_amount\"<(\"t0\".\"id\" * 35))) )  AS \"total\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE ((\"t0_t0\".\"customer_id\"=\"t0\".\"id\") AND (\"t0_t0\".\"stored_amount\">(( \"t0\".\"id\" * :__asq_f3_factor ))) AND (\"t0_t0\".\"stored_amount\"<(\"t0\".\"id\" * 35))) )  AS \"n\",\n ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE ((\"t0_t0\".\"customer_id\"=\"t0\".\"id\") AND (\"t0_t0\".\"stored_amount\">(( \"t0\".\"id\" * :__asq_f3_factor ))) AND (\"t0_t0\".\"stored_amount\"<(\"t0\".\"id\" * 35))) )  AS \"total\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f3_factor": 15
+          "__asq_f3_factor": 15
         }
       },
       "rows": [
@@ -1557,12 +1557,12 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\"+:var_limit AS caller,\n ( SELECT SUM(( \"t0_t0\".\"stored_amount\" + :f5_offset )) AS \"SUM__adjusted_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE ((\"t0_t0\".\"customer_id\"=\"t0\".\"id\") AND (\"t0_t0\".\"stored_amount\">(( \"t0\".\"id\" * :f3_factor ))) AND (\"t0_t0\".\"stored_amount\"<(\"t0\".\"id\" * 35))) )  AS \"amount\",\n ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE ((\"t0_t0\".\"customer_id\"=\"t0\".\"id\") AND (\"t0_t0\".\"stored_amount\">(( \"t0\".\"id\" * :f3_factor )))) )  AS \"n\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\"+:var_limit AS caller,\n ( SELECT SUM(( \"t0_t0\".\"stored_amount\" + :__asq_f5_offset )) AS \"SUM__adjusted_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE ((\"t0_t0\".\"customer_id\"=\"t0\".\"id\") AND (\"t0_t0\".\"stored_amount\">(( \"t0\".\"id\" * :__asq_f3_factor ))) AND (\"t0_t0\".\"stored_amount\"<(\"t0\".\"id\" * 35))) )  AS \"amount\",\n ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE ((\"t0_t0\".\"customer_id\"=\"t0\".\"id\") AND (\"t0_t0\".\"stored_amount\">(( \"t0\".\"id\" * :__asq_f3_factor )))) )  AS \"n\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
           "var_limit": 99,
           "factor": 100,
-          "f3_factor": 15,
-          "f5_offset": 5
+          "__asq_f3_factor": 15,
+          "__asq_f5_offset": 5
         }
       },
       "rows": [
@@ -1593,13 +1593,13 @@
         "offset": 1
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_invoices_count\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"\nLIMIT 1\nOFFSET 1",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\") )  AS \"_at_invoices_count\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"\nLIMIT 1\nOFFSET 1",
         "params": {}
       },
       "rows": [
         {
           "id": 2,
-          "_invoices_count": 0
+          "_at_invoices_count": 0
         }
       ]
     },
@@ -1611,9 +1611,9 @@
         "columns": "$id,$above_threshold"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(  ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\" AND \"t0_t0\".\"stored_amount\">( \"t0\".\"id\" * :f1_factor )) )  ) AS \"above_threshold\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(  ( SELECT SUM(\"t0_t0\".\"stored_amount\") AS \"SUM__amount_\"\n FROM \"main\".\"sq_invoice\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"customer_id\"=\"t0\".\"id\" AND \"t0_t0\".\"stored_amount\">( \"t0\".\"id\" * :__asq_f2_factor )) )  ) AS \"above_threshold\"\n FROM \"main\".\"sq_customer\" AS \"t0\"\nORDER BY \"t0\".\"id\"",
         "params": {
-          "f1_factor": 15
+          "__asq_f2_factor": 15
         }
       },
       "rows": [
@@ -1704,7 +1704,7 @@
       "request": {
         "operation": "select",
         "table": "sq.customer",
-        "columns": "@invoices.aggregate(count($id))"
+        "columns": "@invoices.aggr(count($id))"
       },
       "rejected": true
     },
@@ -1713,7 +1713,7 @@
       "request": {
         "operation": "select",
         "table": "sq.customer",
-        "columns": "@invoices.aggregate(median($amount))"
+        "columns": "@invoices.aggr(median($amount))"
       },
       "rejected": true
     },
@@ -1722,7 +1722,7 @@
       "request": {
         "operation": "select",
         "table": "sq.customer",
-        "columns": "@invoices.aggregate(to_xml($id))"
+        "columns": "@invoices.aggr(to_xml($id))"
       },
       "rejected": true
     },
@@ -1731,7 +1731,7 @@
       "request": {
         "operation": "select",
         "table": "sq.customer",
-        "columns": "@invoices.aggregate()"
+        "columns": "@invoices.aggr()"
       },
       "rejected": true
     },
@@ -1740,7 +1740,7 @@
       "request": {
         "operation": "select",
         "table": "sq.customer",
-        "columns": "@invoices.aggregate(count()) AS n"
+        "columns": "@invoices.aggr(count()) AS n"
       },
       "rejected": true
     },
@@ -1758,7 +1758,7 @@
       "request": {
         "operation": "select",
         "table": "sq.customer",
-        "columns": "@asking.aggregate(count())"
+        "columns": "@asking.aggr(count())"
       },
       "rejected": true
     },
@@ -1767,7 +1767,7 @@
       "request": {
         "operation": "select",
         "table": "sq.customer",
-        "columns": "@cycle_a.aggregate(count())"
+        "columns": "@cycle_a.aggr(count())"
       },
       "rejected": true
     },
@@ -1777,7 +1777,7 @@
         "operation": "select",
         "table": "sq.customer",
         "columns": "$id",
-        "where": "@invoices.aggregate(count())>0"
+        "where": "@invoices.aggr(count())>0"
       },
       "rejected": true
     },

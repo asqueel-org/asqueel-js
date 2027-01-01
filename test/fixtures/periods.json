@@ -711,10 +711,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "oggi",
-          "period_from": "2026-10-21"
+          "__asq_p0_period_from": "2026-10-21"
         }
       },
       "rows": [
@@ -741,10 +741,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "ieri",
-          "period_from": "2026-10-20"
+          "__asq_p0_period_from": "2026-10-20"
         }
       },
       "rows": [
@@ -771,10 +771,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "domani",
-          "period_from": "2026-10-22"
+          "__asq_p0_period_from": "2026-10-22"
         }
       },
       "rows": [
@@ -801,10 +801,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "oggi-3",
-          "period_from": "2026-10-18"
+          "__asq_p0_period_from": "2026-10-18"
         }
       },
       "rows": [
@@ -831,10 +831,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "domani + 2",
-          "period_from": "2026-10-24"
+          "__asq_p0_period_from": "2026-10-24"
         }
       },
       "rows": []
@@ -856,11 +856,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "questa settimana",
-          "period_from": "2026-10-19",
-          "period_to": "2026-10-25"
+          "__asq_p0_period_from": "2026-10-19",
+          "__asq_p0_period_to": "2026-10-25"
         }
       },
       "rows": [
@@ -903,11 +903,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "la settimana scorsa",
-          "period_from": "2026-10-12",
-          "period_to": "2026-10-18"
+          "__asq_p0_period_from": "2026-10-12",
+          "__asq_p0_period_to": "2026-10-18"
         }
       },
       "rows": [
@@ -934,11 +934,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "settimana prossima+2",
-          "period_from": "2026-11-09",
-          "period_to": "2026-11-15"
+          "__asq_p0_period_from": "2026-11-09",
+          "__asq_p0_period_to": "2026-11-15"
         }
       },
       "rows": []
@@ -960,11 +960,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "questo mese",
-          "period_from": "2026-10-01",
-          "period_to": "2026-10-31"
+          "__asq_p0_period_from": "2026-10-01",
+          "__asq_p0_period_to": "2026-10-31"
         }
       },
       "rows": [
@@ -1023,11 +1023,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "il mese scorso",
-          "period_from": "2026-09-01",
-          "period_to": "2026-09-30"
+          "__asq_p0_period_from": "2026-09-01",
+          "__asq_p0_period_to": "2026-09-30"
         }
       },
       "rows": [
@@ -1058,11 +1058,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "mese prossimo-1",
-          "period_from": "2026-10-01",
-          "period_to": "2026-10-31"
+          "__asq_p0_period_from": "2026-10-01",
+          "__asq_p0_period_to": "2026-10-31"
         }
       },
       "rows": [
@@ -1121,11 +1121,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "marzo",
-          "period_from": "2026-03-01",
-          "period_to": "2026-03-31"
+          "__asq_p0_period_from": "2026-03-01",
+          "__asq_p0_period_to": "2026-03-31"
         }
       },
       "rows": []
@@ -1147,11 +1147,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "mar",
-          "period_from": "2026-03-01",
-          "period_to": "2026-03-31"
+          "__asq_p0_period_from": "2026-03-01",
+          "__asq_p0_period_to": "2026-03-31"
         }
       },
       "rows": []
@@ -1173,11 +1173,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "m3",
-          "period_from": "2026-03-01",
-          "period_to": "2026-03-31"
+          "__asq_p0_period_from": "2026-03-01",
+          "__asq_p0_period_to": "2026-03-31"
         }
       },
       "rows": []
@@ -1199,11 +1199,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "marzo 26",
-          "period_from": "2026-03-01",
-          "period_to": "2026-03-31"
+          "__asq_p0_period_from": "2026-03-01",
+          "__asq_p0_period_to": "2026-03-31"
         }
       },
       "rows": []
@@ -1225,11 +1225,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "lo scorso ottobre",
-          "period_from": "2026-10-01",
-          "period_to": "2026-10-31"
+          "__asq_p0_period_from": "2026-10-01",
+          "__asq_p0_period_to": "2026-10-31"
         }
       },
       "rows": [
@@ -1288,11 +1288,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "marzo prossimo",
-          "period_from": "2027-03-01",
-          "period_to": "2027-03-31"
+          "__asq_p0_period_from": "2027-03-01",
+          "__asq_p0_period_to": "2027-03-31"
         }
       },
       "rows": [
@@ -1319,10 +1319,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10 gennaio 2026",
-          "period_from": "2026-01-10"
+          "__asq_p0_period_from": "2026-01-10"
         }
       },
       "rows": [
@@ -1349,10 +1349,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10 gennaio",
-          "period_from": "2026-01-10"
+          "__asq_p0_period_from": "2026-01-10"
         }
       },
       "rows": [
@@ -1379,11 +1379,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "q1",
-          "period_from": "2026-01-01",
-          "period_to": "2026-03-31"
+          "__asq_p0_period_from": "2026-01-01",
+          "__asq_p0_period_to": "2026-03-31"
         }
       },
       "rows": [
@@ -1410,11 +1410,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "t4",
-          "period_from": "2026-10-01",
-          "period_to": "2026-12-31"
+          "__asq_p0_period_from": "2026-10-01",
+          "__asq_p0_period_to": "2026-12-31"
         }
       },
       "rows": [
@@ -1481,11 +1481,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "1º trimestre",
-          "period_from": "2026-01-01",
-          "period_to": "2026-03-31"
+          "__asq_p0_period_from": "2026-01-01",
+          "__asq_p0_period_to": "2026-03-31"
         }
       },
       "rows": [
@@ -1512,11 +1512,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "2024Q1",
-          "period_from": "2024-01-01",
-          "period_to": "2024-03-31"
+          "__asq_p0_period_from": "2024-01-01",
+          "__asq_p0_period_to": "2024-03-31"
         }
       },
       "rows": [
@@ -1543,11 +1543,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "Q1 2024",
-          "period_from": "2024-01-01",
-          "period_to": "2024-03-31"
+          "__asq_p0_period_from": "2024-01-01",
+          "__asq_p0_period_to": "2024-03-31"
         }
       },
       "rows": [
@@ -1574,10 +1574,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "lunedì",
-          "period_from": "2026-10-19"
+          "__asq_p0_period_from": "2026-10-19"
         }
       },
       "rows": [
@@ -1604,10 +1604,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "dom",
-          "period_from": "2026-10-25"
+          "__asq_p0_period_from": "2026-10-25"
         }
       },
       "rows": [
@@ -1634,11 +1634,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "2026",
-          "period_from": "2026-01-01",
-          "period_to": "2026-12-31"
+          "__asq_p0_period_from": "2026-01-01",
+          "__asq_p0_period_to": "2026-12-31"
         }
       },
       "rows": [
@@ -1721,11 +1721,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "26",
-          "period_from": "2026-01-01",
-          "period_to": "2026-12-31"
+          "__asq_p0_period_from": "2026-01-01",
+          "__asq_p0_period_to": "2026-12-31"
         }
       },
       "rows": [
@@ -1808,11 +1808,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "45",
-          "period_from": "2045-01-01",
-          "period_to": "2045-12-31"
+          "__asq_p0_period_from": "2045-01-01",
+          "__asq_p0_period_to": "2045-12-31"
         }
       },
       "rows": [
@@ -1839,11 +1839,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "46",
-          "period_from": "1946-01-01",
-          "period_to": "1946-12-31"
+          "__asq_p0_period_from": "1946-01-01",
+          "__asq_p0_period_to": "1946-12-31"
         }
       },
       "rows": [
@@ -1870,11 +1870,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "dal gennaio al marzo",
-          "period_from": "2026-01-01",
-          "period_to": "2026-03-31"
+          "__asq_p0_period_from": "2026-01-01",
+          "__asq_p0_period_to": "2026-03-31"
         }
       },
       "rows": [
@@ -1901,11 +1901,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "tra gennaio e marzo",
-          "period_from": "2026-01-01",
-          "period_to": "2026-03-31"
+          "__asq_p0_period_from": "2026-01-01",
+          "__asq_p0_period_to": "2026-03-31"
         }
       },
       "rows": [
@@ -1932,11 +1932,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "oggi;domani",
-          "period_from": "2026-10-21",
-          "period_to": "2026-10-22"
+          "__asq_p0_period_from": "2026-10-21",
+          "__asq_p0_period_to": "2026-10-22"
         }
       },
       "rows": [
@@ -1967,10 +1967,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" >= :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" >= :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "da oggi",
-          "period_from": "2026-10-21"
+          "__asq_p0_period_from": "2026-10-21"
         }
       },
       "rows": [
@@ -2033,10 +2033,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" <= :period_to )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" <= :__asq_p0_period_to )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "a marzo",
-          "period_to": "2026-03-31"
+          "__asq_p0_period_to": "2026-03-31"
         }
       },
       "rows": [
@@ -2087,10 +2087,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" >= :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" >= :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "oggi;",
-          "period_from": "2026-10-21"
+          "__asq_p0_period_from": "2026-10-21"
         }
       },
       "rows": [
@@ -2153,10 +2153,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" <= :period_to )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" <= :__asq_p0_period_to )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": ";marzo",
-          "period_to": "2026-03-31"
+          "__asq_p0_period_to": "2026-03-31"
         }
       },
       "rows": [
@@ -2957,11 +2957,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "dicembre;marzo",
-          "period_from": "2026-12-01",
-          "period_to": "2027-03-31"
+          "__asq_p0_period_from": "2026-12-01",
+          "__asq_p0_period_to": "2027-03-31"
         }
       },
       "rows": [
@@ -2996,11 +2996,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "da 2025 a gennaio 2024",
-          "period_from": "2025-01-01",
-          "period_to": "2025-01-31"
+          "__asq_p0_period_from": "2025-01-01",
+          "__asq_p0_period_to": "2025-01-31"
         }
       },
       "rows": [
@@ -3027,11 +3027,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "2026-10-22;2026-10-21",
-          "period_from": "2026-10-22",
-          "period_to": "2026-10-21"
+          "__asq_p0_period_from": "2026-10-22",
+          "__asq_p0_period_to": "2026-10-21"
         }
       },
       "rows": []
@@ -3053,10 +3053,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "2026-10-21;2026-10-21",
-          "period_from": "2026-10-21"
+          "__asq_p0_period_from": "2026-10-21"
         }
       },
       "rows": [
@@ -3083,11 +3083,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "2026-01-01,2026-01-31",
-          "period_from": "2026-01-01",
-          "period_to": "2026-01-31"
+          "__asq_p0_period_from": "2026-01-01",
+          "__asq_p0_period_to": "2026-01-31"
         }
       },
       "rows": [
@@ -3114,10 +3114,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10/1/26",
-          "period_from": "2026-01-10"
+          "__asq_p0_period_from": "2026-01-10"
         }
       },
       "rows": [
@@ -3144,10 +3144,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10-1-2026",
-          "period_from": "2026-01-10"
+          "__asq_p0_period_from": "2026-01-10"
         }
       },
       "rows": [
@@ -3174,10 +3174,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "100126",
-          "period_from": "2026-01-10"
+          "__asq_p0_period_from": "2026-01-10"
         }
       },
       "rows": [
@@ -3204,10 +3204,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10012026",
-          "period_from": "2026-01-10"
+          "__asq_p0_period_from": "2026-01-10"
         }
       },
       "rows": [
@@ -3234,10 +3234,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "2024-02-29",
-          "period_from": "2024-02-29"
+          "__asq_p0_period_from": "2024-02-29"
         }
       },
       "rows": [
@@ -3264,10 +3264,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "today",
-          "period_from": "2026-10-21"
+          "__asq_p0_period_from": "2026-10-21"
         }
       },
       "rows": [
@@ -3294,11 +3294,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "from today to tomorrow",
-          "period_from": "2026-10-21",
-          "period_to": "2026-10-22"
+          "__asq_p0_period_from": "2026-10-21",
+          "__asq_p0_period_to": "2026-10-22"
         }
       },
       "rows": [
@@ -3704,10 +3704,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "today",
-          "period_from": "2026-10-21"
+          "__asq_p0_period_from": "2026-10-21"
         }
       },
       "rows": [
@@ -3734,10 +3734,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "yesterday",
-          "period_from": "2026-10-20"
+          "__asq_p0_period_from": "2026-10-20"
         }
       },
       "rows": [
@@ -3764,10 +3764,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "tomorrow",
-          "period_from": "2026-10-22"
+          "__asq_p0_period_from": "2026-10-22"
         }
       },
       "rows": [
@@ -3794,11 +3794,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "this week",
-          "period_from": "2026-10-19",
-          "period_to": "2026-10-25"
+          "__asq_p0_period_from": "2026-10-19",
+          "__asq_p0_period_to": "2026-10-25"
         }
       },
       "rows": [
@@ -3841,11 +3841,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "last week+1",
-          "period_from": "2026-10-19",
-          "period_to": "2026-10-25"
+          "__asq_p0_period_from": "2026-10-19",
+          "__asq_p0_period_to": "2026-10-25"
         }
       },
       "rows": [
@@ -3888,11 +3888,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "next month",
-          "period_from": "2026-11-01",
-          "period_to": "2026-11-30"
+          "__asq_p0_period_from": "2026-11-01",
+          "__asq_p0_period_to": "2026-11-30"
         }
       },
       "rows": [
@@ -3919,11 +3919,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "last october",
-          "period_from": "2026-10-01",
-          "period_to": "2026-10-31"
+          "__asq_p0_period_from": "2026-10-01",
+          "__asq_p0_period_to": "2026-10-31"
         }
       },
       "rows": [
@@ -3982,11 +3982,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "next march",
-          "period_from": "2027-03-01",
-          "period_to": "2027-03-31"
+          "__asq_p0_period_from": "2027-03-01",
+          "__asq_p0_period_to": "2027-03-31"
         }
       },
       "rows": [
@@ -4013,10 +4013,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "january 10 2026",
-          "period_from": "2026-01-10"
+          "__asq_p0_period_from": "2026-01-10"
         }
       },
       "rows": [
@@ -4043,10 +4043,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10 january 2026",
-          "period_from": "2026-01-10"
+          "__asq_p0_period_from": "2026-01-10"
         }
       },
       "rows": [
@@ -4073,11 +4073,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "apr 07",
-          "period_from": "2007-04-01",
-          "period_to": "2007-04-30"
+          "__asq_p0_period_from": "2007-04-01",
+          "__asq_p0_period_to": "2007-04-30"
         }
       },
       "rows": []
@@ -4099,11 +4099,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "1st quarter",
-          "period_from": "2026-01-01",
-          "period_to": "2026-03-31"
+          "__asq_p0_period_from": "2026-01-01",
+          "__asq_p0_period_to": "2026-03-31"
         }
       },
       "rows": [
@@ -4130,10 +4130,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "mon",
-          "period_from": "2026-10-19"
+          "__asq_p0_period_from": "2026-10-19"
         }
       },
       "rows": [
@@ -4160,11 +4160,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "between january and march",
-          "period_from": "2026-01-01",
-          "period_to": "2026-03-31"
+          "__asq_p0_period_from": "2026-01-01",
+          "__asq_p0_period_to": "2026-03-31"
         }
       },
       "rows": [
@@ -4191,11 +4191,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "from december to march 2025",
-          "period_from": "2024-12-01",
-          "period_to": "2025-03-31"
+          "__asq_p0_period_from": "2024-12-01",
+          "__asq_p0_period_to": "2025-03-31"
         }
       },
       "rows": [
@@ -4480,10 +4480,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "28/4/08",
-          "period_from": "2008-04-28"
+          "__asq_p0_period_from": "2008-04-28"
         }
       },
       "rows": [
@@ -4510,10 +4510,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10/4/26",
-          "period_from": "2026-10-04"
+          "__asq_p0_period_from": "2026-10-04"
         }
       },
       "rows": []
@@ -4535,10 +4535,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "041026",
-          "period_from": "2026-04-10"
+          "__asq_p0_period_from": "2026-04-10"
         }
       },
       "rows": [
@@ -4565,10 +4565,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "04102026",
-          "period_from": "2026-04-10"
+          "__asq_p0_period_from": "2026-04-10"
         }
       },
       "rows": [
@@ -4595,10 +4595,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10/4/26",
-          "period_from": "2026-04-10"
+          "__asq_p0_period_from": "2026-04-10"
         }
       },
       "rows": [
@@ -4625,10 +4625,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10/4/26",
-          "period_from": "2026-04-10"
+          "__asq_p0_period_from": "2026-04-10"
         }
       },
       "rows": [
@@ -4655,10 +4655,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10/4/26",
-          "period_from": "2026-04-10"
+          "__asq_p0_period_from": "2026-04-10"
         }
       },
       "rows": [
@@ -4685,10 +4685,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10/4/26",
-          "period_from": "2026-04-10"
+          "__asq_p0_period_from": "2026-04-10"
         }
       },
       "rows": [
@@ -4715,10 +4715,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10/4/26",
-          "period_from": "2026-04-10"
+          "__asq_p0_period_from": "2026-04-10"
         }
       },
       "rows": [
@@ -4745,10 +4745,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10/4/26",
-          "period_from": "2026-04-10"
+          "__asq_p0_period_from": "2026-04-10"
         }
       },
       "rows": [
@@ -4775,10 +4775,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10/4/26",
-          "period_from": "2026-10-04"
+          "__asq_p0_period_from": "2026-10-04"
         }
       },
       "rows": []
@@ -4800,10 +4800,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "10/4/26",
-          "period_from": "2026-04-10"
+          "__asq_p0_period_from": "2026-04-10"
         }
       },
       "rows": [
@@ -4830,11 +4830,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "mese prossimo",
-          "period_from": "2024-02-01",
-          "period_to": "2024-02-29"
+          "__asq_p0_period_from": "2024-02-01",
+          "__asq_p0_period_to": "2024-02-29"
         }
       },
       "rows": [
@@ -4861,11 +4861,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "mese prossimo",
-          "period_from": "2025-02-01",
-          "period_to": "2025-02-28"
+          "__asq_p0_period_from": "2025-02-01",
+          "__asq_p0_period_to": "2025-02-28"
         }
       },
       "rows": []
@@ -4887,10 +4887,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "domani",
-          "period_from": "2027-01-01"
+          "__asq_p0_period_from": "2027-01-01"
         }
       },
       "rows": [
@@ -4917,10 +4917,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "domani",
-          "period_from": "2026-03-29"
+          "__asq_p0_period_from": "2026-03-29"
         }
       },
       "rows": []
@@ -4942,10 +4942,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "oggi+1",
-          "period_from": "2026-10-25"
+          "__asq_p0_period_from": "2026-10-25"
         }
       },
       "rows": [
@@ -4972,10 +4972,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "oggi",
-          "period_from": "2026-10-22"
+          "__asq_p0_period_from": "2026-10-22"
         }
       },
       "rows": [
@@ -5004,12 +5004,12 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE (( \"t0\".\"issued\" = :__period_from  OR  \"t0\".\"issued\" = :__period_from ) AND \"t0\".\"id\">:period_from)\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE (( \"t0\".\"issued\" = :__asq_p0_period_from  OR  \"t0\".\"issued\" = :__asq_p0_period_from ) AND \"t0\".\"id\">:period_from)\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "oggi",
           "period_from": 0,
           "_period_from": 99,
-          "__period_from": "2026-10-21"
+          "__asq_p0_period_from": "2026-10-21"
         }
       },
       "rows": [
@@ -5039,15 +5039,15 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :_period_to)  OR  \"t0\".\"issued\" = :_second_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to)  OR  \"t0\".\"issued\" = :__asq_p0_second_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "mese scorso",
           "second": "oggi",
           "period_to": "reserved",
           "second_from": "reserved",
-          "period_from": "2026-09-01",
-          "_period_to": "2026-09-30",
-          "_second_from": "2026-10-21"
+          "__asq_p0_period_from": "2026-09-01",
+          "__asq_p0_period_to": "2026-09-30",
+          "__asq_p0_second_from": "2026-10-21"
         }
       },
       "rows": [
@@ -5081,9 +5081,9 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :env_period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_env_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
-          "env_period_from": "2026-10-21"
+          "__asq_p0_env_period_from": "2026-10-21"
         }
       },
       "rows": [
@@ -5111,10 +5111,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :env_period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_env_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
-          "env_period_from": "2026-10-20",
-          "env_period": "ieri"
+          "env_period": "ieri",
+          "__asq_p0_env_period_from": "2026-10-20"
         }
       },
       "rows": [
@@ -5142,11 +5142,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(COALESCE(CAST((:text) AS TEXT), '')) AS label\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(COALESCE(CAST((:text) AS TEXT), '')) AS label\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( \"t0\".\"issued\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "oggi",
           "text": "#PERIOD($issued,other)",
-          "period_from": "2026-10-21"
+          "__asq_p0_period_from": "2026-10-21"
         }
       },
       "rows": [
@@ -5173,10 +5173,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( issued = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( issued = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "oggi",
-          "period_from": "2026-10-21"
+          "__asq_p0_period_from": "2026-10-21"
         }
       },
       "rows": [
@@ -5203,10 +5203,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( ( \"t0\".\"issued\" ) = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( ( \"t0\".\"issued\" ) = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "oggi",
-          "period_from": "2026-10-21"
+          "__asq_p0_period_from": "2026-10-21"
         }
       },
       "rows": [
@@ -5233,10 +5233,10 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\n       LEFT JOIN \"main\".\"period_owner\" AS \"t1\" ON ((\"t0\".\"owner_id\")=\"t1\".\"id\")\nWHERE ( \"t1\".\"day\" = :period_from )\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n\"t0\".\"issued\" AS \"issued\"\n FROM \"main\".\"period_event\" AS \"t0\"\n       LEFT JOIN \"main\".\"period_owner\" AS \"t1\" ON ((\"t0\".\"owner_id\")=\"t1\".\"id\")\nWHERE ( \"t1\".\"day\" = :__asq_p0_period_from )\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "oggi",
-          "period_from": "2026-10-21"
+          "__asq_p0_period_from": "2026-10-21"
         }
       },
       "rows": [
@@ -5311,11 +5311,11 @@
         }
       },
       "compiled": {
-        "sql": "SELECT count(*) AS \"gnr_row_count\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to) )",
+        "sql": "SELECT count(*) AS \"gnr_row_count\"\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to) )",
         "params": {
           "period": "mese scorso",
-          "period_from": "2026-09-01",
-          "period_to": "2026-09-30"
+          "__asq_p0_period_from": "2026-09-01",
+          "__asq_p0_period_to": "2026-09-30"
         }
       },
       "rows": [
@@ -5343,13 +5343,13 @@
         }
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(COALESCE(CAST((\"t0\".\"issued\") AS TEXT), '')) AS label\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :period_from AND :period_to)  AND ((\"t0\".\"id\">=:low AND \"t0\".\"id\"<=:high AND :low IS NOT NULL AND :high IS NOT NULL) OR (:low IS NULL AND :high IS NOT NULL AND \"t0\".\"id\"<=:high) OR (:low IS NOT NULL AND :high IS NULL AND \"t0\".\"id\">=:low) OR (:low IS NULL AND :high IS NULL)))\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n(COALESCE(CAST((\"t0\".\"issued\") AS TEXT), '')) AS label\n FROM \"main\".\"period_event\" AS \"t0\"\nWHERE ( (\"t0\".\"issued\" BETWEEN :__asq_p0_period_from AND :__asq_p0_period_to)  AND ((\"t0\".\"id\">=:low AND \"t0\".\"id\"<=:high AND :low IS NOT NULL AND :high IS NOT NULL) OR (:low IS NULL AND :high IS NOT NULL AND \"t0\".\"id\"<=:high) OR (:low IS NOT NULL AND :high IS NULL AND \"t0\".\"id\">=:low) OR (:low IS NULL AND :high IS NULL)))\nORDER BY \"t0\".\"id\"",
         "params": {
           "period": "2026",
           "low": 10,
           "high": 17,
-          "period_from": "2026-01-01",
-          "period_to": "2026-12-31"
+          "__asq_p0_period_from": "2026-01-01",
+          "__asq_p0_period_to": "2026-12-31"
         }
       },
       "rows": [
@@ -5405,16 +5405,16 @@
         "order_by": "$id"
       },
       "compiled": {
-        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( ((\"t0\".\"id\">=:f1_low AND \"t0\".\"id\"<=:f1_high AND :f1_low IS NOT NULL AND :f1_high IS NOT NULL) OR (:f1_low IS NULL AND :f1_high IS NOT NULL AND \"t0\".\"id\"<=:f1_high) OR (:f1_low IS NOT NULL AND :f1_high IS NULL AND \"t0\".\"id\">=:f1_low) OR (:f1_low IS NULL AND :f1_high IS NULL)) ) AS \"within\",\n(  ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"period_event\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"owner_id\"=\"t0\".\"id\" AND  \"t0_t0\".\"issued\" = :_s2_period_from ) )  ) AS \"today\",\n(  ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"period_event\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"owner_id\"=\"t0\".\"id\" AND  \"t0_t0\".\"issued\" = :s3_period_from ) )  ) AS \"yesterday\",\n(  ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"period_event\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"owner_id\"=\"t0\".\"id\" AND  (\"t0_t0\".\"issued\" BETWEEN :s5_period_from AND :s5_period_to) ) )  ) AS \"inherited\",\n(  ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"period_event\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"owner_id\"=\"t0\".\"id\" AND  \"t0_t0\".\"issued\" = :s6_env_period_from ) )  ) AS \"environment\"\n FROM \"main\".\"period_owner\" AS \"t0\"\nWHERE (\"t0\".\"id\">:s2_period_from)\nORDER BY \"t0\".\"id\"",
+        "sql": "SELECT \"t0\".\"id\" AS \"id\",\n( ((\"t0\".\"id\">=:__asq_f1_low AND \"t0\".\"id\"<=:__asq_f1_high AND :__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NOT NULL) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NOT NULL AND \"t0\".\"id\"<=:__asq_f1_high) OR (:__asq_f1_low IS NOT NULL AND :__asq_f1_high IS NULL AND \"t0\".\"id\">=:__asq_f1_low) OR (:__asq_f1_low IS NULL AND :__asq_f1_high IS NULL)) ) AS \"within\",\n(  ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"period_event\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"owner_id\"=\"t0\".\"id\" AND  \"t0_t0\".\"issued\" = :__asq_s2_period_from ) )  ) AS \"today\",\n(  ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"period_event\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"owner_id\"=\"t0\".\"id\" AND  \"t0_t0\".\"issued\" = :__asq_s3_period_from ) )  ) AS \"yesterday\",\n(  ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"period_event\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"owner_id\"=\"t0\".\"id\" AND  (\"t0_t0\".\"issued\" BETWEEN :__asq_s5_period_from AND :__asq_s5_period_to) ) )  ) AS \"inherited\",\n(  ( SELECT COUNT(*) AS \"COUNT___\"\n FROM \"main\".\"period_event\" AS \"t0_t0\"\nWHERE (\"t0_t0\".\"owner_id\"=\"t0\".\"id\" AND  \"t0_t0\".\"issued\" = :__asq_s6_env_period_from ) )  ) AS \"environment\"\n FROM \"main\".\"period_owner\" AS \"t0\"\nWHERE (\"t0\".\"id\">:s2_period_from)\nORDER BY \"t0\".\"id\"",
         "params": {
           "s2_period_from": 0,
-          "f1_low": 0,
-          "f1_high": 9,
-          "_s2_period_from": "2026-10-21",
-          "s3_period_from": "2026-10-20",
-          "s5_period_from": "2026-09-01",
-          "s5_period_to": "2026-09-30",
-          "s6_env_period_from": "2026-10-21"
+          "__asq_f1_low": 0,
+          "__asq_f1_high": 9,
+          "__asq_s2_period_from": "2026-10-21",
+          "__asq_s3_period_from": "2026-10-20",
+          "__asq_s5_period_from": "2026-09-01",
+          "__asq_s5_period_to": "2026-09-30",
+          "__asq_s6_env_period_from": "2026-10-21"
         }
       },
       "rows": [
