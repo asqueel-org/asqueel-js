@@ -213,7 +213,7 @@ def load_transfer(bundle, path):
             raise ValueError('Python receiver requires an empty SQLite destination')
     config = source_builder(bundle['source'], configuration=True)
     config.source['db'].connection('main', database=str(path))
-    db = AsqueelDb(config).session()
+    db = AsqueelDb(config).open()
     try: db.migrate(); db.commit()
     finally: db.close()
     model = resolve_model(builder)
