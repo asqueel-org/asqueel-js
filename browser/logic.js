@@ -7,7 +7,10 @@ import {queryPanel} from './query-panel.js';
 const DRAFT = 'asqueel-playground-draft-v1';
 const sourceOf = recipe => {
     const source = recipe.toString();
-    return source.slice(source.indexOf('{') + 1, source.lastIndexOf('}')).trim();
+    // The editor always supplies "root", even if bundling renamed the recipe argument.
+    const [, argument] = /\(\s*([\w$]+)\s*\)/.exec(source);
+    const body = source.slice(source.indexOf('{') + 1, source.lastIndexOf('}')).trim();
+    return argument === 'root' ? body : `const ${argument} = root;\n${body}`;
 };
 
 export class Logic {
