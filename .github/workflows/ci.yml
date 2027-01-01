@@ -2,6 +2,7 @@ name: JavaScript and browser contracts
 on:
   push:
     branches: [test/parity-0131]
+    paths-ignore: ["python/**", ".github/workflows/ci.yml"]
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
