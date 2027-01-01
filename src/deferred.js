@@ -1,6 +1,6 @@
 import {TransactionStateError, DeferredCommitError} from './query-errors.js';
 
-function root(scope) {
+function transactionRoot(scope) {
     const tx = scope?.root ?? scope;
     if (!scope?.active || !tx.active) throw new TransactionStateError('An active transaction is required');
     return tx;
@@ -8,7 +8,7 @@ function root(scope) {
 
 export function defer(scope, phase, callback, args) {
     if (typeof callback !== 'function') throw new TypeError('Expected a callback');
-    const queue = root(scope)[phase];
+    const queue = transactionRoot(scope)[phase];
     const last = args.at(-1);
     const options = last && typeof last === 'object' &&
         (Object.hasOwn(last, '_deferredId') || Object.hasOwn(last, '_deferredBlock')) ? args.pop() : {};
@@ -22,7 +22,7 @@ export function defer(scope, phase, callback, args) {
 
 export function pending(scope, error) {
     if (!(error instanceof Error)) throw new TypeError('Expected an Error');
-    root(scope).pending.push(error);
+    transactionRoot(scope).pending.push(error);
 }
 
 export async function drain(queue) {
