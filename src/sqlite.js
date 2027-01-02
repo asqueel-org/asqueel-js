@@ -150,6 +150,7 @@ export async function readSQLite(adapter, dbname = 'browser') {
 
 function prepareDesired(structure) {
     const desired = structuredClone(structure), warnings = [];
+    if (desired.root?.days) fail('days requires the Rust migration engine');
     if (!desired.root?.schemas || Object.keys(desired.root.schemas).some(s => s !== 'main')) {
         fail('SQLite requires implementation "sqlite" and the main schema only');
     }

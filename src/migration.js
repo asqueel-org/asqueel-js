@@ -336,6 +336,12 @@ export function renderMigration(db, {foreignKeys = true} = {}) {
             put(schemaItem(table.schema).tables, table.name, table.item);
             tables.set(table.key, {...table, node});
         }
+    const days = db.children.find(c => c.tag === 'options')?.children.find(c => c.tag === 'days');
+    if (days && days.attributes.enabled !== false) {
+        const {start_year = 1900, end_year = 2200} = days.attributes;
+        root.days = {start_year, end_year};
+        if (!Object.keys(root.schemas._asql_.tables).length) delete root.schemas._asql_;
+    }
     if (['postgres', 'postgres3'].includes(implementation)) markRelationKeys(tables, foreignKeys);
     const targetIndexes = [];
     const onUpdateDefault = adapterClass(implementation).onUpdateSqlDefault;

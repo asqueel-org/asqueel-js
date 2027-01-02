@@ -5,8 +5,8 @@ The test suite compares Asqueel JS with a pinned Python reference.
 
 | Package | Reference |
 |---|---|
-| asqueel | 0.13.2, commit `6fd1ec8` |
-| asqueel-migration | 0.7.4 |
+| asqueel | 0.13.3, commit `8fe42b4` |
+| asqueel-migration | 0.7.5 |
 | genro-builders | 0.32.0 |
 | genro-bag | 0.34.0 |
 | genro-tytx | 0.16.5 |
@@ -23,7 +23,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip install -r scripts/requirements-parity.txt
 npm ci
 export ASQUEEL_RAW_LIBRARY="$PWD/node_modules/@asqueel/asqueel-compiler/prebuilds/linux-x64/libasqueel_raw.so"
-ASQUEEL_PYTHON_ROOT=/path/to/asqueel-0.13.2 PYTHON=.venv/bin/python npm run verify:python
+ASQUEEL_PYTHON_ROOT=/path/to/asqueel-0.13.3 PYTHON=.venv/bin/python npm run verify:python
 ```
 
 Node.js and Bun are required. The example uses Linux x64. On Apple Silicon use `darwin-arm64/libasqueel_raw.dylib` instead. The default reference directory is `.reference/asqueel-current`. `npm run export:python` regenerates the grammar, the

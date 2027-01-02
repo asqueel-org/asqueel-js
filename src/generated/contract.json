@@ -53,6 +53,9 @@
     "counter": [
       "table"
     ],
+    "days": [
+      "db"
+    ],
     "driver": [
       "connection"
     ],

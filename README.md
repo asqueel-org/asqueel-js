@@ -93,7 +93,7 @@ Inspect `query.compiled.optimization` for the applied rule, `unchanged` for an u
 `unparsed` when the optimizer cannot parse the SQL and keeps the compiler output.
 Other dialects and browser WebAssembly keep their existing compilation path.
 
-Run `npm ci` to install the pinned `@asqueel/asqueel-compiler@0.1.4` peer.
+Run `npm ci` to install the pinned `@asqueel/asqueel-compiler@0.1.5` peer.
 PostgreSQL requires an optimizer-enabled binding. Incompatible bindings fail explicitly.
 See [native/README.md](native/README.md) for local compiler development.
 

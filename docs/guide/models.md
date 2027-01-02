@@ -143,3 +143,40 @@ Declare the path on the table that owns the self-reference. For example,
 `employee.recursiveRelation({name: "ancestors", relation: "@manager_id"})`
 collects successive managers. Select `@ancestors.count() AS depth` in a query.
 Use `through` when a separate link returns each intermediate row to the owner table.
+
+## Shared calendar
+
+A date field can link to the civil calendar without a database option.
+
+```js
+invoice.column({name: 'issued', dtype: 'D', calendar: 'issued_invoices'});
+invoice.column({name: 'due', dtype: 'D', calendar: true});
+```
+
+All packages share one `_asql_.days` table covering 1900 through 2200 inclusive.
+Use `@issued.week` from the invoice and `@issued_invoices.count()` from the calendar.
+The default inverse for the second field on `sales.invoice` is `sales_invoice_due`.
+Omitted and false flags leave dates unlinked. A date formula can opt in too.
+An explicit `db.options().days({start_year: 2020, end_year: 2030})` sets the
+interval even without linked fields. Run the native Rust migration to populate
+it. Physical dates outside the interval raise an error. Timestamps require
+an explicit conversion to a date.
+
+The calendar stores only nine fields, `date` (primary
+key), `year`, `quarter`, `month`, `day`, `iso_year`, `week`, `weekday` (Monday
+is 1) and `day_of_year`.
+
+Seven formula columns are available directly or through a date relation.
+For example, group by `@issued.year_week` to keep each ISO week together.
+A NULL date produces NULL for all seven values. They require no schema change
+or backfill on a populated calendar.
+
+| Formula | Type | Meaning |
+| --- | --- | --- |
+| `semester` | I | 1 for January–June, 2 for July–December |
+| `year_month` | I | `year * 100 + month` |
+| `year_quarter` | I | `year * 10 + quarter` |
+| `year_week` | I | `iso_year * 100 + week`. January 2, 2027 belongs to 202653. |
+| `is_weekend` | B | Saturday or Sunday |
+| `is_month_end` | B | Last date of the month |
+| `is_leap_year` | B | True throughout a leap year, including 2000 and excluding 2100 |
