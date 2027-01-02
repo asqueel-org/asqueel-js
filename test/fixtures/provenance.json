@@ -1,7 +1,7 @@
 {
-  "coreCommit": "6fd1ec8dfff5c65d5f0e64e54a4eadda15a820c9",
-  "coreVersion": "0.13.2",
-  "migrationVersion": "0.7.4",
+  "coreCommit": "8fe42b4eeccbca474a5cd5f7276f1de8de39787e",
+  "coreVersion": "0.13.3",
+  "migrationVersion": "0.7.5",
   "buildersVersion": "0.32.0",
   "bagVersion": "0.34.0",
   "tytxVersion": "0.16.5"

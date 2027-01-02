@@ -157,6 +157,7 @@ function prepare(builder, { checkConnection = false } = {}) {
     }
   };
   types();
+  expandDays(root, ns, tables);
   expandModelOptions(tables);
   types();
   const target = (t, a) => {
@@ -952,4 +953,94 @@ export function resolveModel(builder) {
 /** The structure-1.0 JSON handed to the migrator, rendered from the prepared source as Python does. */
 export function migrationForBuilder(builder, options = {}) {
   return renderMigration(prepare(builder), options);
+}
+
+function calendarFormulas(backend) {
+  const leap = "($year % 4 = 0 AND ($year % 100 <> 0 OR $year % 400 = 0))";
+  const flag = condition => backend === "mssql"
+    ? `CAST(CASE WHEN $date IS NULL THEN NULL WHEN ${condition} THEN 1 ELSE 0 END AS BIT)`
+    : `(${condition})`;
+  return {
+    semester: "CASE WHEN $month <= 6 THEN 1 WHEN $month > 6 THEN 2 END",
+    year_month: "$year * 100 + $month",
+    year_quarter: "$year * 10 + $quarter",
+    year_week: "$iso_year * 100 + $week",
+    is_weekend: flag("$weekday >= 6"),
+    is_month_end: flag(`$day = CASE WHEN $month = 2 THEN CASE WHEN ${leap} THEN 29 ELSE 28 END WHEN $month IN (4,6,9,11) THEN 30 ELSE 31 END`),
+    is_leap_year: flag(leap),
+  };
+}
+
+function expandDays(root, ns, tables) {
+  let spec = list(root, "options").find(n => n.tag === "days");
+  const fields = "date year quarter month day iso_year week weekday day_of_year".split(" ");
+  const formulas = calendarFormulas(root.attributes.implementation?.split(":")[0]);
+  const used = new Set([...fields, ...Object.keys(formulas)]), checks = new Set();
+  for (const [key, table] of tables) {
+    for (const col of family(table)) {
+      const setting = col.attributes.calendar;
+      if (setting == null || setting === false) continue;
+      if (col.attributes.dtype !== "D")
+        fail(key + "." + col.name + ": calendar requires dtype D");
+      if (!spec) {
+        spec = makeNode("days");
+        container(root, "options").children.push(spec);
+      }
+      if (spec.attributes.enabled === false) fail("calendar requires an enabled days option");
+      const inverse = setting === true ? key.replace(".", "_") + "_" + col.name : setting;
+      if (typeof inverse !== "string" || !/^[a-z_][a-z_0-9]{0,62}$/.test(inverse) || used.has(inverse))
+        fail("Invalid or duplicate calendar inverse " + inverse);
+      used.add(inverse);
+      if (col.children.some(n => n.tag === "relation")) fail("calendar conflicts with a relation");
+      if (col.tag === "column") {
+        col.attributes.indexed ||= true;
+        const {start_year: a = 1900, end_year: b = 2200} = spec.attributes;
+        const field = (col.attributes.sqlname || col.name).replaceAll('"','""');
+        const name = "days_" + inverse.slice(0,58);
+        if (checks.has(name) || child(container(table,"constraints"), name))
+          fail("calendar: duplicate constraint " + name);
+        checks.add(name);
+        container(table,"constraints").children.push(makeNode("constraint",name,{
+          name, constraint_type:"CHECK",check_clause:`"${field}" BETWEEN '${a}-01-01' AND '${b}-12-31'`
+        }));
+      }
+      col.children.push(makeNode("relation", "relation_0", {
+        related_column: "_asql_.days.date", relation_name: inverse, foreign_key: false,
+      }));
+    }
+  }
+  if (!spec || spec.attributes.enabled === false) return;
+  const {start_year: a = 1900, end_year: b = 2200} = spec.attributes;
+  if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1000 || b > 9999 || a > b)
+    fail("days: invalid year range");
+  if (!child(root, "packages")) root.children.push(ns);
+  let pkg = child(ns, "_asql_");
+  if (!pkg) ns.children.push(pkg = makeNode("package", "_asql_", {name:"_asql_"}));
+  Object.assign(pkg.attributes, {sqlschema:"_asql_", sqlprefix:false});
+  const group = container(pkg, "tables");
+  let table = child(group, "days");
+  if (!table) group.children.push(table = makeNode("table", "days", {name:"days"}));
+  if (table.attributes.pkey && table.attributes.pkey !== "date") fail("days: incompatible primary key");
+  const local = {sqlite:"main"}[root.attributes.implementation || "sqlite"];
+  Object.assign(table.attributes, {pkey:"date",sqlschema:local || "_asql_",sqlname:local ? "_asql_days" : "days"});
+  table.package = pkg;
+  tables.set("_asql_.days",table);
+  const virtuals = container(table, "virtual_columns");
+  for (const [name, sql_formula] of Object.entries(formulas)) {
+    const dtype = name.startsWith("is_") ? "B" : "I";
+    const old = family(table).find(c => c.name === name);
+    if (old && (old.tag !== "formulaColumn" || old.attributes.dtype !== dtype ||
+                old.attributes.sql_formula !== sql_formula)) fail("days: conflicting formula " + name);
+    if (!old) virtuals.children.push(makeNode("formulaColumn", name, {name, dtype, sql_formula}));
+  }
+  const cols = container(table, "columns");
+  for (const name of fields) {
+    const dtype = name === "date" ? "D" : "I";
+    if (child(cols,name)) {
+      const field = child(cols,name).attributes;
+      if (field.dtype && field.dtype !== dtype) fail("days: invalid type " + name);
+      field.dtype = dtype;
+      if (name !== "date") field.notnull = true;
+    } else cols.children.push(makeNode("column",name,{name,dtype,notnull:name !== "date"}));
+  }
 }

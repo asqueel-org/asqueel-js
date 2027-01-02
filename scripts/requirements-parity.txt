@@ -1,6 +1,6 @@
 # Python reference tools only; never required by the JavaScript runtime.
 # Exact releases: scripts/python_reference.py checks them against test/fixtures/provenance.json.
-asqueel-migration[validation,duckdb,rust]==0.7.4
+asqueel-migration[validation,duckdb,rust]==0.7.5
 duckdb==2.0.1
 dictdiffer==0.10.0
 genro-builders==0.32.0
